@@ -1,0 +1,10 @@
+# Gamle WordPress-adresser
+/feed/          /feed.xml          200
+/feed           /feed.xml          200
+/wp-admin/*     /admin/            302
+/wp-login.php   /admin/            302
+/index.php      /                  301
+/ledelse/       /category/ledelse/ 301
+/ledelse        /category/ledelse/ 301
+/home/          /                  301
+/my-photos/     /                  301

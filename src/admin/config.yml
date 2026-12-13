@@ -1,0 +1,141 @@
+# Oppsett for redigeringsverktøyet på javis.no/admin (Sveltia CMS)
+backend:
+  name: github
+  repo: janij1960/javis.no
+  branch: main
+  commit_messages:
+    create: "Nytt innlegg: {{slug}}"
+    update: "Oppdatert: {{slug}}"
+    delete: "Slettet: {{slug}}"
+
+locale: nb
+site_url: https://javis.no
+display_url: https://javis.no
+media_folder: src/wp-content/uploads/nye
+public_folder: /wp-content/uploads/nye
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: innlegg
+    label: Innlegg
+    label_singular: Innlegg
+    folder: src/posts
+    create: true
+    slug: "{{title}}"
+    preview_path: "/{{slug}}/"
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: "Ledelse", field: categories, pattern: "ledelse" }
+      - { label: "Samfunn og religion", field: categories, pattern: "samfunn-og-religion" }
+      - { label: "Teologi og ledelse", field: categories, pattern: "teologi-og-ledelse" }
+      - { label: "Endringsledelse", field: categories, pattern: "endringsledelse" }
+      - { label: "Lederutvikling", field: categories, pattern: "lederutvikling" }
+      - { label: "Kirkevekstboka", field: categories, pattern: "kirkevekstboka" }
+      - { label: "Menighetsforståelse", field: categories, pattern: "menighetsforstaelse" }
+      - { label: "Personlig", field: categories, pattern: "personlig" }
+      - { label: "Organisering", field: categories, pattern: "organisering" }
+      - { label: "Evangelisering", field: categories, pattern: "evangelisering" }
+      - { label: "Nådegaver", field: categories, pattern: "nadegaver" }
+      - { label: "Kirkeplanting", field: categories, pattern: "kirkeplanting" }
+      - { label: "Apologetikk-videoer", field: categories, pattern: "apologetikk-videoer" }
+      - { label: "Nyheter", field: categories, pattern: "nyheter" }
+    fields:
+      - { label: Tittel, name: title, widget: string }
+      - { label: Dato, name: date, widget: datetime, date_format: "DD.MM.YYYY", time_format: "HH:mm", format: "YYYY-MM-DDTHH:mm:ss" }
+      - label: Kategorier
+        name: categories
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - { label: "Ledelse", value: "ledelse" }
+          - { label: "Samfunn og religion", value: "samfunn-og-religion" }
+          - { label: "Teologi og ledelse", value: "teologi-og-ledelse" }
+          - { label: "Endringsledelse", value: "endringsledelse" }
+          - { label: "Lederutvikling", value: "lederutvikling" }
+          - { label: "Kirkevekstboka", value: "kirkevekstboka" }
+          - { label: "Menighetsforståelse", value: "menighetsforstaelse" }
+          - { label: "Personlig", value: "personlig" }
+          - { label: "Organisering", value: "organisering" }
+          - { label: "Evangelisering", value: "evangelisering" }
+          - { label: "Nådegaver", value: "nadegaver" }
+          - { label: "Kirkeplanting", value: "kirkeplanting" }
+          - { label: "Apologetikk-videoer", value: "apologetikk-videoer" }
+          - { label: "Nyheter", value: "nyheter" }
+          - { label: "Trending", value: "trending" }
+          - { label: "Uncategorized", value: "uncategorized" }
+      - { label: Toppbilde, name: image, widget: image, required: false }
+      - { label: "YouTube-video øverst (video-ID eller lenke)", name: video, widget: string, required: false }
+      - { label: Ingress (vises i lister), name: excerpt, widget: text, required: false }
+      - { label: "Google-beskrivelse (maks 160 tegn)", name: description, widget: text, required: false }
+      - { label: "Tittel i Google (hvis annen enn tittelen)", name: seoTitle, widget: string, required: false }
+      - { label: Stikkord, name: tags, widget: list, required: false }
+      - { label: "Utkast (ikke publisert)", name: draft, widget: boolean, default: false, required: false }
+      - { label: Tekst, name: body, widget: markdown }
+
+  - name: sider
+    label: Sider
+    label_singular: Side
+    folder: src/sider
+    create: true
+    slug: "{{title}}"
+    preview_path: "/{{slug}}/"
+    fields:
+      - { label: Tittel, name: title, widget: string }
+      - { label: Toppbilde, name: image, widget: image, required: false }
+      - { label: Google-beskrivelse, name: description, widget: text, required: false }
+      - { label: Tekst, name: body, widget: markdown }
+
+  - name: forsiden
+    label: Forsiden
+    files:
+      - name: nyheter
+        label: Nyhetsrapport
+        file: src/_data/nyheter.json
+        fields:
+          - label: Saker (nyeste øverst)
+            name: saker
+            widget: list
+            fields:
+              - { label: Kilde, name: kilde, widget: select, options: ["Times of Israel", "Fox News", "Restoring the West", "Daily Wire"] }
+              - { label: Dato, name: dato, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+              - { label: Tittel, name: tittel, widget: string }
+              - { label: "Sammendrag (maks 60 ord)", name: sammendrag, widget: text }
+              - { label: Lenke, name: lenke, widget: string }
+      - name: sitater
+        label: Sitater
+        file: src/_data/sitater.json
+        fields:
+          - label: "Sitater fra Kirkeledelse (blått bånd)"
+            name: kirkeledelse
+            widget: list
+            fields:
+              - { label: "Sitat (eksakt ordlyd)", name: tekst, widget: text }
+              - { label: "Forfattere (hvis medforfattere)", name: forfattere, widget: string, required: false }
+              - { label: Kapittel, name: kapittel, widget: string, required: false }
+          - label: "Sitater fra Kirkevekstboka"
+            name: kirkevekstboka
+            widget: list
+            fields:
+              - { label: "Sitat (eksakt ordlyd)", name: tekst, widget: text }
+              - { label: Kapittel, name: tittel, widget: string }
+              - { label: "Lenke til kapitlet", name: lenke, widget: string, required: false }
+      - name: fagartikler
+        label: Fagartikler
+        file: src/_data/fagartikler.json
+        fields:
+          - label: Liste
+            name: liste
+            widget: list
+            fields:
+              - { label: Type, name: type, widget: select, options: [Artikkel, Bok] }
+              - { label: År, name: aar, widget: number }
+              - { label: Tittel, name: tittel, widget: string }
+              - { label: Forfattere, name: forfattere, widget: string }
+              - { label: "Tidsskrift/forlag", name: tidsskrift, widget: string }
+              - { label: "Lenke (DOI)", name: lenke, widget: string, required: false }
+              - { label: "PDF på javis.no", name: pdf, widget: file, required: false }

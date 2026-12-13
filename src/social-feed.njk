@@ -1,0 +1,11 @@
+---
+layout: base.njk
+title: Alle artikler
+permalink: /social-feed/
+---
+<div class="jv-arkiv">
+  <h1 class="jv-tittel">Alle artikler</h1>
+  <ul style="columns:2;font-size:16px;line-height:1.9">
+  {% for p in collections.innlegg %}<li><a href="{{ p.url }}">{{ p.data.title }}</a> <small style="color:#888">{{ p.date | dato }}</small></li>{% endfor %}
+  </ul>
+</div>

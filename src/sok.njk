@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Søk
+permalink: /sok/
+sokeside: true
+---
+<div class="jv-arkiv" data-pagefind-ignore>
+  <h1 class="jv-tittel">Søk på javis.no</h1>
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+  <div id="sok"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  const ui=new PagefindUI({element:"#sok",showSubResults:true,translations:{placeholder:"Søk på javis.no",zero_results:"Ingen treff for [SEARCH_TERM]",many_results:"[COUNT] treff for [SEARCH_TERM]",one_result:"1 treff for [SEARCH_TERM]",load_more:"Vis flere"}});
+  const q=new URLSearchParams(location.search).get('q'); if(q) ui.triggerSearch(q);
+});
+</script>

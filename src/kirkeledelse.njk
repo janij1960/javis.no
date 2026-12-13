@@ -1,0 +1,121 @@
+---
+layout: base.njk
+title: Kirkeledelse
+description: "Les boka Kirkeledelse – Ledelse- og organisasjonsfaglige perspektiver på menighetsutvikling av Jan Inge Jenssen – i sin helhet på javis.no."
+permalink: /kirkeledelse/
+pdf: /wp-content/uploads/2026/11/Kirkeledelse-3.0.pdf
+---
+<article class="jv-artikkel" style="max-width:1000px">
+<h1>Kirkeledelse</h1>
+<div id="jv-leser">
+  <div class="jl-verktoy">
+    <button type="button" class="jl-forrige">‹ Forrige</button>
+    <span class="jl-side">Side <input type="number" class="jl-nr" min="1" value="1"> av <span class="jl-totalt">…</span></span>
+    <button type="button" class="jl-neste">Neste ›</button>
+    <span class="jl-skille"></span>
+    <button type="button" class="jl-minus" aria-label="Zoom ut">−</button>
+    <button type="button" class="jl-pluss" aria-label="Zoom inn">+</button>
+    <button type="button" class="jl-full">Fullskjerm</button>
+  </div>
+  <div class="jl-flate">
+    <p class="jl-status">Laster boka …</p>
+    <canvas class="jl-lerret"></canvas>
+  </div>
+</div>
+<p style="margin-top:14px;font-size:14px"><a href="{{ pdf }}">Last ned boka som PDF</a></p>
+</article>
+{% raw %}<style>
+#jv-leser{font-family:inherit;background:#f4f1ea;border:1px solid #ddd6c8;box-sizing:border-box}
+#jv-leser .jl-verktoy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:10px;background:#1c2d4d;color:#fff;position:sticky;top:0;z-index:5}
+#jv-leser button{background:#c8a44d;color:#1b2a44;border:0;border-radius:3px;padding:7px 14px;font-weight:600;cursor:pointer;font-size:15px}
+#jv-leser button:hover{background:#d8b65e}
+#jv-leser button:disabled{opacity:.4;cursor:default}
+#jv-leser .jl-side{font-size:15px}
+#jv-leser .jl-nr{width:4em;padding:4px;border:0;border-radius:3px;text-align:center;font-size:15px}
+#jv-leser .jl-skille{width:12px}
+#jv-leser .jl-flate{overflow:auto;text-align:center;padding:20px 10px;min-height:300px;box-sizing:border-box}
+#jv-leser .jl-lerret{display:inline-block;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:none}
+#jv-leser .jl-status{margin:2em 0;opacity:.7}
+#jv-leser:fullscreen{display:flex;flex-direction:column;background:#2b2b2b;border:0}
+#jv-leser:fullscreen .jl-flate{flex:1 1 auto}
+#jv-leser:fullscreen .jl-status{color:#fff}
+@media (max-width:600px){#jv-leser .jl-flate{padding:10px 0}#jv-leser button{padding:6px 10px}#jv-leser .jl-skille{display:none}}
+</style>
+<script>
+(function(){
+  var PDF_URL='/wp-content/uploads/2026/11/Kirkeledelse-3.0.pdf';
+  var BIB='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  var MAKSBREDDE=820;
+  var NOKKEL='jl-side-kirkeledelse';
+  var root=document.getElementById('jv-leser');
+  if(!root){return;}
+  var flate=root.querySelector('.jl-flate'), lerret=root.querySelector('.jl-lerret'), ctx=lerret.getContext('2d');
+  var nrFelt=root.querySelector('.jl-nr'), totalt=root.querySelector('.jl-totalt'), statusEl=root.querySelector('.jl-status');
+  var bForrige=root.querySelector('.jl-forrige'), bNeste=root.querySelector('.jl-neste');
+  var bMinus=root.querySelector('.jl-minus'), bPluss=root.querySelector('.jl-pluss'), bFull=root.querySelector('.jl-full');
+  var dok=null, side=1, zoom=1, opptatt=false, venter=0;
+  function status(t){statusEl.textContent=t;statusEl.style.display=t?'block':'none';}
+  function hentLagret(){try{return parseInt(localStorage.getItem(NOKKEL),10)||1;}catch(e){return 1;}}
+  function lagre(n){try{localStorage.setItem(NOKKEL,String(n));}catch(e){}}
+  function erFullskjerm(){return document.fullscreenElement===root;}
+  function oppdaterKnapper(){nrFelt.value=side;bForrige.disabled=side<=1;bNeste.disabled=dok?side>=dok.numPages:true;bMinus.disabled=zoom<=0.6;bPluss.disabled=zoom>=3;}
+  function tegn(n){
+    if(!dok){return;}
+    side=n;oppdaterKnapper();lagre(n);
+    if(opptatt){venter=n;return;}
+    opptatt=true;
+    dok.getPage(n).then(function(p){
+      var v1=p.getViewport({scale:1});
+      var bredde=flate.clientWidth-20;
+      var skala;
+      if(erFullskjerm()){skala=Math.min(bredde/v1.width,(flate.clientHeight-40)/v1.height);}
+      else{skala=Math.min(bredde,MAKSBREDDE)/v1.width;}
+      skala=skala*zoom;
+      var dpr=window.devicePixelRatio||1;
+      var v=p.getViewport({scale:skala*dpr});
+      lerret.width=Math.floor(v.width);lerret.height=Math.floor(v.height);
+      lerret.style.width=Math.floor(v.width/dpr)+'px';lerret.style.height=Math.floor(v.height/dpr)+'px';
+      return p.render({canvasContext:ctx,viewport:v}).promise;
+    }).then(function(){status('');opptatt=false;if(venter){var neste=venter;venter=0;tegn(neste);}})
+    .catch(function(){opptatt=false;status('Siden kunne ikke vises.');});
+  }
+  function gaa(n){
+    if(!dok){return;}
+    if(n<1){n=1;} if(n>dok.numPages){n=dok.numPages;}
+    if(n===side){if(!opptatt){return;}}
+    tegn(n);
+    if(root.getBoundingClientRect().top<0){root.scrollIntoView({behavior:'smooth'});}
+  }
+  bForrige.addEventListener('click',function(){gaa(side-1);});
+  bNeste.addEventListener('click',function(){gaa(side+1);});
+  nrFelt.addEventListener('change',function(){gaa(parseInt(nrFelt.value,10)||1);});
+  bMinus.addEventListener('click',function(){zoom=Math.max(0.6,zoom-0.2);tegn(side);});
+  bPluss.addEventListener('click',function(){zoom=Math.min(3,zoom+0.2);tegn(side);});
+  if(root.requestFullscreen){
+    bFull.addEventListener('click',function(){if(erFullskjerm()){document.exitFullscreen();}else{root.requestFullscreen();}});
+    document.addEventListener('fullscreenchange',function(){bFull.textContent=erFullskjerm()?'Lukk fullskjerm':'Fullskjerm';zoom=1;tegn(side);});
+  }else{bFull.style.display='none';}
+  document.addEventListener('keydown',function(e){
+    if(!dok||e.target===nrFelt){return;}
+    var r=root.getBoundingClientRect();
+    if(!(r.bottom>0&&r.top<window.innerHeight)){return;}
+    if(e.key==='ArrowRight'){gaa(side+1);} if(e.key==='ArrowLeft'){gaa(side-1);}
+  });
+  var startX=null;
+  flate.addEventListener('touchstart',function(e){startX=e.touches.length===1?e.touches[0].clientX:null;},{passive:true});
+  flate.addEventListener('touchend',function(e){
+    if(startX===null){return;} if(zoom>1){startX=null;return;}
+    var dx=e.changedTouches[0].clientX-startX;startX=null;
+    if(dx<-50){gaa(side+1);} if(dx>50){gaa(side-1);}
+  });
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){tegn(side);},150);});
+  function startLeser(){
+    pdfjsLib.GlobalWorkerOptions.workerSrc=BIB+'pdf.worker.min.js';
+    pdfjsLib.getDocument(PDF_URL).promise.then(function(d){
+      dok=d;totalt.textContent=d.numPages;nrFelt.max=d.numPages;
+      var start=hentLagret();if(start>d.numPages){start=1;}tegn(start);
+    }).catch(function(){status('Boka kunne ikke lastes.');});
+  }
+  var s=document.createElement('script');s.src=BIB+'pdf.min.js';s.onload=startLeser;s.onerror=function(){status('PDF-leseren kunne ikke lastes.');};document.head.appendChild(s);
+})();
+</script>{% endraw %}

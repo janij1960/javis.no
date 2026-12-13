@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: Fagartikler
+permalink: /fagartikler/
+---
+<div class="jv-arkiv">
+  <h1 class="jv-tittel">Fagartikler</h1>
+  <div class="jv-fag">
+    {% for a in fagartikler.liste %}
+    <div class="jv-fagkort">
+      <span class="type">{{ a.type }}</span><span class="aar">{{ a.aar }}</span>
+      <h3>{{ a.tittel }}</h3>
+      <div>{{ a.forfattere }}</div><em>{{ a.tidsskrift }}</em>
+      {% if a.lenke %}<a href="{{ a.lenke }}">{% if a.type == "Bok" %}Se boken{% else %}Les artikkelen{% endif %}→</a>{% endif %}
+      {% if a.pdf %}<a href="{{ a.pdf }}" style="margin-left:12px">PDF→</a>{% endif %}
+    </div>
+    {% else %}<p>Listen fylles inn fra den gamle siden.</p>{% endfor %}
+  </div>
+</div>

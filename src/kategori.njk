@@ -1,0 +1,23 @@
+---
+layout: base.njk
+pagination:
+  data: collections.kategorisider
+  size: 1
+  alias: ks
+permalink: "{{ ks.url }}"
+eleventyComputed:
+  title: "{{ ks.kategori.navn }}"
+---
+<div class="jv-arkiv">
+  <nav class="jv-brodsmuler" style="padding:0;margin:0 0 10px"><a href="/">Forsiden</a> / <a href="/category/">Arkiv</a> / {{ ks.kategori.navn }}</nav>
+  <h1 class="jv-tittel">{{ ks.kategori.navn }}</h1>
+  {% set poster = ks.poster %}
+  {% if poster.length %}{% include "postliste.njk" %}{% else %}<p>Ingen innlegg i denne kategorien ennå.</p>{% endif %}
+  {% if ks.antallSider > 1 %}
+  <nav class="jv-sidetall" aria-label="Sider">
+    {% if ks.forrige %}<a href="{{ ks.forrige }}">‹</a>{% endif %}
+    {% for i in range(1, ks.antallSider + 1) %}{% if i == ks.nr %}<span>{{ i }}</span>{% else %}<a href="/category/{{ ks.kategori.slug }}/{% if i > 1 %}page/{{ i }}/{% endif %}">{{ i }}</a>{% endif %}{% endfor %}
+    {% if ks.neste %}<a href="{{ ks.neste }}">›</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>

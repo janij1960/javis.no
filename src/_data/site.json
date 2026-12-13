@@ -1,0 +1,12 @@
+{
+  "navn": "Javis",
+  "url": "https://javis.no",
+  "beskrivelse": "Dette er en blog om tro, kirke og samfunn. Du finner særlig mange artikler om kirkeledelse.",
+  "forfatter": "Jan Inge Jenssen",
+  "bok": {
+    "tittel": "Kirkeledelse",
+    "undertittel": "Min nyeste bok",
+    "lenke": "/kirkeledelse/",
+    "omslag": "/assets/kirkeledelse-omslag.jpg"
+  }
+}

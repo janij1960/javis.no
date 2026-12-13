@@ -1,0 +1,81 @@
+import fs from "node:fs";
+// Eleventy-oppsett for javis.no
+const MND = ["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"];
+
+export default function (eleventyConfig) {
+  // Filer som kopieres rett over (bilder, stil, redigeringsverktøy)
+  eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.addPassthroughCopy({ "src/wp-content": "wp-content" });
+  eleventyConfig.addPassthroughCopy({ "src/admin/config.yml": "admin/config.yml" });
+  eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
+  eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
+
+  // Alle innlegg, nyeste først (utkast tas ikke med)
+  eleventyConfig.addCollection("innlegg", (api) =>
+    api.getFilteredByGlob("src/posts/*.md")
+      .filter((p) => !p.data.draft)
+      .sort((a, b) => b.date - a.date)
+  );
+
+  // Innlegg gruppert per kategori (slug)
+  eleventyConfig.addCollection("perKategori", (api) => {
+    const kat = {};
+    api.getFilteredByGlob("src/posts/*.md")
+      .filter((p) => !p.data.draft)
+      .sort((a, b) => b.date - a.date)
+      .forEach((p) => (p.data.categories || []).forEach((c) => (kat[c] ||= []).push(p)));
+    return kat;
+  });
+
+  // Én side per kategori og sidetall: /category/ledelse/, /category/ledelse/page/2/ ...
+  eleventyConfig.addCollection("kategorisider", (api) => {
+    const perSide = 12;
+    const alle = api.getFilteredByGlob("src/posts/*.md")
+      .filter((p) => !p.data.draft)
+      .sort((a, b) => b.date - a.date);
+    const kategorier = JSON.parse(fs.readFileSync("src/_data/kategorier.json", "utf8"));
+    const sider = [];
+    for (const k of kategorier) {
+      const poster = alle.filter((p) => (p.data.categories || []).includes(k.slug));
+      const antall = Math.max(1, Math.ceil(poster.length / perSide));
+      for (let i = 0; i < antall; i++) {
+        sider.push({
+          kategori: k,
+          nr: i + 1,
+          antallSider: antall,
+          poster: poster.slice(i * perSide, (i + 1) * perSide),
+          url: `/category/${k.slug}/` + (i ? `page/${i + 1}/` : ""),
+          forrige: i ? `/category/${k.slug}/` + (i > 1 ? `page/${i}/` : "") : null,
+          neste: i + 1 < antall ? `/category/${k.slug}/page/${i + 2}/` : null,
+        });
+      }
+    }
+    return sider;
+  });
+
+  eleventyConfig.addGlobalData("aar", new Date().getFullYear());
+  eleventyConfig.addFilter("dato", (d) => {
+    const x = new Date(d);
+    return `${x.getDate()}. ${MND[x.getMonth()]} ${x.getFullYear()}`;
+  });
+  eleventyConfig.addFilter("isodato", (d) => new Date(d).toISOString());
+  eleventyConfig.addFilter("kategori", (slug, liste) => (liste.find((k) => k.slug === slug) || { navn: slug, slug }));
+  eleventyConfig.addFilter("lesetid", (html) => {
+    const ord = String(html || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.round(ord / 220));
+  });
+  eleventyConfig.addFilter("utdrag", (html, n = 30) => {
+    const ord = String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().split(" ");
+    return ord.slice(0, n).join(" ") + (ord.length > n ? " …" : "");
+  });
+  eleventyConfig.addFilter("ytid", (v) => { const m = String(v || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : String(v || "").trim(); });
+  eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
+  eleventyConfig.addFilter("skip", (arr, n) => (arr || []).slice(n));
+  eleventyConfig.addFilter("medBilde", (arr) => (arr || []).filter((p) => p.data.image));
+
+  return {
+    dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
+    markdownTemplateEngine: false,
+    htmlTemplateEngine: "njk",
+  };
+}

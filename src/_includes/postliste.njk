@@ -1,0 +1,11 @@
+<div class="jv-liste">
+{% for p in poster %}
+  <article>
+    <a class="bilde" href="{{ p.url }}" tabindex="-1">{% if p.data.image %}<img src="{{ p.data.image }}" alt="" loading="lazy">{% endif %}</a>
+    <h2><a href="{{ p.url }}">{{ p.data.title }}</a></h2>
+    <div class="dato">{{ p.date | dato }}</div>
+    <p>{{ (p.data.excerpt or p.templateContent) | utdrag(28) }}</p>
+    <a class="jv-lesmer" href="{{ p.url }}">LES MER</a>
+  </article>
+{% endfor %}
+</div>

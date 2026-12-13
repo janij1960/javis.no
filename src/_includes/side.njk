@@ -1,0 +1,8 @@
+---
+layout: base.njk
+---
+<article class="jv-artikkel">
+  {% if image %}<img class="jv-toppbilde" src="{{ image }}" alt="">{% endif %}
+  {% if not skjulTittel %}<h1>{{ title }}</h1>{% endif %}
+  <div class="jv-innhold">{{ content | safe }}</div>
+</article>

@@ -1,0 +1,18 @@
+[
+  { "navn": "Ledelse", "slug": "ledelse" },
+  { "navn": "Samfunn og religion", "slug": "samfunn-og-religion" },
+  { "navn": "Teologi og ledelse", "slug": "teologi-og-ledelse" },
+  { "navn": "Endringsledelse", "slug": "endringsledelse" },
+  { "navn": "Lederutvikling", "slug": "lederutvikling" },
+  { "navn": "Kirkevekstboka", "slug": "kirkevekstboka" },
+  { "navn": "Menighetsforståelse", "slug": "menighetsforstaelse" },
+  { "navn": "Personlig", "slug": "personlig" },
+  { "navn": "Organisering", "slug": "organisering" },
+  { "navn": "Evangelisering", "slug": "evangelisering" },
+  { "navn": "Nådegaver", "slug": "nadegaver" },
+  { "navn": "Kirkeplanting", "slug": "kirkeplanting" },
+  { "navn": "Apologetikk-videoer", "slug": "apologetikk-videoer" },
+  { "navn": "Nyheter", "slug": "nyheter" },
+  { "navn": "Trending", "slug": "trending" },
+  { "navn": "Uncategorized", "slug": "uncategorized" }
+]

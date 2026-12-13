@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: Arkiv – alle artikler
+pagination:
+  data: collections.innlegg
+  size: 24
+  alias: poster
+permalink: "/category/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+<div class="jv-arkiv">
+  <h1 class="jv-tittel">Arkiv</h1>
+  <p style="font-family:Jost,sans-serif">{% for k in kategorier %}{% if collections.perKategori[k.slug] %}<a href="/category/{{ k.slug }}/">{{ k.navn }}</a> ({{ collections.perKategori[k.slug].length }}){% if not loop.last %} · {% endif %}{% endif %}{% endfor %}</p>
+  {% include "postliste.njk" %}
+  {% if pagination.pages.length > 1 %}
+  <nav class="jv-sidetall" aria-label="Sider">
+    {% for href in pagination.hrefs %}{% if loop.index0 == pagination.pageNumber %}<span>{{ loop.index }}</span>{% else %}<a href="{{ href }}">{{ loop.index }}</a>{% endif %}{% endfor %}
+  </nav>
+  {% endif %}
+</div>

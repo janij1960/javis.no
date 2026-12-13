@@ -1,0 +1,218 @@
+/* ============ javis.no – felles stil ============ */
+:root{--jv-petrol:#1F3B3A;--jv-gull:#E0B65E;--jv-gull-mork:#B8913F;--jv-krem:#F2EDE2;--jv-tekst:#17222B;--jv-bakgrunn:#FCFCFC;--jv-salvie:#D9E0CF;--jv-sand:#EFE8D8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--jv-bakgrunn);color:var(--jv-tekst);font-family:Inter,sans-serif;font-size:16px;line-height:1.65}
+img{max-width:100%;height:auto}
+a{color:var(--jv-petrol)}
+.jv-main{min-height:50vh}
+.jv-inner{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ---------- Topp (kopiert fra dagens javis.no) ---------- */
+.jv-header{--jv-petrol:#1F3B3A;--jv-gull:#E0B65E;--jv-krem:#F2EDE2;position:relative;background:var(--jv-petrol);color:var(--jv-krem);border-bottom:3px solid var(--jv-gull);font-family:'Jost','Helvetica Neue',Arial,sans-serif;line-height:normal}
+.jv-header *{box-sizing:border-box}
+.jv-header a{color:inherit;text-decoration:none}
+.jv-header a:focus-visible,.jv-header summary:focus-visible,.jv-header label:focus-visible{outline:2px solid var(--jv-gull);outline-offset:4px}
+.jv-wrap{max-width:1440px;margin:0 auto;padding:30px 56px 26px;display:flex;align-items:last baseline;justify-content:space-between;gap:32px}
+.jv-logo{display:flex;align-items:flex-end;align-items:last baseline;gap:22px;flex-shrink:0}
+.jv-word{font-family:'Poiret One','Futura',sans-serif;font-size:104px;line-height:.86;letter-spacing:.01em;color:var(--jv-krem);-webkit-text-stroke:.9px var(--jv-krem);padding-bottom:18px;white-space:nowrap}
+.jv-j{color:var(--jv-gull);font-size:130px;-webkit-text-stroke:6.7px var(--jv-gull);margin-right:-2px}
+.jv-vline{width:1px;height:66px;background:var(--jv-gull);opacity:.6;flex-shrink:0}
+.jv-sub{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600;letter-spacing:4px;line-height:1.3;color:var(--jv-gull);flex-shrink:0}
+.jv-sub span{white-space:nowrap}
+.jv-right{flex:1 1 auto;min-width:0;display:flex;justify-content:flex-end;align-items:last baseline}
+.jv-nav{display:grid;column-gap:36px;row-gap:20px;align-items:center}
+.jv-verse{grid-row:1;grid-column:1 / -1;justify-self:end;max-width:800px;margin-right:-52px;min-height:1.4em;text-align:right;font-size:15px;line-height:1.4;color:var(--jv-krem)}
+.jv-menu{grid-row:2;grid-column:1;justify-self:end}
+.jv-sep{grid-row:2;grid-column:2}
+.jv-search{grid-row:2;grid-column:3}
+.jv-btn{grid-row:2;grid-column:4}
+.jv-verse #dailyVersesWrapper > div{display:inline}
+.jv-verse .dailyVerses.bibleText{font-style:italic}
+.jv-verse .dailyVerses.bibleVerse{margin:0 0 0 8px}
+.jv-verse .dailyVerses.bibleVerse a{color:var(--jv-gull);font-weight:500;letter-spacing:.5px;white-space:nowrap}
+.jv-verse .dailyVerses.bibleVerse a:hover{text-decoration:underline}
+.jv-menu{display:flex;gap:36px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:500;letter-spacing:3px;text-transform:uppercase;white-space:nowrap}
+.jv-menu li{flex-shrink:0}
+.jv-menu a{white-space:nowrap}
+.jv-menu a:hover{color:var(--jv-gull)}
+.jv-sep{width:1px;height:26px;background:rgba(242,237,226,.22)}
+.jv-search{position:relative}
+.jv-search summary{list-style:none;cursor:pointer;display:flex;padding:4px}
+.jv-search summary::-webkit-details-marker{display:none}
+.jv-search form{position:absolute;right:0;top:calc(100% + 16px);display:flex;gap:8px;padding:12px;background:var(--jv-petrol);border:1px solid var(--jv-gull);z-index:60}
+.jv-search input{width:240px;padding:9px 12px;background:transparent;border:1px solid rgba(242,237,226,.35);color:var(--jv-krem);font:inherit;font-size:15px}
+.jv-search input::placeholder{color:rgba(242,237,226,.6)}
+.jv-search button{padding:9px 14px;background:var(--jv-gull);color:var(--jv-petrol);border:0;font:inherit;font-size:13px;font-weight:600;letter-spacing:2px;cursor:pointer}
+.jv-btn{border:1px solid var(--jv-gull);color:var(--jv-gull)!important;font-size:13px;font-weight:600;letter-spacing:2px;padding:9px 18px;white-space:nowrap}
+.jv-btn:hover{background:var(--jv-gull);color:var(--jv-petrol)!important}
+.jv-toggle{position:absolute;opacity:0;pointer-events:none}
+.jv-burger{display:none;cursor:pointer;padding:4px}
+@media (max-width:1200px){
+  .jv-wrap{padding:26px 32px 22px}
+  .jv-nav{column-gap:24px;row-gap:16px}
+  .jv-menu{gap:24px}
+  .jv-word{font-size:84px}
+  .jv-j{font-size:104px;-webkit-text-stroke:5.3px var(--jv-gull)}
+  .jv-vline{height:56px}
+  .jv-verse{max-width:620px;margin-right:-28px;font-size:14px}
+}
+@media (max-width:960px){
+  .jv-wrap{min-height:124px;padding:18px 20px 12px;align-items:center;flex-wrap:wrap;column-gap:18px;row-gap:10px}
+  .jv-right,.jv-nav{display:contents}
+  .jv-logo{margin-right:auto;gap:12px}
+  .jv-verse{order:3;flex-basis:100%;max-width:none;margin-right:0;text-align:center;font-size:13px;padding:10px 0 6px;border-top:1px solid rgba(242,237,226,.12)}
+  .jv-word{font-size:60px;-webkit-text-stroke:.6px var(--jv-krem);padding-bottom:11px}
+  .jv-j{font-size:74px;-webkit-text-stroke:4.5px var(--jv-gull);margin-right:-1px}
+  .jv-vline{height:46px}
+  .jv-sub{font-size:10px;letter-spacing:3px}
+  .jv-btn,.jv-sep{display:none}
+  .jv-burger{display:flex}
+  .jv-search{position:static}
+  .jv-search form{left:20px;right:20px;top:100%}
+  .jv-search input{flex:1;width:auto}
+  .jv-menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px 20px 16px;background:var(--jv-petrol);border-bottom:3px solid var(--jv-gull);z-index:50}
+  .jv-menu a{display:block;padding:14px 0;border-bottom:1px solid rgba(242,237,226,.12)}
+  .jv-toggle:checked ~ .jv-menu{display:flex}
+}
+@media (max-width:420px){.jv-sub{display:none}.jv-vline{display:none}}
+
+/* ---------- Bunn (kopiert fra dagens javis.no) ---------- */
+.jv-footer{--jv-petrol:#1F3B3A;--jv-gull:#E0B65E;--jv-krem:#F2EDE2;background:var(--jv-petrol);color:var(--jv-krem);border-top:3px solid var(--jv-gull);font-family:'Jost','Helvetica Neue',Arial,sans-serif;line-height:normal}
+.jv-footer *{box-sizing:border-box}
+.jv-footer a{color:inherit;text-decoration:none}
+.jv-footer a:hover{color:var(--jv-gull)}
+.jv-footer a:focus-visible{outline:2px solid var(--jv-gull);outline-offset:4px}
+.jv-fwrap{max-width:1440px;margin:0 auto;padding:64px 120px 48px;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:56px}
+.jv-flogo{display:inline-flex;align-items:flex-end;align-items:last baseline;gap:16px}
+.jv-fword{font-family:'Poiret One','Futura',sans-serif;font-size:72px;line-height:.86;letter-spacing:.04em;color:var(--jv-krem);-webkit-text-stroke:.6px var(--jv-krem);padding-bottom:13px;white-space:nowrap}
+.jv-fj{color:var(--jv-gull);font-size:90px;-webkit-text-stroke:5px var(--jv-gull);margin-right:2px}
+.jv-fvline{width:1px;height:50px;background:var(--jv-gull);opacity:.6}
+.jv-fsub{display:flex;flex-direction:column;gap:2px;font-size:11px;font-weight:600;letter-spacing:3px;line-height:1.3;color:var(--jv-gull)}
+.jv-byline{margin:14px 0 0;font-size:16px}
+.jv-fhead{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:3px;color:var(--jv-gull)}
+.jv-flist{list-style:none;margin:0;padding:0;font-size:15px;line-height:2}
+.jv-flist a{opacity:.85}
+.jv-flist a:hover{opacity:1}
+.jv-fbottom{max-width:1200px;margin:0 auto;border-top:1px solid rgba(242,237,226,.22);min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:13px;opacity:.8}
+@media (max-width:1440px){.jv-fbottom{margin:0 120px}}
+@media (max-width:900px){
+  .jv-fwrap{grid-template-columns:1fr 1fr;padding:40px 24px 28px;gap:32px 16px}
+  .jv-fbrand{grid-column:1 / -1}
+  .jv-fword{font-size:56px;-webkit-text-stroke:.5px var(--jv-krem);padding-bottom:10px}
+  .jv-fj{font-size:70px;-webkit-text-stroke:4.2px var(--jv-gull)}
+  .jv-flogo{gap:12px}
+  .jv-fvline{height:44px}
+  .jv-fsub{font-size:10px}
+  .jv-byline{font-size:15px}
+  .jv-fbottom{margin:0 24px;flex-direction:column;align-items:flex-start;justify-content:center;padding:16px 0;font-size:12px}
+}
+
+/* ---------- Forsiden ---------- */
+.jv-seksjon{padding:28px 0}
+.jv-salvie{background:var(--jv-salvie)}
+.jv-sand{background:var(--jv-sand)}
+.jv-ticker{max-width:1200px;margin:18px auto 0;padding:8px 14px;border:1px solid #ccc;background:#fff;font-size:17px}
+.jv-ticker b{font-weight:700}
+.jv-ticker a{margin-left:6px}
+.jv-hero{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;grid-template-rows:240px 240px;gap:8px}
+.jv-hero .jv-flis:first-child{grid-row:1 / 3}
+.jv-flis{position:relative;display:block;overflow:hidden;background:#2b3b3a;color:#fff;text-decoration:none}
+.jv-flis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.jv-flis:hover img{transform:scale(1.04)}
+.jv-flis::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,0) 60%)}
+.jv-flis span{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;font-family:Inter,sans-serif;font-weight:600;font-size:17px;line-height:1.25}
+.jv-hero .jv-flis:first-child span{font-size:30px}
+.jv-merke{position:absolute;top:8px;left:8px;z-index:1;background:#fff;color:#111;font-size:11px;font-weight:600;padding:2px 7px;border-radius:2px}
+.jv-bok{grid-column:4;grid-row:1 / 3;background:var(--jv-salvie);border:1px solid #c9d1bd;padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.jv-bok img{max-height:330px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.jv-knapp{display:inline-block;background:var(--jv-gull);color:var(--jv-petrol);padding:8px 18px;font-weight:600;text-decoration:none;border-radius:2px}
+.jv-hero.har-bok{grid-template-columns:2fr 1fr 1fr 1fr}
+.jv-hero.har-bok .jv-flis:nth-child(n+2){grid-column:auto}
+.jv-karusell{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.jv-kort{flex:0 0 260px;scroll-snap-align:start;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);text-decoration:none;color:inherit}
+.jv-kort .jv-flis{height:150px}
+.jv-kort p{margin:0;padding:12px 14px 16px;font-size:14px;line-height:1.5}
+.jv-sitat{max-width:1200px;margin:24px auto;border:1px solid #c8b98f;padding:26px;text-align:center;font-family:Spectral,serif}
+.jv-sitat small{display:block;color:#7a6a3e;letter-spacing:.05em}
+.jv-sitat blockquote{margin:12px 0;font-size:22px}
+.jv-rutenett{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jv-rutenett .jv-flis{height:150px}
+.jv-sidetall{display:flex;justify-content:center;gap:10px;margin:22px 0 0;font-family:Jost,sans-serif}
+.jv-sidetall a,.jv-sidetall span{display:inline-flex;min-width:34px;height:34px;align-items:center;justify-content:center;border:1px solid var(--jv-petrol);text-decoration:none;padding:0 8px}
+.jv-sidetall span{background:var(--jv-petrol);color:var(--jv-gull)}
+.jv-videoer{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.jv-videoer a{text-decoration:none;color:inherit;font-weight:500;font-size:15px}
+.jv-videoer .jv-flis{height:170px;border-radius:6px;margin-bottom:8px}
+.jv-videoer .jv-flis::after{display:none}
+.jv-nyheter{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.jv-nyhet{background:#fff;border-top:3px solid #8a1c1c;padding:16px;font-size:14px;display:flex;flex-direction:column}
+.jv-nyhet .kilde{color:#8a1c1c;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.jv-nyhet time{display:block;color:#666;font-size:12px;margin:8px 0}
+.jv-nyhet h3{margin:0 0 8px;font-size:17px;line-height:1.3}
+.jv-nyhet p{flex:1;margin:0 0 12px}
+.jv-nyhet a{color:#8a1c1c;font-weight:600;text-decoration:none}
+.jv-fag{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.jv-fagkort{background:#eef5f1;border-radius:6px;padding:14px;font-size:13px}
+.jv-fagkort .type{display:inline-block;background:#cfe6db;color:#1f5a46;font-size:10px;font-weight:700;letter-spacing:.1em;padding:2px 8px;border-radius:10px;text-transform:uppercase}
+.jv-fagkort .aar{float:right;font-weight:700}
+.jv-fagkort h3{font-size:15px;margin:10px 0 6px;line-height:1.3}
+.jv-fagkort em{display:block;color:#555}
+.jv-fagkort a{display:inline-block;margin-top:8px;color:#1f5a46;text-decoration:none}
+.jv-tittel{font-family:'Poiret One','Jost',sans-serif;color:var(--jv-petrol);font-size:40px;margin:0 0 18px}
+@media (max-width:960px){
+  .jv-hero{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .jv-hero .jv-flis{height:200px}
+  .jv-hero .jv-flis:first-child{grid-column:1 / -1;grid-row:auto;height:300px}
+  .jv-bok{grid-column:1 / -1;grid-row:auto}
+  .jv-nyheter,.jv-fag,.jv-videoer{grid-template-columns:1fr 1fr}
+  .jv-rutenett{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .jv-nyheter,.jv-fag,.jv-videoer,.jv-rutenett{grid-template-columns:1fr}
+}
+
+/* ---------- Innlegg og sider ---------- */
+.jv-brodsmuler{max-width:900px;margin:26px auto 0;padding:0 24px;font-size:14px}
+.jv-brodsmuler a{text-decoration:none}
+.jv-artikkel{max-width:900px;margin:0 auto;padding:18px 24px 60px}
+.jv-artikkel .jv-toppbilde{width:100%;margin:10px 0 24px;border-radius:4px}
+.jv-meta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:14px;color:#555;margin:6px 0 22px}
+.jv-meta a{color:var(--jv-petrol);font-weight:600;text-decoration:none}
+.jv-artikkel h1{font-family:Inter,sans-serif;font-size:36px;line-height:1.2;margin:8px 0 8px}
+.jv-innhold{font-size:17px;line-height:1.75}
+.jv-innhold h2,.jv-innhold h3{line-height:1.3;margin-top:1.6em}
+.jv-innhold blockquote{border-left:3px solid var(--jv-gull);margin:1.4em 0;padding:.2em 1.2em;color:#333;font-style:italic}
+.jv-innhold iframe{max-width:100%}
+.jv-innhold figure{margin:1.5em 0}
+.jv-innhold figcaption{font-size:14px;color:#666}
+.jv-del{display:flex;gap:8px;margin:36px 0 0;padding-top:20px;border-top:1px solid #ddd;font-size:14px}
+.jv-del a{border:1px solid var(--jv-petrol);padding:6px 12px;text-decoration:none}
+.jv-relaterte{margin-top:40px}
+
+/* ---------- Arkiv / kategorier ---------- */
+.jv-arkiv{max-width:1200px;margin:0 auto;padding:30px 24px 60px}
+.jv-arkiv .jv-tittel{font-size:44px}
+.jv-liste{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.jv-liste article a.bilde{display:block;aspect-ratio:16/10;overflow:hidden;background:#e5e5e5;border-radius:4px}
+.jv-liste article img{width:100%;height:100%;object-fit:cover}
+.jv-liste h2{font-size:19px;line-height:1.3;margin:12px 0 6px}
+.jv-liste h2 a{color:var(--jv-petrol);text-decoration:none}
+.jv-liste h2 a:hover{color:var(--jv-gull-mork)}
+.jv-liste .dato{font-size:13px;color:var(--jv-gull-mork)}
+.jv-liste p{font-size:15px;margin:6px 0 10px}
+.jv-lesmer{display:inline-block;border:1px solid var(--jv-petrol);color:var(--jv-petrol);padding:7px 16px;font-family:Jost,sans-serif;font-size:13px;font-weight:600;letter-spacing:2px;text-decoration:none}
+.jv-lesmer:hover{background:var(--jv-petrol);color:var(--jv-gull)}
+@media (max-width:900px){.jv-liste{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.jv-liste{grid-template-columns:1fr}.jv-artikkel h1{font-size:28px}}
+
+.jv-band{background:#203556;color:#F1F3F8;padding:30px 0;text-align:center;font-family:Spectral,Georgia,serif}
+.jv-band blockquote{margin:0 auto 10px;max-width:900px;font-size:21px;line-height:1.5}
+.jv-band figure{margin:0}
+.jv-band figcaption{font-size:15px;opacity:.85}
+.jv-band a{color:#E0B65E}
+.jv-kvb{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:center}
+.jv-kvb .jv-sitat{margin:0;background:#fff;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.jv-kvb .jv-sitat blockquote{font-size:19px}
+@media (max-width:960px){.jv-kvb{grid-template-columns:1fr}}
+.jv-toppvideo{margin:10px 0 24px}.jv-toppvideo iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:4px}

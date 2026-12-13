@@ -1,0 +1,9 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0"><channel>
+<title>{{ site.navn }}</title><link>{{ site.url }}/</link><description>{{ site.beskrivelse }}</description><language>nb-NO</language>
+{% for p in collections.innlegg | limit(30) %}<item><title>{{ p.data.title }}</title><link>{{ site.url }}{{ p.url }}</link><guid>{{ site.url }}{{ p.url }}</guid><pubDate>{{ p.date.toUTCString() }}</pubDate><description>{{ (p.data.excerpt or p.templateContent) | utdrag(60) }}</description></item>
+{% endfor %}</channel></rss>

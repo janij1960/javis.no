@@ -1,0 +1,230 @@
+{
+  "_forklaring": "Fagartikler og bøker. Felter: type, aar, tittel, forfattere, tidsskrift, lenke (DOI), pdf (fulltekst på javis.no, valgfritt).",
+  "liste": [
+    {
+      "type": "Artikkel",
+      "aar": 2026,
+      "tittel": "How can leaders in the local church deal with resistance to change",
+      "forfattere": "Jenssen & Dramstad",
+      "tidsskrift": "Scandinavian Journal for Leadership and Theology, 13",
+      "lenke": "https://doi.org/10.53311/sjlt.v13.110",
+      "pdf": ""
+    },
+    {
+      "type": "Bok",
+      "aar": 2026,
+      "tittel": "Kirkeledelse: Ledelse- og organisasjonsfaglige perspektiver på menighetsutvikling",
+      "forfattere": "Jenssen",
+      "tidsskrift": "SJLT Publishing",
+      "lenke": "https://doi.org/10.53311/sjlt.pub2601",
+      "pdf": ""
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2024,
+      "tittel": "Perspectives on Christian Revivals and Societal Change",
+      "forfattere": "Liland, Andersen & Jenssen",
+      "tidsskrift": "European Journal of Theology, 33(2)",
+      "lenke": "https://doi.org/10.5117/EJT2024.2.006",
+      "pdf": "/wp-content/uploads/2025/12/PerspectivesonChristianRevivalsandSocietalChange_authorsacceptedmanuscript.pdf"
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2023,
+      "tittel": "The significance of the senior pastor for change and growth",
+      "forfattere": "Jenssen & Mella",
+      "tidsskrift": "Scandinavian Journal for Leadership and Theology, 10",
+      "lenke": "https://doi.org/10.53311/sjlt.v10.90",
+      "pdf": "/wp-content/uploads/2025/02/TheSignificanceoftheSeniorPastorforChangeandGrowth.pdf"
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2020,
+      "tittel": "How Church Leadership May Influence Growth by Applying an Organizational Life Cycle Perspective",
+      "forfattere": "Jenssen",
+      "tidsskrift": "Scandinavian Journal for Leadership and Theology, 7",
+      "lenke": "https://doi.org/10.53311/sjlt.v7.48",
+      "pdf": "/wp-content/uploads/2025/02/Artikkel-4-SJLT-7-2020-Church-development-1-14.pdf"
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2019,
+      "tittel": "How Can Strategic Leadership be Applied to the Development of the Local Church?",
+      "forfattere": "Jenssen",
+      "tidsskrift": "Scandinavian Journal for Leadership and Theology, 6",
+      "lenke": "https://doi.org/10.53311/sjlt.v6.42",
+      "pdf": "/wp-content/uploads/2025/12/How-Can-Strategic-Leadership-be-Applied-to-the-Development-of-the-Local-Church.pdf"
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2018,
+      "tittel": "Leadership and church identity",
+      "forfattere": "Jenssen",
+      "tidsskrift": "Scandinavian Journal for Leadership and Theology, 5",
+      "lenke": "https://doi.org/10.53311/sjlt.v5.33",
+      "pdf": "/wp-content/uploads/2025/02/Leadershipandchurchidentity-2.pdf"
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2016,
+      "tittel": "Hvordan bør menigheter arbeide med endring?",
+      "forfattere": "Jenssen",
+      "tidsskrift": "Scandinavian Journal for Leadership and Theology, 3",
+      "lenke": "https://doi.org/10.53311/sjlt.v3.16",
+      "pdf": "/wp-content/uploads/2025/12/Endring-Artikkel-5-SJLT-3-2016-formatert-3.pdf"
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2015,
+      "tittel": "Inspirational Sources for Church Development",
+      "forfattere": "Jenssen",
+      "tidsskrift": "Scandinavian Journal for Leadership and Theology, 2",
+      "lenke": "https://doi.org/10.53311/sjlt.v2i.6",
+      "pdf": "/wp-content/uploads/2025/02/Artikkel-4-SJLT-15-2015-JI-Jenssen-2.pdf"
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2014,
+      "tittel": "Ledelse, organisering og nådegaver i menigheter",
+      "forfattere": "Jenssen & Birkeland",
+      "tidsskrift": "Scandinavian Journal for Leadership and Theology, 1",
+      "lenke": "https://doi.org/10.53311/2014.1.7",
+      "pdf": "/wp-content/uploads/2025/02/SJLT-1-2014-Pub-artikler-Jenssen-Birkeland.pdf"
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2025,
+      "tittel": "Decoding the Pygmalion Language of Top CEOs",
+      "forfattere": "Toft & Jenssen",
+      "tidsskrift": "Corporate Communications",
+      "lenke": "https://doi.org/10.1108/CCIJ-10-2024-0188",
+      "pdf": "/wp-content/uploads/2025/12/Decoding-the-Pygmalion-language-of-top-CEOs-the-communication-of-high-positive-expectations-in-CEO-letters.pdf"
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2025,
+      "tittel": "Does Religion Affect Motivation and Job Satisfaction in Academia?",
+      "forfattere": "Goncharuk, Jenssen & Vinot",
+      "tidsskrift": "Problems and Perspectives in Management, 23(3)",
+      "lenke": "https://doi.org/10.21511/ppm.23(3).2025.03",
+      "pdf": ""
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2022,
+      "tittel": "Orkestrert læring og global kulturbygging",
+      "forfattere": "Hekneby, Ingvaldsen, Benders, Jenssen & Lehland",
+      "tidsskrift": "Magma, 25(1)",
+      "lenke": "https://nye.econa.no/faglig-oppdatering/medlemsbladet-magma/1-2022/orkestrert-laring-og-global-kulturbygging",
+      "pdf": ""
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2013,
+      "tittel": "The Importance of Social Networks in the Norwegian Firewood Industry",
+      "forfattere": "Nybakk, Lunnan, Jenssen & Crespell",
+      "tidsskrift": "Biomass & Bioenergy, 57",
+      "lenke": "https://doi.org/10.1016/j.biombioe.2012.11.018",
+      "pdf": ""
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2012,
+      "tittel": "Innovation Strategy, Working Climate, and Financial Performance",
+      "forfattere": "Nybakk & Jenssen",
+      "tidsskrift": "International Journal of Innovation Management, 16(2)",
+      "lenke": "https://doi.org/10.1142/S1363919611003374",
+      "pdf": ""
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2010,
+      "tittel": "Organizational Innovation Promoters and Performance Effects",
+      "forfattere": "Jenssen & Åsheim",
+      "tidsskrift": "International Journal of Entrepreneurship and Innovation, 11(1)",
+      "lenke": "https://doi.org/10.5367/000000010790772476",
+      "pdf": ""
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2009,
+      "tittel": "Inter-organizational Innovation Promoters in Small, Knowledge-Intensive Firms",
+      "forfattere": "Jenssen & Nybakk",
+      "tidsskrift": "International Journal of Innovation Management, 13(3)",
+      "lenke": "https://doi.org/10.1142/S1363919609002376",
+      "pdf": ""
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2006,
+      "tittel": "The Performance Effect of Innovation in Shipping Companies",
+      "forfattere": "Jenssen & Randøy",
+      "tidsskrift": "Maritime Policy & Management, 33(4)",
+      "lenke": "https://doi.org/10.1080/03088830600895485",
+      "pdf": ""
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2004,
+      "tittel": "How do Corporate Champions Promote Innovations?",
+      "forfattere": "Jenssen & Jørgensen",
+      "tidsskrift": "International Journal of Innovation Management, 8(1)",
+      "lenke": "https://doi.org/10.1142/S1363919604000964",
+      "pdf": ""
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2004,
+      "tittel": "Sub-cultures and Entrepreneurship: Social Capital in Tanzanian Business",
+      "forfattere": "Jenssen & Kristiansen",
+      "tidsskrift": "Journal of Entrepreneurship, 13(1)",
+      "lenke": "https://doi.org/10.1177/097135570401300101",
+      "pdf": ""
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2003,
+      "tittel": "Innovation, Capabilities and Competitive Advantage in Norwegian Shipping",
+      "forfattere": "Jenssen",
+      "tidsskrift": "Maritime Policy & Management, 30(2)",
+      "lenke": "https://doi.org/10.1080/0308883032000084841",
+      "pdf": ""
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2002,
+      "tittel": "The Effect of Social Networks on Resource Access and Business Start-ups",
+      "forfattere": "Jenssen & Koenig",
+      "tidsskrift": "European Planning Studies, 10(8)",
+      "lenke": "https://doi.org/10.1080/0965431022000031301",
+      "pdf": ""
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2002,
+      "tittel": "Factors that Promote Innovation in Shipping Companies",
+      "forfattere": "Jenssen & Randøy",
+      "tidsskrift": "Maritime Policy & Management, 29(2)",
+      "lenke": "https://doi.org/10.1080/03088830110078346",
+      "pdf": ""
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2001,
+      "tittel": "Social Networks, Resources, and Entrepreneurship",
+      "forfattere": "Jenssen",
+      "tidsskrift": "International Journal of Entrepreneurship and Innovation, 2(2)",
+      "lenke": "https://doi.org/10.5367/000000001101298846",
+      "pdf": ""
+    },
+    {
+      "type": "Artikkel",
+      "aar": 2001,
+      "tittel": "The Effect of Founding Family Influence on Firm Value and Corporate Governance",
+      "forfattere": "Mishra, Randøy & Jenssen",
+      "tidsskrift": "Journal of International Financial Management & Accounting, 12(3)",
+      "lenke": "https://doi.org/10.1111/1467-646X.00073",
+      "pdf": ""
+    }
+  ]
+}

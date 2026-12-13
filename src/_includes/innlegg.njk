@@ -1,0 +1,38 @@
+---
+layout: base.njk
+---
+{% set hovedkat = (categories[0] or "uncategorized") | kategori(kategorier) %}
+<nav class="jv-brodsmuler" aria-label="Brødsmuler"><a href="/">Forsiden</a> / <a href="/category/{{ hovedkat.slug }}/">{{ hovedkat.navn }}</a> / {{ title }}</nav>
+<article class="jv-artikkel">
+  {% if video %}<div class="jv-toppvideo"><iframe src="https://www.youtube-nocookie.com/embed/{{ video | ytid }}" title="{{ title }}" allowfullscreen loading="lazy"></iframe></div>
+  {% elif image %}<img class="jv-toppbilde" src="{{ image }}" alt="{{ imageAlt or title }}">{% endif %}
+  <h1>{{ title }}</h1>
+  <div class="jv-meta">
+    <span>{{ site.forfatter }}</span>
+    <time datetime="{{ page.date | isodato }}">{{ page.date | dato }}</time>
+    {% for c in categories %}{% set k = c | kategori(kategorier) %}<a href="/category/{{ k.slug }}/">{{ k.navn }}</a>{% endfor %}
+    <span>{{ content | lesetid }} min lesetid</span>
+  </div>
+  <div class="jv-innhold">
+    {{ content | safe }}
+  </div>
+  <div class="jv-del">
+    Del:
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ site.url }}{{ page.url | urlencode }}" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://x.com/intent/tweet?url={{ site.url }}{{ page.url | urlencode }}" target="_blank" rel="noopener">X</a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ site.url }}{{ page.url | urlencode }}" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:?subject={{ title | urlencode }}&body={{ site.url }}{{ page.url | urlencode }}">E-post</a>
+  </div>
+  {% set beslektet = collections.perKategori[hovedkat.slug] %}
+  {% if beslektet and beslektet.length > 1 %}
+  <section class="jv-relaterte" data-pagefind-ignore>
+    <h2 class="jv-tittel" style="font-size:30px">Mer fra {{ hovedkat.navn }}</h2>
+    <div class="jv-rutenett">
+      {% set n = 0 %}{% for p in beslektet %}{% if p.url != page.url and n < 3 %}{% set n = n + 1 %}
+      <a class="jv-flis" href="{{ p.url }}">{% if p.data.image %}<img src="{{ p.data.image }}" alt="" loading="lazy">{% endif %}<span>{{ p.data.title }}</span></a>
+      {% endif %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</article>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ title | dump | safe }},"datePublished":"{{ page.date | isodato }}","author":{"@type":"Person","name":"Jan Inge Jenssen"},"publisher":{"@type":"Organization","name":"Javis"},"mainEntityOfPage":"{{ site.url }}{{ page.url }}"{% if image %},"image":"{{ site.url }}{{ image }}"{% endif %}}</script>

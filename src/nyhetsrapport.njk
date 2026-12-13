@@ -1,0 +1,20 @@
+---
+layout: base.njk
+title: Nyhetsrapport
+permalink: /nyhetsrapport/
+---
+<div class="jv-arkiv">
+  <h1 class="jv-tittel">Nyhetsrapport</h1>
+  {% if nyheter.saker.length %}<p>Sist oppdatert: {{ nyheter.saker[0].dato | dato }}</p>{% endif %}
+  <div class="jv-nyheter">
+    {% for n in nyheter.saker %}
+    <article class="jv-nyhet">
+      <span class="kilde">{{ n.kilde }}</span>
+      <time>{{ n.dato | dato }}</time>
+      <h3>{{ n.tittel }}</h3>
+      <p>{{ n.sammendrag }}</p>
+      <a href="{{ n.lenke }}" target="_blank" rel="noopener">Les saken →</a>
+    </article>
+    {% endfor %}
+  </div>
+</div>
