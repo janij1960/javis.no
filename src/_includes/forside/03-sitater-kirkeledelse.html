@@ -1,0 +1,272 @@
+<!-- javis.no sitatkarusell – lim hele blokken inn i en «Egendefinert HTML»-blokk -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&amp;family=Spectral:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+
+<style>
+.javis-sitater{
+  --bakgrunn:#203556;    /* samme blåfarge som bokomslaget */
+  --gull:#C29A45;        /* bytt til nøyaktig gullfarge fra logoen */
+  --tekst:#F1F3F8;
+  --tekst-dempet:#C3CBDD;
+  position:relative;
+  width:100%;
+  max-width:none;
+  margin:.5rem 0;
+  padding:.6rem .9rem;
+  display:flex;
+  align-items:center;
+  gap:clamp(.75rem,1.5vw,1.5rem);
+  background:var(--bakgrunn);
+  color:var(--tekst);
+  border-radius:4px;
+  border-top:3px solid var(--gull);
+  overflow:hidden;
+  box-sizing:border-box;
+}
+.javis-sitater *{box-sizing:border-box;}
+.javis-sitater__merke{
+  position:absolute;
+  top:0;
+  left:.6rem;
+  font-family:"Poiret One",Georgia,serif;
+  font-size:clamp(2rem,3vw,3.5rem);
+  line-height:1;
+  color:var(--gull);
+  opacity:.9;
+  pointer-events:none;
+  user-select:none;
+}
+.javis-sitater__vindu{flex:1 1 auto;min-width:0;overflow:hidden;touch-action:pan-y;}
+.javis-sitater__bok{flex:0 0 auto;display:block;line-height:0;}
+.javis-sitater__bok img{display:block;width:clamp(68px,7vw,118px);height:auto;border:2px solid var(--gull);box-shadow:0 4px 14px rgba(0,0,0,.35);}
+.javis-sitater__bok:focus-visible{outline:2px solid var(--tekst);outline-offset:3px;}
+.javis-sitater__spor{
+  display:flex;
+  transition:transform .9s cubic-bezier(.45,.05,.25,1);
+  will-change:transform;
+}
+.javis-sitat{
+  flex:0 0 100%;
+  min-width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  margin:0;
+  padding:clamp(1rem,1.5vw,1.4rem) 0 0 clamp(.35rem,1.5vw,1.75rem);
+}
+.javis-sitat blockquote{
+  margin:0;
+  padding:0;
+  border:0;
+  max-width:60ch;
+  font-family:"Spectral",Georgia,"Times New Roman",serif;
+  font-weight:400;
+  font-size:clamp(1rem,.7rem + .9vw,1.55rem);
+  line-height:1.45;
+  color:var(--tekst);
+  background:none;
+}
+.javis-sitat blockquote p{margin:0;}
+.javis-sitat figcaption{
+  margin-top:.35rem;
+  font-family:"Spectral",Georgia,serif;
+  font-size:clamp(.82rem,.75rem + .3vw,1rem);
+  line-height:1.5;
+  color:var(--tekst-dempet);
+}
+.javis-sitat figcaption a{
+  color:var(--gull);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  text-decoration-thickness:1px;
+}
+.javis-sitat figcaption a:hover{color:var(--tekst);}
+.javis-sitat figcaption a:focus-visible{outline:2px solid var(--tekst);outline-offset:3px;}
+.javis-sitat .javis-sitat__note{font-style:italic;}
+@media (max-width:767px){
+  .javis-sitater{margin:0;padding:.45rem .7rem .55rem;}
+  .javis-sitat{padding:1rem 0 0 .35rem;}
+  .javis-sitat blockquote{font-size:1rem;line-height:1.4;}
+  .javis-sitat figcaption{font-size:.82rem;margin-top:.25rem;}
+  .javis-sitater__merke{font-size:2rem;}
+  .javis-sitater__bok img{width:68px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .javis-sitater__spor{transition:none;}
+}
+</style>
+
+<section class="javis-sitater" aria-label="Sitater fra javis.no">
+  <div class="javis-sitater__merke" aria-hidden="true">“</div>
+  <div class="javis-sitater__vindu">
+  <div class="javis-sitater__spor">
+<!-- SITATER START: nye sitater legges inn rett under denne linjen. Ikke slett merket. -->
+
+    <figure class="javis-sitat">
+      <blockquote><p>Enten man vil eller ikke, utvikles strategier.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 1</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Kirkens medlemmer har blitt vant til bemanning som er tilstrekkelig for vedlikehold, men ikke for vekst.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 5</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Hvis vi ikke lærer av samtidens lederskapsforskning, utelukker vi en kunnskapskilde som Paulus ikke gjorde.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 1</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Hvis man velger å ikke overføre viktige oppgaver til andre, blir lederne selv raskt flaskehalsen som hindrer utvikling og vekst.</p></blockquote>
+      <figcaption>Jan Inge Jenssen og Arne Mella, <a href="/kirkeledelse/">Kirkeledelse</a>, kap. 9</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Evangelisering og misjon er ikke bare aktiviteter som menigheten gjør, det er en del av dens vesen eller identitet.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 13</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Å utvikle tillit er ikke bare rettferdiggjort av dens positive effekter på endring, men det er et kristent fundament for lederskap.</p></blockquote>
+      <figcaption>Jan Inge Jenssen og Styrkår Dramstad, <a href="/kirkeledelse/">Kirkeledelse</a>, kap. 14</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Endringer må fremme både kvantitativ vekst og vekst i åndelige kvaliteter.</p></blockquote>
+      <figcaption>Jan Inge Jenssen og Arne Mella, <a href="/kirkeledelse/">Kirkeledelse</a>, kap. 9</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>En leder kan ikke bruke Gud som grunnlag for å drive igjennom handlingen på en manipulerende måte.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 8</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Lederutvelgelse og trening har … trolig ikke vært en tilstrekkelig høyt prioritert oppgave i våre menigheter.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 10</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Ledelse i menigheten må … tilpasses menighetens vesen.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 1</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Lederen er ikke alltid et offer for irrasjonell og dysfunksjonell motstand fra underordnede.</p></blockquote>
+      <figcaption>Jan Inge Jenssen og Styrkår Dramstad, <a href="/kirkeledelse/">Kirkeledelse</a>, kap. 14</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Topplederen og andre aktører er avhengig av tillit og gode relasjoner for å skape vekst og endring.</p></blockquote>
+      <figcaption>Jan Inge Jenssen og Arne Mella, <a href="/kirkeledelse/">Kirkeledelse</a>, kap. 9</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Om man skal være en menighet, må man la alle valg påvirkes av den teologisk uttrykte hensikten med menigheten.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 13</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Ledere bærer ofte for store byrder og det er ikke alltid like lett å delegere lederoppgavene.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 7</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Det er … ikke alltid riktig å tilpasse seg omgivelsenes krav.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 13</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Nivåinndelingen i menigheten innebærer ikke at det er ulik verdi på menneskene i menigheten.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 4</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Bevisst strategisk arbeid øker sjansene for endring, og dette er nok ikke annerledes i kirkelig sammenheng.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 6</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>En menighet må ha flere ulike lederfunksjoner og lederne må få et reelt lederansvar.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 4</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>At Gud virker gjennom ulike kanaler (Ordet, bønnen osv.), betyr imidlertid ikke at sosiologiske sammenhenger er uten betydning i kirker.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 13</figcaption>
+    </figure>
+
+    <figure class="javis-sitat">
+      <blockquote><p>Ledere i den lokale kirken bør … utvikle og praktisere en tjenende lederskapstilnærming i alt de foretar seg.</p></blockquote>
+      <figcaption><a href="/kirkeledelse/">Kirkeledelse</a>, kap. 1</figcaption>
+    </figure>
+
+<!-- SITATER SLUTT: ikke slett merket. -->
+  </div>
+  </div>
+  <a class="javis-sitater__bok" href="/kirkeledelse/" aria-label="Les boka Kirkeledelse"><img alt="Omslaget til boka Kirkeledelse av Jan Inge Jenssen" width="300" height="450" src="data:image/jpeg;base64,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"></a>
+</section>
+
+<script>
+(function(){
+  var INTERVALL = 8000; /* millisekunder mellom hvert sitat */
+  document.querySelectorAll('.javis-sitater').forEach(function(boks){
+    if (boks.dataset.klar) return; boks.dataset.klar = '1';
+    var spor = boks.querySelector('.javis-sitater__spor');
+    var sitater = spor.querySelectorAll('.javis-sitat');
+    var antall = sitater.length;
+    if (!antall) { boks.style.display = 'none'; return; }
+    if (antall < 2) return;
+
+    /* Kopi av første sitat legges bakerst, slik at karusellen glir videre fra siste til første i samme retning. */
+    var kopi = sitater[0].cloneNode(true);
+    kopi.setAttribute('aria-hidden', 'true');
+    kopi.querySelectorAll('a').forEach(function(a){ a.setAttribute('tabindex', '-1'); });
+    spor.appendChild(kopi);
+
+    var indeks = 0, timer = null, pause = false;
+
+    function flytt(i, animer){
+      if (!animer) spor.style.transition = 'none';
+      spor.style.transform = 'translateX(' + (-i * 100) + '%)';
+      if (!animer) { void spor.offsetWidth; spor.style.transition = ''; }
+      indeks = i;
+    }
+    function neste(){
+      if (indeks >= antall) flytt(0, false);
+      flytt(indeks + 1, true);
+      if (indeks === antall) setTimeout(function(){ if (indeks === antall) flytt(0, false); }, 950);
+    }
+    function forrige(){
+      if (indeks <= 0) flytt(antall, false);
+      flytt(indeks - 1, true);
+    }
+    function planlegg(){
+      clearTimeout(timer);
+      timer = setTimeout(function(){
+        if (!pause && !document.hidden) neste();
+        planlegg();
+      }, INTERVALL);
+    }
+
+    /* Stopper mens leseren holder musepekeren over eller har fokus i karusellen. */
+    boks.addEventListener('mouseenter', function(){ pause = true; });
+    boks.addEventListener('mouseleave', function(){ pause = false; });
+    boks.addEventListener('focusin', function(){ pause = true; });
+    boks.addEventListener('focusout', function(){ pause = false; });
+
+    /* Sveip på mobil og nettbrett. */
+    var startX = null;
+    boks.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive:true});
+    boks.addEventListener('touchend', function(e){
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX; startX = null;
+      if (Math.abs(dx) > 40) { dx < 0 ? neste() : forrige(); planlegg(); }
+    });
+
+    planlegg();
+  });
+})();
+</script>

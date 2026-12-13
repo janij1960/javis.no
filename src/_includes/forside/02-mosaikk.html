@@ -1,0 +1,220 @@
+<div id="javis-mosaikk" class="jm"><div class="jm-rad"><div class="jm-grid"><p class="jm-status">Hvis denne teksten blir stående, blokkerer WordPress JavaScript i denne blokken.</p></div><aside class="jm-bok"><a class="jm-boklenke" href="/kirkeledelse/" aria-label="Kirkeledelse – les boka"><span class="jm-omslag"><span class="jm-forf">Jan Inge Jenssen</span><svg class="jm-ikon" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="jm-sirkel"><circle cx="50" cy="50" r="48"/></clipPath></defs><circle cx="50" cy="50" r="48" fill="#1a2a47"/><g clip-path="url(#jm-sirkel)"><rect x="49" y="8" width="2.4" height="15" fill="#e8dfcd"/><rect x="44.5" y="12" width="11.4" height="2.4" fill="#e8dfcd"/><path d="M30 80 V54 L42 45 V33 L50.2 23 L58.4 33 V45 L70 54 V80 Z" fill="#e8dfcd"/><circle cx="24" cy="62" r="4.5" fill="#cfc6b3"/><path d="M14 100 Q14 70 24 68 Q34 70 34 100 Z" fill="#cfc6b3"/><circle cx="76" cy="62" r="4.5" fill="#cfc6b3"/><path d="M66 100 Q66 70 76 68 Q86 70 86 100 Z" fill="#cfc6b3"/><circle cx="37" cy="62" r="5" fill="#2a3a5a"/><path d="M25 100 Q25 71 37 69 Q49 71 49 100 Z" fill="#2a3a5a"/><circle cx="63" cy="62" r="5" fill="#2a3a5a"/><path d="M51 100 Q51 71 63 69 Q75 71 75 100 Z" fill="#2a3a5a"/><circle cx="50" cy="56" r="7" fill="#13203a"/><path d="M33 100 Q33 66 50 64 Q67 66 67 100 Z" fill="#13203a"/></g></svg><span class="jm-tittel">Kirkeledelse</span><span class="jm-under">Ledelse- og organisasjonsfaglige perspektiver på menighetsutvikling</span><span class="jm-forlag">SJLT Publishing</span></span></a><span class="jm-boktekst">Min nyeste bok</span><a class="jm-bokknapp" href="/kirkeledelse/">Les boka →</a></aside></div></div>
+<style>
+.jm{font-family:inherit;display:block;width:100%;max-width:none;margin:0;padding:0;box-sizing:border-box;justify-self:stretch;align-self:stretch}
+.jm-rad{display:flex;gap:6px;align-items:stretch}
+.jm-utenfor .jm-rad{gap:var(--jm-avstand,8px)}
+.jm-rad .jm-grid{flex:1 1 auto;min-width:0}
+.jm-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:16/9.1}
+.jm-status{grid-column:1 / -1;padding:1em 0;opacity:.7}
+.jm-tile{position:relative;overflow:hidden;display:block;background:#333;text-decoration:none}
+.jm-tile.stor{grid-row:span 2}
+.jm-lag{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;background:#444 center/cover no-repeat;transition:opacity 1.2s ease-in-out}
+.jm-lag.aktiv{opacity:1}
+.jm-lag h3{position:absolute;left:0;right:0;bottom:0;margin:0;padding:2.5em .8em .7em;color:#fff;font-size:1em;line-height:1.25;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.jm-tile.stor h3{font-size:1.6em;padding:3em 1em 1em}
+.jm-tile:hover h3,.jm-tile:focus h3{text-decoration:underline}
+.jm-tile:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.jm-bok{flex:0 0 22%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;box-sizing:border-box;background:transparent;border:2px solid rgba(0,0,0,.3);text-align:center}
+.jm-utenfor .jm-bok{flex:0 0 var(--jm-bokbredde,286px)}
+.jm-boklenke{flex:1 1 auto;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;text-decoration:none;container-type:inline-size;background:center/contain no-repeat}
+.jm-omslag{display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;max-height:100%;aspect-ratio:2/3;padding:7cqw 6cqw 6cqw;background:#253a63;color:#f3ece0;font-family:Georgia,'Times New Roman',serif;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .2s ease}
+.jm-boklenke:hover .jm-omslag{transform:translateY(-3px)}
+.jm-forf{font-size:5cqw;letter-spacing:.02em}
+.jm-ikon{width:62cqw;height:auto;display:block}
+.jm-tittel{font-size:12.5cqw;line-height:1;letter-spacing:-.01em}
+.jm-under{font-size:5.2cqw;line-height:1.3}
+.jm-forlag{font-size:4.2cqw}
+.jm-boktekst{color:#3d4f51;font-size:.95em}
+.jm-bokknapp{display:inline-block;padding:7px 16px;background:#c8a44d;color:#1b2a44;text-decoration:none;border-radius:3px;font-weight:600}
+.jm-bokknapp:hover{background:#d8b65e}
+@media (max-width:700px){.jm-rad{flex-direction:column}.jm-bok{flex:none}.jm-boklenke{flex:none;max-width:260px}.jm-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;aspect-ratio:auto}.jm-tile{aspect-ratio:4/3}.jm-tile.stor{grid-row:auto;grid-column:span 2;aspect-ratio:16/10}.jm-tile.stor h3{font-size:1.3em}}
+@media (prefers-reduced-motion:reduce){.jm-lag{transition:none}.jm-omslag{transition:none}}
+</style>
+<script>
+(function(){
+  var ANTALL=20, FELTER=5, INTERVALL=5000, FORSINKELSE=120, MAKSBREDDE=0;
+  var UTELAT_KATEGORI_ID=123;          // kategorien «Nyheter»
+  var UTELAT_KATEGORI_NAVN='nyheter';  // brukes for RSS-reserven
+  var UTELAT_INNLEGG=13175;            // Nyhetsrapport-innlegget
+  var BOKBILDE='';                     // valgfritt: URL til ekte forsidebilde erstatter den tegnede forsiden
+  var BOKBREDDE=286;                   // bredden på sidebaren i margen (px)
+  var BOKAVSTAND=8;                    // avstand mellom mosaikk og sidebar (px)
+  var CACHE_NOKKEL='jm-saker-v1';      // lagrer sakene i nettleseren for raskere visning
+  var CACHE_MAKS=24*60*60*1000;        // bruk lagrede saker i inntil ett døgn (oppdateres i bakgrunnen)
+  var AMP=String.fromCharCode(38);
+  function init(){
+    var root=document.getElementById('javis-mosaikk');
+    if(!root){return;}
+    if(root.getAttribute('data-klar')){return;}
+    root.setAttribute('data-klar','1');
+    root.style.setProperty('--jm-bokbredde',BOKBREDDE+'px');
+    root.style.setProperty('--jm-avstand',BOKAVSTAND+'px');
+    var grid=root.querySelector('.jm-grid');
+    var posts=[], tiles=[], index=0, timer=null;
+    var rolig=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(BOKBILDE){
+      var bokLenke=root.querySelector('.jm-boklenke');
+      var omslag=root.querySelector('.jm-omslag');
+      if(bokLenke){bokLenke.style.backgroundImage='url("'+BOKBILDE+'")';}
+      if(omslag){omslag.style.visibility='hidden';}
+    }
+    function sentrer(){
+      var forelder=root.parentElement;
+      if(!forelder){return;}
+      var cs=getComputedStyle(forelder);
+      var pl=parseFloat(cs.paddingLeft)||0, pr=parseFloat(cs.paddingRight)||0;
+      var tilgjengelig=forelder.clientWidth-pl-pr;
+      if(tilgjengelig<=0){return;}
+      var basis=MAKSBREDDE?Math.min(MAKSBREDDE,tilgjengelig):tilgjengelig;
+      var fr=forelder.getBoundingClientRect();
+      var innholdVenstre=fr.left+(parseFloat(cs.borderLeftWidth)||0)+pl;
+      var onsketVenstre=innholdVenstre+(tilgjengelig-basis)/2;
+      var hoyreRom=document.documentElement.clientWidth-(onsketVenstre+basis);
+      var utenfor=window.innerWidth>700 ? hoyreRom>=BOKBREDDE+BOKAVSTAND+10 : false;
+      if(utenfor){root.classList.add('jm-utenfor');}else{root.classList.remove('jm-utenfor');}
+      var bredde=utenfor ? basis+BOKBREDDE+BOKAVSTAND : basis;
+      root.style.setProperty('width',bredde+'px','important');
+      root.style.setProperty('max-width',bredde+'px','important');
+      root.style.setProperty('margin-left','0px','important');
+      root.style.setProperty('margin-right','0px','important');
+      root.style.setProperty('margin-bottom','0px','important');
+      var naa=root.getBoundingClientRect().left;
+      var flytt=Math.round(onsketVenstre-naa);
+      root.style.setProperty('margin-left',flytt+'px','important');
+    }
+    function el(tag,cls,txt){var e=document.createElement(tag);if(cls){e.className=cls;}if(txt){e.textContent=txt;}return e;}
+    function tekst(html){var d=new DOMParser().parseFromString(html||'','text/html');return (d.body.textContent||'').replace(/\s+/g,' ').trim();}
+    function lesCache(){
+      try{
+        var c=JSON.parse(localStorage.getItem(CACHE_NOKKEL)||'null');
+        if(c){if(c.p){if(c.p.length){if(Date.now()-c.t<CACHE_MAKS){return c.p;}}}}
+      }catch(e){}
+      return null;
+    }
+    function skrivCache(liste){try{localStorage.setItem(CACHE_NOKKEL,JSON.stringify({t:Date.now(),p:liste}));}catch(e){}}
+    function vis(nyIndex,animer){
+      var n=posts.length;
+      index=((nyIndex%n)+n)%n;
+      tiles.forEach(function(tile,k){
+        var p=posts[(index+k)%n];
+        var lagene=tile.querySelectorAll('.jm-lag');
+        var aktiv=tile.querySelector('.jm-lag.aktiv');
+        var ny=aktiv===lagene[0]?lagene[1]:lagene[0];
+        ny.style.backgroundImage=p.bilde?'url("'+p.bilde+'")':'none';
+        ny.querySelector('h3').textContent=p.tittel;
+        tile.href=p.link;
+        tile.setAttribute('aria-label',p.tittel);
+        setTimeout(function(){
+          ny.classList.add('aktiv');
+          if(aktiv){aktiv.classList.remove('aktiv');}
+        },animer?k*FORSINKELSE:0);
+      });
+    }
+    function forhandslastResten(){
+      var last=function(){
+        posts.forEach(function(p,i){if(i>=FELTER){if(p.bilde){var img=new Image();img.src=p.bilde;}}});
+      };
+      if(document.readyState==='complete'){setTimeout(last,1000);}
+      else{window.addEventListener('load',function(){setTimeout(last,1000);});}
+    }
+    function render(){
+      grid.innerHTML='';
+      tiles=[];
+      var felter=Math.min(FELTER,posts.length);
+      for(var k=0;k<felter;k++){
+        var a=el('a','jm-tile'+(k===0?' stor':''));
+        for(var l=0;l<2;l++){var lag=el('div','jm-lag');lag.setAttribute('aria-hidden','true');lag.appendChild(el('h3'));a.appendChild(lag);}
+        grid.appendChild(a);
+        tiles.push(a);
+      }
+      vis(0,false);
+      forhandslastResten();
+      sentrer();
+    }
+    function start(){if(rolig){return;}if(posts.length<=FELTER){return;}stop();timer=setInterval(function(){vis(index+1,true);},INTERVALL);}
+    function stop(){if(timer){clearInterval(timer);timer=null;}}
+    function bildeFra(p){
+      var emb=p._embedded||{}, fm=emb['wp:featuredmedia'];
+      if(!fm){return '';}
+      if(!fm[0]){return '';}
+      var md=fm[0].media_details;
+      if(md){if(md.sizes){if(md.sizes.large){return md.sizes.large.source_url;}}}
+      return fm[0].source_url||'';
+    }
+    function fraRest(data){
+      return data
+        .filter(function(p){
+          if(p.id===UTELAT_INNLEGG){return false;}
+          if(p.categories){if(p.categories.indexOf(UTELAT_KATEGORI_ID)>-1){return false;}}
+          return true;
+        })
+        .map(function(p){return {link:p.link,tittel:tekst(p.title.rendered),bilde:bildeFra(p)};});
+    }
+    function felt(item,tag){var e=item.getElementsByTagName(tag)[0];return e?e.textContent:'';}
+    function iUtelattKategori(item){
+      var kat=item.getElementsByTagName('category');
+      for(var j=0;j<kat.length;j++){
+        if((kat[j].textContent||'').trim().toLowerCase()===UTELAT_KATEGORI_NAVN){return true;}
+      }
+      return false;
+    }
+    function fraRss(xml){
+      var doc=new DOMParser().parseFromString(xml,'text/xml');
+      var items=doc.getElementsByTagName('item'), ut=[];
+      for(var i=0;i<items.length;i++){
+        if(ut.length>=ANTALL){break;}
+        var it=items[i];
+        var link=felt(it,'link');
+        if(iUtelattKategori(it)){continue;}
+        if(link.indexOf('/nyhetsrapport')>-1){continue;}
+        var html=new DOMParser().parseFromString(felt(it,'content:encoded')||felt(it,'description'),'text/html');
+        var img=html.querySelector('img');
+        ut.push({link:link,tittel:tekst(felt(it,'title')),bilde:img?img.getAttribute('src'):''});
+      }
+      return ut;
+    }
+    function ferdig(liste){
+      if(!liste.length){throw new Error('tom');}
+      skrivCache(liste);
+      posts=liste;
+      if(tiles.length){start();return;}
+      render();
+      start();
+    }
+    function feil(){
+      if(tiles.length){return;}
+      grid.innerHTML='';
+      grid.appendChild(el('p','jm-status','Sakene kunne ikke hentes. Verken REST API eller RSS-feeden svarte.'));
+    }
+    root.addEventListener('mouseenter',stop);
+    root.addEventListener('mouseleave',start);
+    root.addEventListener('focusin',stop);
+    root.addEventListener('focusout',start);
+    var rt;
+    window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(sentrer,100);});
+    window.addEventListener('load',sentrer);
+    sentrer();
+    var lagret=lesCache();
+    if(lagret){posts=lagret;render();start();}
+    else{grid.innerHTML='';grid.appendChild(el('p','jm-status','Laster saker …'));}
+    var url='/wp-json/wp/v2/posts?per_page='+ANTALL
+      +AMP+'_embed=wp:featuredmedia'
+      +AMP+'_fields=id,link,title,categories,_links,_embedded'
+      +AMP+'categories_exclude='+UTELAT_KATEGORI_ID
+      +AMP+'exclude='+UTELAT_INNLEGG;
+    fetch(url)
+      .then(function(r){if(!r.ok){throw new Error('rest');}return r.json();})
+      .then(function(d){ferdig(fraRest(d));})
+      .catch(function(){
+        return fetch('/feed/')
+          .then(function(r){if(!r.ok){throw new Error('rss');}return r.text();})
+          .then(function(x){ferdig(fraRss(x));});
+      })
+      .catch(feil);
+  }
+  if(document.getElementById('javis-mosaikk')){init();}
+  else{
+    if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+  }
+})();
+</script>

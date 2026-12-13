@@ -1,0 +1,281 @@
+<div class="javis-nk" data-intervall="10000" data-antall="10" data-totalt="25" data-kilde="ja" role="region" aria-roledescription="karusell" aria-label="Nyheter fra utvalgte kilder" style="margin:.5rem 0;padding:.3rem 0;border-top:1px solid #000;border-bottom:1px solid #000;overflow:hidden;background:#fff;color:#000;">
+<div class="javis-nk__status" style="min-height:2em;display:flex;align-items:center;color:#000;">Henter nyheter …</div>
+</div>
+<script>
+(function(){
+  var NYHETER_URL = '/wp-json/javis/v1/nyheter';
+  var OVERSETT_URL = '/wp-json/javis/v1/oversett';
+  var MAKS_VENT = 45000; // oversettelsen får jobbe i bakgrunnen; engelske titler vises imens
+  var LAGER = 'javis-nk-oversatt';
+
+  // ---- Sport, underholdning og kjendisstoff (som før) ----
+  var SPERR_ADRESSE = ['/spotlight/', '/sports/', '/sport/', '/entertainment/', '/celebrity/', '/celebrities/', '/hollywood/', '/music/', '/movies/', '/tv/', '/lifestyle/'];
+  var SPERR_KATEGORI = ['sport', 'entertainment', 'celebrit', 'hollywood', 'music', 'movies', 'television', 'lifestyle', 'nfl', 'nba', 'mlb', 'nhl', 'soccer', 'football', 'baseball', 'basketball', 'hockey', 'golf', 'tennis', 'olympic'];
+  var SPERR_ORD = ['NFL', 'NBA', 'MLB', 'NHL', 'NCAA', 'UFC', 'WWE', 'Super Bowl', 'World Series', 'Stanley Cup', 'World Cup', 'Olympics', 'Olympic', 'quarterback', 'touchdown', 'playoff', 'playoffs', 'Oscars', 'Oscar', 'Grammy', 'Grammys', 'Emmy', 'Emmys', 'Golden Globes', 'Hollywood', 'red carpet', 'actress', 'actor', 'pop star', 'rapper', 'celebrity', 'celebrities', 'Kardashian', 'Taylor Swift', 'Beyonce', 'Met Gala', 'box office'];
+
+  // ---- Reklame, sponset innhold, betalt innhold, affiliate- og tilbudssaker ----
+  // Deler av nettadressen som avslører reklame (engelske og norske nettsteder)
+  var REKLAME_ADRESSE = [
+    '/sponsored/', '/sponsored-content/', '/sponsor/', '/sponsors/', '/sponsor-content/',
+    '/partner-content/', '/partner/', '/partners/', '/paid-content/', '/paid-post/', '/paidpost/', '/paid/',
+    '/advertorial/', '/advertorials/', '/advertisement/', '/advertising/', '/advert/', '/ad/', '/ads/',
+    '/promoted/', '/promotion/', '/promotions/', '/promo/', '/commercial/',
+    '/brandvoice/', '/brand-studio/', '/brandstudio/', '/branded/', '/branded-content/', '/brand-content/', '/native/',
+    '/deals/', '/deal/', '/coupons/', '/coupon/', '/shopping/', '/shop/', '/store/', '/marketplace/',
+    '/underscored/', '/cnn-underscored/', '/select/shopping/', '/buying-guide/', '/buying-guides/',
+    '/gift-guide/', '/gift-guides/', '/gifts/', '/product-reviews/', '/affiliate/', '/offers/',
+    '/annonse/', '/annonser/', '/annonsorinnhold/', '/annonsoerinnhold/', '/sponset/', '/partnerstudio/',
+    '/kommersielt/', '/kommersiell/', '/tilbud/', '/rabatt/', '/rabattkode/'
+  ];
+  // Kategorier fra RSS-strømmen som avslører reklame
+  var REKLAME_KATEGORI = [
+    'sponsor', 'partner content', 'paid content', 'paid post', 'advertorial', 'advertis', 'promoted',
+    'promotion', 'brandvoice', 'brand studio', 'branded', 'native ad', 'deals', 'shopping', 'coupon',
+    'affiliate', 'commerce', 'buying guide', 'gift guide', 'product review',
+    'annonse', 'annonsør', 'reklame', 'sponset', 'betalt innhold', 'kommersiell', 'rabatt'
+  ];
+  // Hele ord eller uttrykk i tittelen som avslører reklame
+  var REKLAME_ORD = [
+    'Sponsored', 'Sponsored Content', 'Sponsor Content', 'Partner Content', 'Paid Content', 'Paid Post',
+    'Paid partnership', 'Advertorial', 'Advertisement', 'Promoted', 'Presented by', 'Brought to you by',
+    'In partnership with', 'promo code', 'promo codes', 'coupon', 'coupons', 'coupon code', 'discount code',
+    'best deals', 'deal of the day', 'deals of the day', 'Black Friday deal', 'Black Friday deals',
+    'Black Friday sale', 'Black Friday sales', 'Cyber Monday deal', 'Cyber Monday deals', 'Cyber Monday sale',
+    'Prime Day', 'Amazon sale', 'on sale', 'buy now', 'shop now', 'shop the', 'gift guide', 'best gifts',
+    'buying guide', 'where to buy', 'we tested', 'affiliate', 'earn a commission',
+    'annonse', 'annonsørinnhold', 'sponset', 'sponsa', 'betalt innhold', 'i samarbeid med', 'reklame',
+    'rabattkode', 'rabattkoder', 'kjøp nå', 'Black Week'
+  ];
+  // Mønstre for tilbud, priser og merking av annonser
+  var REKLAME_MONSTER = [
+    /^\s*[\[(]?\s*(ad|ads|advert|advertisement|sponsored|sponsor|promoted|paid|partner|annonse|reklame|sponset|betalt)\s*[\]):|–—-]/i, // «Sponsored: …», «[Ad] …», «Annonse – …»
+    /\b\d{1,2}\s?%\s*off\b/i,                         // «40% off»
+    /\$\s?\d[\d,.]*\s+off\b/i,                        // «$50 off»
+    /\bsave\s+(up\s+to\s+)?(\$\s?\d|\d{1,2}\s?%)/i,  // «Save up to 30%»
+    /\bbest\b.*\b(to buy|right now|of 20\d\d)\b/i,    // «The best laptops to buy right now»
+    /\b\d{1,2}\s?%\s*rabatt\b/i                       // «30 % rabatt»
+  ];
+  // Felt i saken som kan inneholde ingress eller beskrivelse (de som finnes, sjekkes)
+  var BESKRIVELSESFELT = ['beskrivelse', 'ingress', 'sammendrag', 'description', 'summary', 'utdrag'];
+  // Felt som markerer reklame direkte, dersom strømmen sender dem
+  var REKLAMEFLAGG = ['sponset', 'sponsored', 'reklame', 'annonse', 'ad', 'isAd', 'erReklame'];
+
+  var KNAPPETEKST = 'Les mer →';
+  var SKILLETEGN = ': ';
+  var SKRIFTSTORRELSE = '1.1em';
+  var FARGE = '#000000';
+  var BAKGRUNN = '#ffffff';
+  var OVERGANG = 'transform 1.2s ease-in-out';
+  var OVERGANG_MS = 1250;
+
+  function css(el, regler){ for (var p in regler) el.style.setProperty(p, regler[p], 'important'); }
+  function dekod(s){ var t = document.createElement('textarea'); t.innerHTML = s; return t.value; }
+  function hent(url, valg, ms){
+    valg = valg || {};
+    var styring = (typeof AbortController === 'function') ? new AbortController() : null;
+    if (styring) valg.signal = styring.signal;
+    return new Promise(function(ok, feil){
+      var t = setTimeout(function(){ if (styring) styring.abort(); feil(new Error('tidsavbrudd')); }, ms);
+      fetch(url, valg).then(function(r){ clearTimeout(t); ok(r); }, function(e){ clearTimeout(t); feil(e); });
+    });
+  }
+
+  // Lager et regulært uttrykk som bare treffer hele ord (fungerer også med æ, ø og å)
+  function ordUttrykk(liste){
+    return new RegExp('(^|[^A-Za-z0-9ÆØÅæøåÄÖÜäöüÉéÈè])(' + liste.map(function(o){
+      return o.replace(/[.*+?^${}()|[\]\\]/g, function(c){ return '\\' + c; }).replace(/\s+/g, '\\s+');
+    }).join('|') + ')(?=$|[^A-Za-z0-9ÆØÅæøåÄÖÜäöüÉéÈè])', 'i');
+  }
+  var ordRegex = ordUttrykk(SPERR_ORD);
+  var reklameRegex = ordUttrykk(REKLAME_ORD);
+
+  function tekstErReklame(tekst){
+    if (!tekst) return false;
+    tekst = dekod(String(tekst)).replace(/<[^>]*>/g, ' ');
+    if (reklameRegex.test(tekst)) return true;
+    return REKLAME_MONSTER.some(function(m){ return m.test(tekst); });
+  }
+
+  function erReklame(sak){
+    // 1. Direkte flagg fra strømmen
+    if (REKLAMEFLAGG.some(function(f){ return sak[f] === true || sak[f] === 'ja' || sak[f] === 1 || sak[f] === '1'; })) return true;
+    // 2. Nettadressen
+    var lenke = (sak.lenke || '').toLowerCase();
+    if (REKLAME_ADRESSE.some(function(a){ return lenke.indexOf(a) !== -1; })) return true;
+    if (/[?&](utm_(campaign|medium|source)=[^&]*(sponsor|paid|partner|native|advert|affiliate)|sponsored=|ad_?id=)/.test(lenke)) return true;
+    // 3. Kategoriene
+    var kat = (sak.kategorier || []).join(' ').toLowerCase();
+    if (REKLAME_KATEGORI.some(function(k){ return kat.indexOf(k) !== -1; })) return true;
+    // 4. Tittelen og eventuell ingress/beskrivelse
+    if (tekstErReklame(sak.tittel)) return true;
+    return BESKRIVELSESFELT.some(function(f){ return typeof sak[f] === 'string' && tekstErReklame(sak[f]); });
+  }
+
+  function erUonsket(sak){
+    if (erReklame(sak)) return true;
+    var lenke = (sak.lenke || '').toLowerCase();
+    if (SPERR_ADRESSE.some(function(a){ return lenke.indexOf(a) !== -1; })) return true;
+    var kat = (sak.kategorier || []).join(' ').toLowerCase();
+    if (SPERR_KATEGORI.some(function(k){ return kat.indexOf(k) !== -1; })) return true;
+    return ordRegex.test(sak.tittel || '');
+  }
+
+  // Oversettelser som er husket i nettleseren
+  function lesLager(){ try { return JSON.parse(localStorage.getItem(LAGER)) || {}; } catch(e){ return {}; } }
+  function skrivLager(m){
+    try {
+      var n = Object.keys(m);
+      if (n.length > 300) n.slice(0, n.length - 300).forEach(function(x){ delete m[x]; });
+      localStorage.setItem(LAGER, JSON.stringify(m));
+    } catch(e){}
+  }
+
+  // Tar engelske titler, gir tilbake norske (eller engelske der oversettelsen ikke kom)
+  function oversettTitler(originaler){
+    var lager = lesLager();
+    var titler = originaler.map(function(o){ return lager[o] || null; });
+    var mangler = [];
+    titler.forEach(function(t, i){ if (!t) mangler.push(i); });
+    if (!mangler.length) return Promise.resolve(titler);
+
+    return hent(OVERSETT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tekster: mangler.map(function(i){ return originaler[i]; }) })
+    }, MAKS_VENT)
+    .then(function(r){ if (!r.ok) throw new Error('oversett ' + r.status); return r.json(); })
+    .then(function(d){
+      (d.oversatt || []).forEach(function(t, j){
+        var i = mangler[j];
+        if (i === undefined || !t) return;
+        var ny = dekod(t);
+        titler[i] = ny;
+        if (ny !== originaler[i]) lager[originaler[i]] = ny;
+      });
+      skrivLager(lager);
+      if (d.feil) console.warn('Javis karusell: ' + d.feil);
+    })
+    .catch(function(e){ console.warn('Javis karusell: oversettelsen feilet, viser engelsk', e); })
+    .then(function(){ return titler.map(function(t, i){ return t || originaler[i]; }); });
+  }
+
+  document.querySelectorAll('.javis-nk').forEach(function(k){
+    css(k, { 'background':BAKGRUNN, 'color':FARGE, 'border-top-color':FARGE, 'border-bottom-color':FARGE });
+    var perKilde = parseInt(k.dataset.antall, 10) || 10;
+    var totalt = parseInt(k.dataset.totalt, 10) || 25;
+    var visKilde = k.dataset.kilde === 'ja';
+    hent(NYHETER_URL, null, 15000)
+      .then(function(r){ if (!r.ok) throw new Error('nyheter ' + r.status); return r.json(); })
+      .then(function(data){
+        var lister = Object.keys(data).map(function(kilde){
+          return (data[kilde] || []).filter(function(s){ return !erUonsket(s); }).slice(0, perKilde);
+        });
+        var saker = [];
+        for (var i = 0; i !== perKilde; i++) lister.forEach(function(l){ if (l[i]) saker.push(l[i]); });
+        saker = saker.slice(0, totalt);
+        if (!saker.length) { k.style.display = 'none'; return; }
+
+        // Vis med en gang: norsk der vi har oversettelsen fra før, ellers engelsk
+        var originaler = saker.map(function(s){ return s.tittel; });
+        var lager = lesLager();
+        saker.forEach(function(s){ if (lager[s.tittel]) s.tittel = lager[s.tittel]; });
+        var refs = bygg(k, saker, visKilde);
+
+        // Hent manglende oversettelser i bakgrunnen og bytt ut titlene når de kommer
+        if (originaler.some(function(o){ return !lager[o]; })) {
+          oversettTitler(originaler).then(function(titler){
+            titler.forEach(function(t, j){
+              (refs[j] || []).forEach(function(r){
+                if (r.tittel.textContent === t) return;
+                r.tittel.textContent = t;
+                r.knapp.setAttribute('aria-label', 'Les mer: ' + t);
+              });
+            });
+          });
+        }
+      })
+      .catch(function(e){ console.warn('Javis karusell: kunne ikke hente nyheter', e); k.style.display = 'none'; });
+  });
+
+  function bygg(k, saker, visKilde){
+    k.innerHTML = '';
+    var spor = document.createElement('div');
+    css(spor, { 'display':'flex', 'flex-direction':'row', 'flex-wrap':'nowrap', 'align-items':'stretch', 'margin':'0', 'padding':'0', 'transition':OVERGANG, 'width':'100%', 'background':BAKGRUNN });
+    var felles = { 'font-size':SKRIFTSTORRELSE, 'line-height':'1.3', 'color':FARGE, 'opacity':'1', 'margin':'0', 'padding':'0', 'background':'transparent' };
+
+    function lagSak(s){
+      var sak = document.createElement('div');
+      css(sak, { 'flex':'0 0 100%', 'min-width':'100%', 'max-width':'100%', 'box-sizing':'border-box', 'padding':'0 .25rem', 'margin':'0', 'display':'flex', 'align-items':'center', 'background':BAKGRUNN });
+      var linje = document.createElement('p');
+      css(linje, Object.assign({}, felles, { 'display':'block', 'overflow-wrap':'break-word' }));
+      if (visKilde) {
+        var sp = document.createElement('span');
+        sp.textContent = s.kilde + SKILLETEGN;
+        css(sp, Object.assign({}, felles, { 'display':'inline', 'font-weight':'700' }));
+        linje.appendChild(sp);
+      }
+      var a = document.createElement('a');
+      a.href = s.lenke; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = s.tittel;
+      css(a, Object.assign({}, felles, { 'display':'inline', 'font-weight':'400', 'text-decoration':'none' }));
+      a.addEventListener('mouseenter', function(){ a.style.setProperty('text-decoration','underline','important'); });
+      a.addEventListener('mouseleave', function(){ a.style.setProperty('text-decoration','none','important'); });
+      linje.appendChild(a);
+      var knapp = document.createElement('a');
+      knapp.href = s.lenke; knapp.target = '_blank'; knapp.rel = 'noopener noreferrer';
+      knapp.textContent = KNAPPETEKST;
+      knapp.setAttribute('aria-label', 'Les mer: ' + s.tittel);
+      css(knapp, Object.assign({}, felles, { 'display':'inline', 'margin':'0 0 0 .6em', 'font-weight':'400', 'white-space':'nowrap', 'text-decoration':'underline', 'text-underline-offset':'3px', 'cursor':'pointer' }));
+      linje.appendChild(knapp);
+      sak.appendChild(linje);
+      return { el: sak, tittel: a, knapp: knapp };
+    }
+
+    var refs = [];
+    saker.forEach(function(s, j){ var r = lagSak(s); refs[j] = [r]; spor.appendChild(r.el); });
+    k.appendChild(spor);
+
+    var n = saker.length;
+    if (n === 1) return refs;
+
+    // Kopi av første sak legges sist, slik at karusellen glir sømløst rundt
+    var kopi = lagSak(saker[0]);
+    kopi.el.setAttribute('aria-hidden', 'true');
+    kopi.tittel.tabIndex = -1; kopi.knapp.tabIndex = -1;
+    spor.appendChild(kopi.el);
+    refs[0].push(kopi);
+
+    var alle = spor.children, pos = 0, timer = null,
+        ms = parseInt(k.dataset.intervall, 10) || 10000;
+
+    function flytt(p, animer){
+      spor.style.setProperty('transition', animer ? OVERGANG : 'none', 'important');
+      spor.style.setProperty('transform', 'translateX(-' + (p * 100) + '%)', 'important');
+    }
+    function merk(aktiv){
+      for (var j = 0; j !== n; j++) {
+        alle[j].setAttribute('aria-hidden', j === aktiv ? 'false' : 'true');
+        alle[j].querySelectorAll('a').forEach(function(l){ l.tabIndex = j === aktiv ? 0 : -1; });
+      }
+    }
+    function neste(){
+      pos = pos + 1;
+      flytt(pos, true);
+      merk(pos % n);
+      if (pos === n) {
+        setTimeout(function(){
+          flytt(0, false);
+          void spor.offsetWidth;
+          pos = 0;
+        }, OVERGANG_MS);
+      }
+    }
+    function stopp(){ clearInterval(timer); }
+    function start(){ stopp(); timer = setInterval(neste, ms); }
+    k.addEventListener('mouseenter', stopp); k.addEventListener('mouseleave', start);
+    k.addEventListener('focusin', stopp); k.addEventListener('focusout', start);
+    flytt(0, false); merk(0); start();
+    return refs;
+  }
+})();
+</script>

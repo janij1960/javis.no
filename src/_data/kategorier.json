@@ -1,18 +1,82 @@
 [
-  { "navn": "Ledelse", "slug": "ledelse" },
-  { "navn": "Samfunn og religion", "slug": "samfunn-og-religion" },
-  { "navn": "Teologi og ledelse", "slug": "teologi-og-ledelse" },
-  { "navn": "Endringsledelse", "slug": "endringsledelse" },
-  { "navn": "Lederutvikling", "slug": "lederutvikling" },
-  { "navn": "Kirkevekstboka", "slug": "kirkevekstboka" },
-  { "navn": "Menighetsforståelse", "slug": "menighetsforstaelse" },
-  { "navn": "Personlig", "slug": "personlig" },
-  { "navn": "Organisering", "slug": "organisering" },
-  { "navn": "Evangelisering", "slug": "evangelisering" },
-  { "navn": "Nådegaver", "slug": "nadegaver" },
-  { "navn": "Kirkeplanting", "slug": "kirkeplanting" },
-  { "navn": "Apologetikk-videoer", "slug": "apologetikk-videoer" },
-  { "navn": "Nyheter", "slug": "nyheter" },
-  { "navn": "Trending", "slug": "trending" },
-  { "navn": "Uncategorized", "slug": "uncategorized" }
+  {
+    "navn": "Ledelse",
+    "slug": "ledelse",
+    "id": 77
+  },
+  {
+    "navn": "Samfunn og religion",
+    "slug": "samfunn-og-religion",
+    "id": 80
+  },
+  {
+    "navn": "Teologi og ledelse",
+    "slug": "teologi-og-ledelse",
+    "id": 81
+  },
+  {
+    "navn": "Endringsledelse",
+    "slug": "endringsledelse",
+    "id": 78
+  },
+  {
+    "navn": "Lederutvikling",
+    "slug": "lederutvikling",
+    "id": 82
+  },
+  {
+    "navn": "Kirkevekstboka",
+    "slug": "kirkevekstboka",
+    "id": 93
+  },
+  {
+    "navn": "Menighetsforståelse",
+    "slug": "menighetsforstaelse",
+    "id": 94
+  },
+  {
+    "navn": "Personlig",
+    "slug": "personlig",
+    "id": 86
+  },
+  {
+    "navn": "Organisering",
+    "slug": "organisering",
+    "id": 83
+  },
+  {
+    "navn": "Evangelisering",
+    "slug": "evangelisering",
+    "id": 85
+  },
+  {
+    "navn": "Nådegaver",
+    "slug": "nadegaver",
+    "id": 84
+  },
+  {
+    "navn": "Kirkeplanting",
+    "slug": "kirkeplanting",
+    "id": 87
+  },
+  {
+    "navn": "Apologetikk-videoer",
+    "slug": "apologetikk-videoer",
+    "id": 91
+  },
+  {
+    "navn": "Nyheter",
+    "slug": "nyheter",
+    "id": 123
+  },
+  {
+    "navn": "Trending",
+    "slug": "trending",
+    "id": 90
+  },
+  {
+    "navn": "Uncategorized",
+    "slug": "uncategorized",
+    "id": 1
+  }
 ]

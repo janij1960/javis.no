@@ -53,6 +53,8 @@ export default function (eleventyConfig) {
     return sider;
   });
 
+  // Setter inn en fil uendret (forsideblokkene fra WordPress)
+  eleventyConfig.addShortcode("raa", (fil) => fs.readFileSync("src/_includes/" + fil, "utf8"));
   eleventyConfig.addGlobalData("aar", new Date().getFullYear());
   eleventyConfig.addFilter("dato", (d) => {
     const x = new Date(d);

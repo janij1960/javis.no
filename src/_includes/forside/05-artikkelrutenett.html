@@ -1,0 +1,245 @@
+<!-- javis.no – innleggskarusell, 9 innlegg per side (uten plugin). Lim inn i en Elementor HTML-widget. -->
+<!-- Ny versjon: overskriften står oppå bildet. Henter innlegg først når siden er lastet, og husker dem i nettleseren. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+
+<div class="jvc" id="jvc">
+  <div class="jvc-filter" hidden></div>
+  <div class="jvc-grid" aria-live="polite"></div>
+  <nav class="jvc-nav" aria-label="Bla i innlegg">
+    <button type="button" class="jvc-btn jvc-prev" aria-label="Forrige side">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="jvc-pages"></div>
+    <button type="button" class="jvc-btn jvc-next" aria-label="Neste side">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </nav>
+</div>
+
+<style>
+.jvc{--cols:3;--gap:5px;--tittel:#FFF6E6;--tittel-hover:#F2C9A0;font-family:"Open Sans",sans-serif}
+.jvc *{box-sizing:border-box}
+.jvc-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.jvc-filter[hidden]{display:none}
+.jvc-tab{font:inherit;font-size:24px;color:#555;background:none;border:0;padding:4px 12px;border-radius:6px;cursor:pointer}
+.jvc-tab.is-active{background:#E8D5B7;color:#2A2A2A}
+.jvc-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);transition:opacity .25s ease}
+.jvc-grid.is-fading{opacity:0}
+
+/* Kortet: bildet fyller kortet, overskriften står oppå bildet. Samme høyde som før (ca. 120 px). */
+.jvc-card{position:relative;display:block;height:120px;background:#3B2E24;border:1px solid #FFFFFFB5;border-radius:12px 0 0 0;overflow:hidden}
+.jvc-card>a{display:block;height:100%;color:inherit;text-decoration:none}
+.jvc-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .4s ease}
+.jvc-card:hover img{transform:scale(1.04)}
+.jvc-card>a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(43,32,24,.88) 0%,rgba(43,32,24,.55) 45%,rgba(43,32,24,.05) 100%)}
+.jvc-title{position:absolute;left:0;right:0;bottom:0;z-index:1;margin:0;padding:8px 10px 9px;color:var(--tittel);font-size:24px;font-weight:600;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.45);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;transition:color .2s}
+.jvc-card:hover .jvc-title{color:var(--tittel-hover)}
+.jvc-badge{position:absolute;left:6px;top:6px;z-index:1;background:#F9F3E9;color:#1C1C1C;font-size:11px;font-weight:600;padding:2px 7px;border-radius:3px;pointer-events:none}
+
+.jvc-nav{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:16px;flex-wrap:wrap}
+.jvc-pages{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.jvc-btn,.jvc-page{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid #d9cdb8;border-radius:50%;background:#fff;color:#232121;font:inherit;font-size:14px;cursor:pointer;padding:0;transition:background .2s,color .2s,border-color .2s}
+.jvc-btn:hover:not(:disabled),.jvc-page:hover{background:#BFA178;color:#fff;border-color:#BFA178}
+.jvc-page.is-active{background:#E8D5B7;border-color:#E8D5B7;color:#2A2A2A;font-weight:600;cursor:default}
+.jvc-btn:disabled{opacity:.35;cursor:default}
+@media (max-width:1024px){.jvc{--cols:2}}
+@media (max-width:767px){
+  .jvc{--cols:1}
+  .jvc-card{height:130px}
+  .jvc-title{font-size:26px;line-height:1.15;letter-spacing:.2px}
+}
+</style>
+
+<script>
+(function(){
+  /* ---------- Innstillinger ---------- */
+  var PER_PAGE     = 9;        // antall innlegg per side (9 = 3 rader à 3 kolonner)
+  var SHOW_FILTER  = false;    // sett til true for å vise kategorifaner
+  var LIVE         = true;     // true = hent innlegg automatisk fra javis.no (nye innlegg dukker opp selv)
+  var CATEGORY_IDS = [77,78,82,83];
+  var LABELS = {ledelse:"Ledelse",organisering:"Organisering",lederutvikling:"Lederutvikling",endringsledelse:"Endringsledelse"};
+  var FERSK      = 6*60*60*1000;      // etter 6 timer hentes nye innlegg i bakgrunnen
+  var MAKS_ALDER = 30*24*60*60*1000;  // lagrede innlegg brukes i opptil 30 dager
+  var NOKKEL     = "jvc:v2:"+CATEGORY_IDS.join(",");
+
+  /* Reserveliste – brukes hvis LIVE=false eller henting feiler */
+  var POSTS = [
+    {c:"ledelse",t:"Blindsoner i ledelse",u:"/blindsoner-i-ledelse/",i:"/wp-content/uploads/2025/12/Blind-spot-150x150.jpeg"},
+    {c:"ledelse",t:"Er dette kristelig?",u:"/er-dette-kristelig/",i:"/wp-content/uploads/2025/02/Screenshot-2025-02-11-101305-150x150.png"},
+    {c:"ledelse",t:"Lederstil i kirke",u:"/lederstil-i-kirke-3/",i:"/wp-content/uploads/2025/02/Screenshot-2025-02-11-095907-150x150.png"},
+    {c:"ledelse",t:"Ledelse som forandrer",u:"/ledelse-som-forandrer-2/",i:"/wp-content/uploads/2025/02/Screenshot-2025-02-11-095524-150x150.png"},
+    {c:"ledelse",t:"Rutiner er viktig",u:"/rutiner-er-viktig-2/",i:"/wp-content/uploads/2025/02/Screenshot-2025-02-11-095232-150x150.png"},
+    {c:"ledelse",t:"Ansvar, eierskap og helhet",u:"/ansvar-eierskap-og-helhet-2/",i:"/wp-content/uploads/2025/02/Screenshot-2025-02-10-185633-150x150.png"},
+    {c:"organisering",t:"Når kirker blir konsern",u:"/nar-kirker-blir-konsern/",i:"/wp-content/uploads/2025/01/nar-kirker-blir-konsern-150x150.jpg"},
+    {c:"organisering",t:"Flerstedsmenigheter",u:"/flerstedsmenigheter/",i:"/wp-content/uploads/2025/01/flerstedsmenigheter-150x150.jpg"},
+    {c:"organisering",t:"Vekstbarrierer i kirken?",u:"/vekstbarrierer-i-kirken/",i:"/wp-content/uploads/2025/01/vekstbarrierer-i-kirken-150x150.jpg"},
+    {c:"organisering",t:"Er det noen vits med store kirker?",u:"/er-det-noen-vits-med-store-kirker/",i:"/wp-content/uploads/2025/01/er-det-noen-vits-med-store-kirker-150x150.jpg"},
+    {c:"organisering",t:"Bør vi profesjonalisere kirken?",u:"/bor-vi-profesjonalisere-kirken/",i:"/wp-content/uploads/2025/01/bor-vi-profesjonalisere-kirken-150x150.jpg"},
+    {c:"organisering",t:"Når bønnemøtet blir lagt ned",u:"/nar-bonnemotet-blir-lagt-ned/",i:"/wp-content/uploads/2025/01/nar-bonnemotet-blir-lagt-ned-150x150.jpg"},
+    {c:"organisering",t:"Virker kampanjer?",u:"/virker-kampanjer/",i:"/wp-content/uploads/2025/01/virker-kampanjer-150x150.jpg"},
+    {c:"organisering",t:"De små tingene gjør stor forskjell",u:"/de-sma-tingene-gjor-stor-forskjell/",i:"/wp-content/uploads/2025/01/d-sma-tingene-gjor-stor-forskjell-150x150.jpg"},
+    {c:"organisering",t:"Den lille kirka",u:"/den-lille-kirka/",i:"/wp-content/uploads/2025/01/den-lille-kirka-150x150.jpg"},
+    {c:"organisering",t:"Bedre organisering er viktig for kirkevekst",u:"/bedre-organisering-er-viktig-for-kirkevekst/",i:"/wp-content/uploads/2025/01/bedre-organisering-er-viktig-for-kirkevekst-150x150.jpg"},
+    {c:"lederutvikling",t:"Tjenere og konsumenter?",u:"/tjenere-og-konsumenter/",i:"/wp-content/uploads/2025/01/tjenere-og-konsumenter-150x150.jpg"},
+    {c:"lederutvikling",t:"Lei av å tjene i en stagnerende kirke",u:"/lei-av-a-tjene-i-en-stagnerende-kirke/",i:"/wp-content/uploads/2025/01/lei-av-a-tjene-i-en-stagnerende-kirke-150x150.jpg"},
+    {c:"lederutvikling",t:"Flere kvinner i tjeneste",u:"/flere-kvinner-i-tjeneste/",i:"/wp-content/uploads/2025/01/cc-img-150x150.jpg"},
+    {c:"lederutvikling",t:"Hvordan kan jeg bidra i kirken?",u:"/hvordan-kan-jeg-bidra-i-kirken/",i:"/wp-content/uploads/2025/01/hvordan-kan-jeg-bidra-i-kirken-150x150.jpg"},
+    {c:"lederutvikling",t:"Må man ha kall for å være pastor?",u:"/ma-man-ha-kall-for-a-vaere-pastor/",i:"/wp-content/uploads/2025/01/ma-man-ha-kall-for-a-vaere-pastor-150x150.jpg"},
+    {c:"lederutvikling",t:"Hvor ser vi for å lære?",u:"/hvor-ser-vi-for-a-laere/",i:"/wp-content/uploads/2025/01/hvor-ser-vi--150x150.jpg"},
+    {c:"lederutvikling",t:"Hvordan få bedre ledere i kirken?",u:"/hvordan-fa-bedre-ledere-i-kirken/",i:"/wp-content/uploads/2025/01/hvordan-fa-bedre-ledere-i-kirken-150x150.jpg"},
+    {c:"lederutvikling",t:"Hvordan få flere engasjerte ledere?",u:"/hvordan-fa-flere-engasjerte-ledere/",i:"/wp-content/uploads/2025/01/nsplsh_2bbcc2712c6e4067978a3f0e39920f29mv2-150x150.jpg"},
+    {c:"lederutvikling",t:"Betyr personlighet noe?",u:"/betyr-personlighet-noe/",i:"/wp-content/uploads/2025/01/betyr-personlighet-noe-150x150.jpg"},
+    {c:"endringsledelse",t:"Om å bryte glasstaket",u:"/om-a-bryte-glasstaket/",i:"/wp-content/uploads/2025/01/om-a-bryte-glasstaket-150x150.jpg"},
+    {c:"endringsledelse",t:"Enighet og vekst",u:"/enighet-og-vekst/",i:"/wp-content/uploads/2025/01/enighet-og-vekst-150x150.jpg"},
+    {c:"endringsledelse",t:"Hjelp, folk uteblir fra kirken!",u:"/hjelp-folk-uteblir-fra-kirken/",i:"/wp-content/uploads/2025/01/hjelp-folk-uteblir-fra-kirken-150x150.jpg"},
+    {c:"endringsledelse",t:"Når noen velger å forlate kirken",u:"/nar-noen-velger-a-forlate-kirken/",i:"/wp-content/uploads/2025/01/nar-noen-velger-a-forlate-kirken-150x150.jpg"},
+    {c:"endringsledelse",t:"Må alle være enige før en gjør endringer?",u:"/ma-alle-vaere-enige-for-en-gjor-endringer/",i:"/wp-content/uploads/2025/01/ma-alle-vaere-enige-for-en-gjor-endringer-150x150.jpg"},
+    {c:"endringsledelse",t:"Alderen der troen testes",u:"/alderen-der-troen-testes/",i:"/wp-content/uploads/2025/01/alderen-der-troen-testes-150x150.jpg"},
+    {c:"endringsledelse",t:"Mister vi de unge?",u:"/mister-vi-de-unge/",i:"/wp-content/uploads/2025/01/mister-vi-de-unge-150x150.jpg"},
+    {c:"endringsledelse",t:"Musikk i kirken",u:"/musikk-i-kirken/",i:"/wp-content/uploads/2025/01/musikk-i-kirken-150x150.jpg"},
+    {c:"endringsledelse",t:"Betyr fortiden ingenting?",u:"/betyr-fortiden-ingenting/",i:"/wp-content/uploads/2025/01/betyd-fortiden-ingenting-150x150.jpg"},
+    {c:"endringsledelse",t:"Kontinuitet eller endring",u:"/kontinuitet-eller-endring/",i:"/wp-content/uploads/2025/01/kontinuitet-eller-endring-150x150.jpg"},
+    {c:"endringsledelse",t:"Om å være utolmodig",u:"/om-a-vaere-utolmodig/",i:"/wp-content/uploads/2025/01/om-a-vaere-utolmodig-150x150.jpg"},
+    {c:"endringsledelse",t:"Forandring er kommet for å bli",u:"/forandring-er-kommet-for-a-bli/",i:"/wp-content/uploads/2025/01/forandring-er-kommet-for-a-bli-150x150.png"},
+    {c:"ledelse",t:"Hvordan integrere nye mennesker?",u:"/hvordan-integrere-nye-mennesker/",i:"/wp-content/uploads/2025/01/1a0f02_11650db90c1a41068e12dd269dc3b89cmv2_d_6918_4283_s_4_2-150x150.jpg"},
+    {c:"ledelse",t:"Når gründeren blir menighetsleder",u:"/nar-grunderen-blir-menighetsleder/",i:"/wp-content/uploads/2025/01/nsplsh_6f727476756b6a5631624dmv2_d_6462_3373_s_4_2-150x150.jpg"},
+    {c:"ledelse",t:"Er visjoner viktig for kirken?",u:"/er-visjoner-viktig-for-kirken/",i:"/wp-content/uploads/2025/01/nsplsh_4477686575666473366b51mv2_d_3000_2000_s_2-150x150.jpg"},
+    {c:"ledelse",t:"Ekko eller veiviser?",u:"/ekko-eller-veiviser/",i:"/wp-content/uploads/2025/01/nsplsh_3574316c5572304e6d4849mv2_d_5184_3456_s_4_2-150x150.jpg"},
+    {c:"ledelse",t:"Hva er viktigst i 2020?",u:"/hva-er-viktigst-i-2020/",i:"/wp-content/uploads/2025/01/nsplsh_8317a9b1589d4c79b481a22ec0d2be87mv2-150x150.jpg"},
+    {c:"ledelse",t:"Bibel eller ledelse?",u:"/bibel-eller-ledelse/",i:"/wp-content/uploads/2025/01/nsplsh_395c347766674254941ce6060ea5eac2mv2-150x150.jpg"},
+    {c:"ledelse",t:"Jeg går i kirken fordi jeg trenger det",u:"/jeg-gar-i-kirken-fordi-jeg-trenger-det/",i:"/wp-content/uploads/2025/01/nsplsh_f48d7d3dc6da48acb49e7e1511f6a548mv2-150x150.jpg"},
+    {c:"ledelse",t:"Pastoren er tafatt",u:"/pastoren-er-tafatt/",i:"/wp-content/uploads/2025/01/nsplsh_663944786c6d35417a3955mv2_d_6000_4000_s_4_2-150x150.jpg"},
+    {c:"ledelse",t:"Hva nå 2021?",u:"/hva-na-2021/",i:"/wp-content/uploads/2025/01/nsplsh_26da4a625ed148c4acd28bf6f257c8a2mv2-150x150.jpg"},
+    {c:"ledelse",t:"Selvoppfyllende profetier",u:"/selvoppfyllende-profetier/",i:"/wp-content/uploads/2025/01/1a0f02_49770eab00944bb098286211d24916d7mv2-150x150.jpg"},
+    {c:"ledelse",t:"Sosial kontroll i kirka",u:"/sosial-kontroll-i-kirka/",i:"/wp-content/uploads/2025/01/1a0f02_6af15314e29b4797aad73c8ef336ccaamv2-150x150.jpg"},
+    {c:"ledelse",t:"Hvor viktig er trivsel?",u:"/hvor-viktig-er-trivsel/",i:"/wp-content/uploads/2025/01/nsplsh_3d3b2c4bc8614451861768f5e32d40b3mv2-150x150.jpg"},
+    {c:"ledelse",t:"Åpenhet i kirka",u:"/apenhet-i-kirka/",i:"/wp-content/uploads/2025/01/nsplsh_529e4a4fbcf04b7bba3fae54a65f8461mv2-150x150.jpg"}
+  ];
+
+  var root=document.getElementById("jvc");
+  var grid=root.querySelector(".jvc-grid"), pagesEl=root.querySelector(".jvc-pages");
+  var prev=root.querySelector(".jvc-prev"), next=root.querySelector(".jvc-next");
+  var nav=root.querySelector(".jvc-nav"), filter=root.querySelector(".jvc-filter");
+  var all=[], list=[], page=0, active="all";
+
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML.replace(/"/g,"&quot;");}
+
+  function card(p){
+    var srcset=p.s?' srcset="'+esc(p.s)+'" sizes="(max-width:767px) 100vw, (max-width:1024px) 50vw, 33vw"':'';
+    return '<div class="jvc-card"><a href="'+esc(p.u)+'">'+
+      (p.i?'<img src="'+esc(p.i)+'"'+srcset+' alt="" loading="lazy" decoding="async" width="300" height="120">':'')+
+      '<span class="jvc-badge">'+esc(LABELS[p.c]||p.c)+'</span>'+
+      '<span class="jvc-title">'+esc(p.t)+'</span></a></div>';
+  }
+
+  function pageCount(){return Math.max(1,Math.ceil(list.length/PER_PAGE));}
+
+  function draw(){
+    grid.innerHTML=list.slice(page*PER_PAGE,page*PER_PAGE+PER_PAGE).map(card).join("");
+    var n=pageCount(), h="";
+    for(var i=0;i<n;i++){
+      h+='<button type="button" class="jvc-page'+(i===page?' is-active" aria-current="page':'')+'" data-p="'+i+'" aria-label="Side '+(i+1)+'">'+(i+1)+'</button>';
+    }
+    pagesEl.innerHTML=h;
+    prev.disabled=page<=0; next.disabled=page>=n-1;
+    nav.style.display=n>1?"flex":"none";
+  }
+
+  function go(p){
+    p=Math.max(0,Math.min(p,pageCount()-1));
+    if(p===page)return;
+    page=p;
+    grid.classList.add("is-fading");
+    setTimeout(function(){draw();grid.classList.remove("is-fading");},200);
+  }
+
+  prev.onclick=function(){go(page-1);};
+  next.onclick=function(){go(page+1);};
+  pagesEl.onclick=function(e){var b=e.target.closest(".jvc-page");if(b)go(+b.dataset.p);};
+
+  /* Sveip til venstre/høyre på mobil */
+  var tx=null;
+  grid.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;},{passive:true});
+  grid.addEventListener("touchend",function(e){
+    if(tx===null)return;var d=tx-e.changedTouches[0].clientX;tx=null;
+    if(Math.abs(d)>50)go(page+(d>0?1:-1));
+  });
+
+  function applyFilter(){
+    list=active==="all"?all:all.filter(function(p){return p.c===active;});
+    page=0;draw();
+  }
+
+  function buildFilter(){
+    var cats=[];all.forEach(function(p){if(cats.indexOf(p.c)<0)cats.push(p.c);});
+    filter.hidden=false;
+    filter.innerHTML='<button type="button" class="jvc-tab'+(active==="all"?' is-active':'')+'" data-f="all">Alle</button>'+
+      cats.map(function(c){return '<button type="button" class="jvc-tab'+(active===c?' is-active':'')+'" data-f="'+esc(c)+'">'+esc(LABELS[c]||c)+'</button>';}).join("");
+    filter.onclick=function(e){
+      var b=e.target.closest(".jvc-tab");if(!b)return;
+      active=b.dataset.f;
+      filter.querySelectorAll(".jvc-tab").forEach(function(t){t.classList.toggle("is-active",t===b);});
+      applyFilter();
+    };
+  }
+
+  function load(posts){all=posts;if(SHOW_FILTER)buildFilter();applyFilter();}
+
+  function slugify(name){return name.toLowerCase().replace(/\s+/g,"-");}
+
+  function lesLager(){
+    try{var d=JSON.parse(localStorage.getItem(NOKKEL));if(d&&d.poster&&Date.now()-d.tid<MAKS_ALDER)return d;}catch(e){}
+    return null;
+  }
+  function skrivLager(poster,labels){
+    try{localStorage.setItem(NOKKEL,JSON.stringify({tid:Date.now(),poster:poster,labels:labels}));}catch(e){}
+  }
+
+  function hent(){
+    return fetch("/wp-json/wp/v2/posts?per_page=100&_embed=wp:featuredmedia,wp:term&_fields=title,link,_links,_embedded&categories="+CATEGORY_IDS.join(","))
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(data){
+        return data.map(function(p){
+          var terms=(p._embedded&&p._embedded["wp:term"]&&p._embedded["wp:term"][0])||[];
+          var t=terms.filter(function(x){return CATEGORY_IDS.indexOf(x.id)>-1;})[0]||terms[0]||{name:""};
+          var m=p._embedded&&p._embedded["wp:featuredmedia"]&&p._embedded["wp:featuredmedia"][0];
+          var sz=(m&&m.media_details&&m.media_details.sizes)||{};
+          var img="", set=[];
+          if(m){
+            img=(sz.medium&&sz.medium.source_url)||(sz.medium_large&&sz.medium_large.source_url)||m.source_url;
+            ["medium","medium_large","large"].forEach(function(k){if(sz[k]&&sz[k].width)set.push(sz[k].source_url+" "+sz[k].width+"w");});
+          }
+          var slug=t.slug||slugify(t.name); if(!LABELS[slug])LABELS[slug]=t.name;
+          var tmp=document.createElement("textarea");tmp.innerHTML=p.title.rendered;
+          return {c:slug,t:tmp.value,u:p.link,i:img,s:set.join(", ")};
+        });
+      });
+  }
+
+  /* Vent til siden selv er ferdig lastet, så hentingen ikke konkurrerer med innholdet */
+  function naarSidenErKlar(fn){
+    function ledig(){(window.requestIdleCallback||function(f){setTimeout(f,200);})(fn,{timeout:2000});}
+    if(document.readyState==="complete")ledig();else window.addEventListener("load",ledig,{once:true});
+  }
+
+  var lagret=LIVE&&lesLager();
+  if(lagret){
+    for(var k in lagret.labels)if(!LABELS[k])LABELS[k]=lagret.labels[k];
+    load(lagret.poster);                       // vises med en gang fra nettleserens lager
+  }else{
+    load(POSTS);                               // reservelisten vises mens nye innlegg hentes
+  }
+  if(!LIVE)return;
+  if(lagret&&Date.now()-lagret.tid<FERSK)return;
+
+  naarSidenErKlar(function(){
+    hent().then(function(posts){
+      if(!posts.length)return;
+      skrivLager(posts,LABELS);
+      if(!lagret)load(posts);                  // første besøk: bytt ut reservelisten. Ellers vises nye innlegg ved neste besøk.
+    }).catch(function(){/* behold det som vises */});
+  });
+})();
+</script>

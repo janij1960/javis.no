@@ -2,116 +2,21 @@
 layout: base.njk
 title: Forsiden
 permalink: /
+forside: true
 ---
-{% set alle = collections.innlegg %}
-{% if nyheter.saker.length %}
-<div class="jv-ticker" id="ticker"><b>{{ nyheter.saker[0].kilde }}:</b> {{ nyheter.saker[0].tittel }} <a href="#nyhetsrapport">Les mer →</a></div>
-{% endif %}
-
-<section class="jv-seksjon"><div class="jv-inner">
-  <div class="jv-hero har-bok">
-    {% for p in alle | medBilde | limit(5) %}
-    <a class="jv-flis" href="{{ p.url }}"><img src="{{ p.data.image }}" alt="" {% if not loop.first %}loading="lazy"{% endif %}><span>{{ p.data.title }}</span></a>
-    {% endfor %}
-    <aside class="jv-bok">
-      <a href="{{ site.bok.lenke }}"><img src="{{ site.bok.omslag }}" alt="Bokomslag: {{ site.bok.tittel }}"></a>
-      <div>{{ site.bok.undertittel }}</div>
-      <a class="jv-knapp" href="{{ site.bok.lenke }}">Les boka →</a>
-    </aside>
-  </div>
-</div></section>
-
-
-{% if sitater.kirkeledelse.length %}
-<section class="jv-band"><div class="jv-inner" data-roter>
-  {% for q in sitater.kirkeledelse %}
-  <figure class="jv-sitat-et" {% if not loop.first %}hidden{% endif %}>
-    <blockquote>{{ q.tekst }}</blockquote>
-    <figcaption>{% if q.forfattere %}{{ q.forfattere }}, {% endif %}<a href="/kirkeledelse/">Kirkeledelse</a>{% if q.kapittel %}, kap. {{ q.kapittel }}{% endif %}</figcaption>
-  </figure>
-  {% endfor %}
-</div></section>
-{% endif %}
-
-{% set kvb = collections.perKategori["kirkevekstboka"] %}
-{% if kvb %}
-<section class="jv-seksjon jv-salvie"><div class="jv-inner jv-kvb">
-  <div class="jv-karusell">
-    {% for p in kvb %}
-    <a class="jv-kort" href="{{ p.url }}">
-      <div class="jv-flis">{% if p.data.image %}<img src="{{ p.data.image }}" alt="" loading="lazy">{% endif %}<em class="jv-merke">Kirkevekstboka</em><span>{{ p.data.title }}</span></div>
-      <p>{{ (p.data.excerpt or p.templateContent) | utdrag(45) }}</p>
-    </a>
-    {% endfor %}
-  </div>
-  {% if sitater.kirkevekstboka.length %}
-  <div class="jv-sitat" data-roter>
-    {% for q in sitater.kirkevekstboka %}
-    <div class="jv-sitat-et" {% if not loop.first %}hidden{% endif %}>
-      <small>Fra Kirkevekstboka</small>
-      <blockquote>{{ q.tekst }}</blockquote>
-      {% if q.lenke %}<a href="{{ q.lenke }}">{{ q.tittel }}</a>{% else %}{{ q.tittel }}{% endif %}
-    </div>
-    {% endfor %}
-  </div>
-  {% endif %}
-</div></section>
-{% endif %}
-
-<section class="jv-seksjon jv-salvie"><div class="jv-inner">
-  {% set utvalg = [] %}
-  {% for p in alle %}{% if not ("kirkevekstboka" in p.data.categories) and not ("apologetikk-videoer" in p.data.categories) and not ("samfunn-og-religion" in p.data.categories) %}{% set utvalg = (utvalg.push(p), utvalg) %}{% endif %}{% endfor %}
-  <div class="jv-rutenett">
-    {% for p in utvalg | limit(9) %}{% set k = (p.data.categories[0] or "uncategorized") | kategori(kategorier) %}
-    <a class="jv-flis" href="{{ p.url }}">{% if p.data.image %}<img src="{{ p.data.image }}" alt="" loading="lazy">{% endif %}<em class="jv-merke">{{ k.navn }}</em><span>{{ p.data.title }}</span></a>
-    {% endfor %}
-  </div>
-  <p style="text-align:center;margin-top:18px"><a class="jv-lesmer" href="/category/">FLERE ARTIKLER</a></p>
-</div></section>
-
-{% set vid = collections.perKategori["apologetikk-videoer"] %}
-{% if vid %}
-<section class="jv-seksjon jv-sand"><div class="jv-inner">
-  <div class="jv-videoer">
-    {% for p in vid | limit(8) %}
-    <a href="{{ p.url }}"><div class="jv-flis">{% if p.data.image %}<img src="{{ p.data.image }}" alt="" loading="lazy">{% endif %}</div>{{ p.data.title }}</a>
-    {% endfor %}
-  </div>
-</div></section>
-{% endif %}
-
-{% if nyheter.saker.length %}
-<section class="jv-seksjon jv-salvie" id="nyhetsrapport"><div class="jv-inner">
-  <div class="jv-nyheter">
-    {% for n in nyheter.saker | limit(12) %}
-    <article class="jv-nyhet">
-      <span class="kilde">{{ n.kilde }}</span>
-      <time>{{ n.dato | dato }}</time>
-      <h3>{{ n.tittel }}</h3>
-      <p>{{ n.sammendrag }}</p>
-      <a href="{{ n.lenke }}" target="_blank" rel="noopener">Les saken →</a>
-    </article>
-    {% endfor %}
-  </div>
-</div></section>
-{% endif %}
-
-{% if fagartikler.liste.length %}
-<section class="jv-seksjon"><div class="jv-inner">
-  <h2 class="jv-tittel">Fagartikler</h2>
-  <div class="jv-fag">
-    {% for a in fagartikler.liste | limit(8) %}
-    <div class="jv-fagkort">
-      <span class="type">{{ a.type }}</span><span class="aar">{{ a.aar }}</span>
-      <h3>{{ a.tittel }}</h3>
-      <div>{{ a.forfattere }}</div><em>{{ a.tidsskrift }}</em>
-      {% if a.lenke %}<a href="{{ a.lenke }}">{% if a.type == "Bok" %}Se boken{% else %}Les artikkelen{% endif %}→</a>{% endif %}
-    </div>
-    {% endfor %}
-  </div>
-</div></section>
-{% endif %}
-
-<script>
-document.querySelectorAll('[data-roter]').forEach(function(b){var s=b.querySelectorAll('.jv-sitat-et'),i=0;if(s.length<2)return;setInterval(function(){s[i].hidden=true;i=(i+1)%s.length;s[i].hidden=false},9000)});
-</script>
+{# Forsiden er bygget av de samme blokkene som på WordPress-siden. Blokkene ligger i src/_includes/forside/. #}
+<script src="/assets/wp-shim.js"></script>
+<div class="fs fs-boks">
+  {% raa "forside/01-nyhetslinje.html" %}
+  {% raa "forside/02-mosaikk.html" %}
+  {% raa "forside/03-sitater-kirkeledelse.html" %}
+</div>
+<div class="fs fs-boks">{% raa "forside/04-kirkevekstboka.html" %}</div>
+<div class="fs fs-boks">{% raa "forside/05-artikkelrutenett.html" %}</div>
+<div class="fs fs-boks">{% raa "forside/06-apologetikk.html" %}</div>
+<div class="fs fs-boks">{% raa "forside/07-nyhetsrapport.html" %}</div>
+<div class="fs fs-boks fs-smal">{% raa "forside/08-menighetsforstaelse.html" %}</div>
+<div class="fs fs-fou"><div class="fs-fou-indre">{% raa "forside/09-fou-artikler.html" %}</div></div>
+<div class="fs fs-boks fs-insta">{% include "forside/10-instagram.njk" %}</div>
+<div class="fs fs-full">{% raa "forside/11-videoer.html" %}</div>
+<div class="fs fs-boks">{% raa "forside/12-bibelord.html" %}</div>

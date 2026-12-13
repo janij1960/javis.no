@@ -1,0 +1,135 @@
+<style>
+/* Hindrer at Elementor klemmer eller kutter videoene på mobil */
+.elementor-widget:has(.jv-video-rad),.e-con:has(.jv-video-rad),.e-con-inner:has(.jv-video-rad),.elementor-section:has(.jv-video-rad),.elementor-column:has(.jv-video-rad),.elementor-widget-wrap:has(.jv-video-rad){flex-shrink:0 !important;height:auto !important;max-height:none !important;overflow:visible !important}
+.jv-video-rad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;width:100%;max-width:var(--container-max-width,1140px);margin:0 auto;padding:0}
+.jv-video-rad > div{min-width:0}
+.jv-video-rad h3{margin:0 0 12px}
+.jv-video{position:relative;width:100%;height:0;padding-bottom:56.25%;overflow:hidden;background:#000}
+.jv-video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.jv-vk-melding{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#fff;font-size:15px}
+.jv-vk-kontroll{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;font-size:15px;color:#000}
+.jv-vk-kontroll button{background:#fff;color:#000;border:1px solid #000;border-radius:0;width:40px;height:34px;font-size:20px;line-height:1;cursor:pointer;padding:0}
+.jv-vk-kontroll button:hover{background:#000;color:#fff}
+.jv-vk-kontroll button:focus-visible{outline:2px solid #000;outline-offset:2px}
+.jv-vk-teller{flex:1;text-align:center}
+@media (max-width:767px){
+  .jv-video-rad{grid-template-columns:1fr;gap:32px}
+}
+</style>
+
+<div class="jv-video-rad">
+  <div class="jv-vk" data-nokkel="tro" data-navn="Tro">
+    <h3>Tro</h3>
+    <div class="jv-video"><div class="jv-spiller"></div></div>
+    <div class="jv-vk-kontroll">
+      <button type="button" class="jv-vk-forrige" aria-label="Forrige video om tro">‹</button>
+      <span class="jv-vk-teller" aria-live="polite"></span>
+      <button type="button" class="jv-vk-neste" aria-label="Neste video om tro">›</button>
+    </div>
+  </div>
+  <div class="jv-vk" data-nokkel="samfunn" data-navn="Samfunn">
+    <h3>Samfunn</h3>
+    <div class="jv-video"><div class="jv-spiller"></div></div>
+    <div class="jv-vk-kontroll">
+      <button type="button" class="jv-vk-forrige" aria-label="Forrige video om samfunn">‹</button>
+      <span class="jv-vk-teller" aria-live="polite"></span>
+      <button type="button" class="jv-vk-neste" aria-label="Neste video om samfunn">›</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ===== SPILLELISTENE ===== */
+  var LISTER = {
+    tro:     'PLeIerjln3k-8',
+    samfunn: 'PLDV_TQlv1aUo'
+  };
+  var INTERVALL = 8000;   // millisekunder mellom hver video (8000 = 8 sekunder)
+  /* ========================= */
+
+  function hentId(tekst){
+    tekst = (tekst || '').trim();
+    var m = tekst.match(/[?&]list=([A-Za-z0-9_-]+)/) || tekst.match(/\/playlist\/([A-Za-z0-9_-]+)/);
+    if (m) return m[1];
+    return /^[A-Za-z0-9_-]{10,}$/.test(tekst) ? tekst : '';
+  }
+
+  function melding(boks, tekst){
+    var v = boks.querySelector('.jv-video');
+    v.innerHTML = '<div class="jv-vk-melding">' + tekst + '</div>';
+    boks.querySelector('.jv-vk-kontroll').style.display = 'none';
+  }
+
+  function startKarusell(boks){
+    var navn  = boks.getAttribute('data-navn');
+    var liste = hentId(LISTER[boks.getAttribute('data-nokkel')]);
+    var teller = boks.querySelector('.jv-vk-teller');
+    var ids = [], i = 0, timer = null, iBruk = false;
+
+    if (!liste) { melding(boks, 'Spillelisten «' + navn + '» mangler.'); return; }
+
+    var spiller = new YT.Player(boks.querySelector('.jv-spiller'), {
+      host: 'https://www.youtube-nocookie.com',
+      width: '100%', height: '100%',
+      playerVars: { listType: 'playlist', list: liste, rel: 0, playsinline: 1 },
+      events: {
+        onReady: function(){
+          var r = spiller.getIframe && spiller.getIframe();
+          if (r) r.setAttribute('title', 'Videoer: ' + navn + ' – javis.no');
+          hentListe(0);
+        },
+        onStateChange: function(e){
+          if (e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING) { iBruk = true; stopp(); }
+        },
+        onError: function(){
+          if (!ids.length) melding(boks, 'Fant ikke spillelisten «' + navn + '». Sjekk at den er offentlig eller ikke oppført.');
+        }
+      }
+    });
+
+    function hentListe(forsok){
+      var l = spiller.getPlaylist && spiller.getPlaylist();
+      if (l && l.length) { ids = l.slice(); vis(0); start(); }
+      else if (forsok < 20) setTimeout(function(){ hentListe(forsok + 1); }, 500);
+      else melding(boks, 'Fant ikke spillelisten «' + navn + '». Sjekk at den er offentlig eller ikke oppført.');
+    }
+    function vis(ny){
+      if (!ids.length) return;
+      i = (ny + ids.length) % ids.length;
+      spiller.cueVideoById(ids[i]);
+      teller.textContent = (i + 1) + ' / ' + ids.length;
+    }
+    function stopp(){ clearInterval(timer); timer = null; }
+    function start(){
+      stopp();
+      if (iBruk || ids.length < 2) return;
+      timer = setInterval(function(){ vis(i + 1); }, INTERVALL);
+    }
+
+    boks.querySelector('.jv-vk-forrige').addEventListener('click', function(){ iBruk = false; vis(i - 1); start(); });
+    boks.querySelector('.jv-vk-neste').addEventListener('click', function(){ iBruk = false; vis(i + 1); start(); });
+    boks.addEventListener('mouseenter', stopp);
+    boks.addEventListener('mouseleave', start);
+  }
+
+  function startAlle(){
+    document.querySelectorAll('.jv-vk').forEach(function(b){
+      if (b.getAttribute('data-startet')) return;
+      b.setAttribute('data-startet', '1');
+      startKarusell(b);
+    });
+  }
+
+  if (window.YT && window.YT.Player) { startAlle(); }
+  else {
+    var forrige = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function(){ if (forrige) forrige(); startAlle(); };
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+      var s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(s);
+    }
+  }
+})();
+</script>

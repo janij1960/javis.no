@@ -216,3 +216,25 @@ a{color:var(--jv-petrol)}
 .jv-kvb .jv-sitat blockquote{font-size:19px}
 @media (max-width:960px){.jv-kvb{grid-template-columns:1fr}}
 .jv-toppvideo{margin:10px 0 24px}.jv-toppvideo iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:4px}
+
+/* ---------- Forsiden (blokker kopiert fra WordPress) ---------- */
+.fs{width:100%}
+.fs-boks{max-width:1160px;margin:0 auto;padding:10px}
+.fs-smal{padding:0 10px}
+.fs-full{padding:10px}
+.fs-fou{background:#E3E5D2;padding:0 0 10px;display:flex;justify-content:center}
+.fs-fou-indre{width:43.795%;min-width:min(598px,100%)}
+@media (max-width:1024px){.fs-fou-indre{width:100%;padding:0 10px}}
+.jv-insta{padding:0 0 10px}
+.jv-insta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.jv-insta-bilde{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#ddd}
+.jv-insta-bilde img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.jv-insta-bilde:hover img{opacity:.85}
+.jv-insta-ikon{position:absolute;top:8px;right:8px;width:15px;height:15px;color:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.5))}
+.jv-insta-spill{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;color:rgba(255,255,255,.9);filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
+.jv-insta-knapper{text-align:center;margin:12px 0 0}
+.jv-insta-folg{display:inline-flex;align-items:center;gap:7px;background:#408BD1;color:#fff;border-radius:4px;padding:7px 14px;font-size:13px;text-decoration:none;font-family:sans-serif}
+.jv-insta-folg svg{width:14px;height:14px}
+.jv-insta-folg:hover{filter:brightness(1.1)}
+@media (max-width:1024px){.jv-insta-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.jv-insta-grid{grid-template-columns:1fr}}

@@ -1,0 +1,201 @@
+<!-- ===== NYHETSRAPPORT: karusell ===== -->
+<style>
+/* Skjul Nyhetsrapport-innlegget (ID 13175) hvis det dukker opp i en innleggsliste */
+.post-13175,
+.elementor-post.post-13175{display:none !important}
+
+/* Nyhetskarusell: 4 kolonner på PC, 2 på nettbrett, 1 på mobil */
+.nr2-karusell{position:relative}
+.nr2-rutenett{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:1024px){.nr2-rutenett{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.nr2-rutenett{grid-template-columns:1fr}}
+.nr2-kolonne{display:flex;flex-direction:column;gap:20px;min-width:0}
+.nr2-kort{background:#f7f5f3;border-top:3px solid #8b1a1a;border-radius:6px;padding:20px;display:flex;flex-direction:column;flex:1}
+.nr2-kilde{color:#8b1a1a;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+.nr2-dato{color:#777;font-size:.8em;margin:0 0 10px}
+.nr2-kort h3{margin:0 0 12px;font-size:1.15em;line-height:1.3;font-weight:700;color:#111;overflow-wrap:anywhere}
+.nr2-kort p.nr2-tekst{color:#555;font-size:.95em;line-height:1.6;margin:0 0 16px;flex:1}
+.nr2-kort a.nr2-lenke{color:#8b1a1a;font-weight:700;text-decoration:none;cursor:pointer}
+.nr2-laster{color:#777;margin:0}
+.nr2-navigasjon{display:flex;justify-content:center;align-items:center;gap:16px;margin:20px 0 0}
+.nr2-pil{width:36px;height:36px;border-radius:50%;border:none;background:#8b1a1a;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.nr2-pil:disabled{opacity:.3;cursor:default}
+.nr2-side{color:#777;font-size:.85em;min-width:40px;text-align:center}
+.nr2-oppdatert{color:#777;font-size:.8em;text-align:right;margin:8px 0 0}
+
+/* Vindu som viser saken på javis.no */
+.nr2-bak{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99999;padding:20px}
+.nr2-bak.apen{display:flex}
+.nr2-vindu{background:#fff;max-width:640px;width:100%;max-height:85vh;overflow:auto;border-radius:8px;border-top:4px solid #8b1a1a;padding:32px 28px 28px;position:relative;box-sizing:border-box}
+.nr2-lukk{position:absolute;top:6px;right:12px;border:none;background:none;font-size:30px;line-height:1;cursor:pointer;color:#555}
+.nr2-vindu .nr2-kilde{margin:0 0 8px}
+.nr2-vindu .nr2-dato{margin:0 0 14px}
+.nr2-vindu h3{font-size:1.4em;line-height:1.3;font-weight:700;color:#111;margin:0 0 14px}
+.nr2-vindu .nr2-vtekst{color:#444;font-size:1em;line-height:1.65;margin:0}
+.nr2-knapp{display:inline-block;margin-top:20px;background:#8b1a1a;color:#fff !important;padding:10px 18px;border-radius:4px;text-decoration:none;font-weight:700}
+</style>
+
+<div class="nr2-karusell" id="nr2k">
+  <div class="nr2-rutenett"><p class="nr2-laster">Laster nyheter …</p></div>
+  <div class="nr2-navigasjon">
+    <button class="nr2-pil nr2-forrige" aria-label="Forrige">‹</button>
+    <span class="nr2-side"></span>
+    <button class="nr2-pil nr2-neste" aria-label="Neste">›</button>
+  </div>
+</div>
+<p class="nr2-oppdatert" id="nr2k-oppdatert"></p>
+
+<script>
+(function () {
+  var INNLEGG = 13175;   // ID til Nyhetsrapport-innlegget
+  var PER_KILDE = 2;     // saker per kilde som vises samtidig
+
+  // Kildene i fast rekkefølge, gjenkjent på nettadressen i lenken
+  var KILDER = [
+    { navn: 'Times of Israel',    domene: 'timesofisrael.com' },
+    { navn: 'Fox News',           domene: 'foxnews.com' },
+    { navn: 'Restoring the West', domene: 'restoringthewest.com' },
+    { navn: 'Daily Wire',         domene: 'dailywire.com' }
+  ];
+
+  var k = document.getElementById('nr2k');
+  var rute = k.querySelector('.nr2-rutenett');
+  var forrige = k.querySelector('.nr2-forrige');
+  var neste = k.querySelector('.nr2-neste');
+  var sideTekst = k.querySelector('.nr2-side');
+  var opp = document.getElementById('nr2k-oppdatert');
+
+  KILDER.forEach(function (kd) { kd.saker = []; });
+  var side = 0, antallSider = 1;
+
+  // Henter tekst og fjerner ordet «meningsinnlegg»
+  function tx(el) { return el ? (el.textContent || '').replace(/meningsinnlegg\s*[:·–-]?\s*/gi, '').replace(/\s+/g, ' ').trim() : ''; }
+
+  /* ---------- Vinduet ---------- */
+  var bak = document.createElement('div');
+  bak.className = 'nr2-bak';
+  bak.setAttribute('role', 'dialog');
+  bak.setAttribute('aria-modal', 'true');
+  bak.innerHTML =
+    '<div class="nr2-vindu">' +
+      '<button class="nr2-lukk" aria-label="Lukk">×</button>' +
+      '<p class="nr2-kilde"></p><p class="nr2-dato"></p><h3></h3><p class="nr2-vtekst"></p>' +
+      '<a class="nr2-knapp" target="_blank" rel="noopener noreferrer"></a>' +
+    '</div>';
+  document.body.appendChild(bak);   // direkte i <body>, så vinduet alltid ligger øverst
+
+  function apneVindu(n) {
+    bak.querySelector('.nr2-kilde').textContent = n.kilde;
+    bak.querySelector('.nr2-dato').textContent = n.dato;
+    bak.querySelector('h3').textContent = n.tittel;
+    bak.querySelector('.nr2-vtekst').textContent = n.tekst;
+    var knapp = bak.querySelector('.nr2-knapp');
+    knapp.href = n.lenke;
+    knapp.textContent = 'Les hele artikkelen hos ' + n.kilde + ' →';
+    bak.classList.add('apen');
+    document.body.style.overflow = 'hidden';
+    bak.querySelector('.nr2-lukk').focus();
+  }
+  function lukkVindu() {
+    bak.classList.remove('apen');
+    document.body.style.overflow = '';
+  }
+  bak.querySelector('.nr2-lukk').onclick = lukkVindu;
+  bak.addEventListener('click', function (e) { if (e.target === bak) lukkVindu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lukkVindu(); });
+
+  /* ---------- Karusellen ---------- */
+  function finnKilde(lenke, kildeTekst) {
+    var vert = '';
+    try { vert = new URL(lenke).hostname.replace(/^www\./, ''); } catch (e) {}
+    for (var i = 0; i < KILDER.length; i++) {
+      if (vert && vert.indexOf(KILDER[i].domene) > -1) return KILDER[i];
+      if (kildeTekst && kildeTekst.toLowerCase() === KILDER[i].navn.toLowerCase()) return KILDER[i];
+    }
+    return null;
+  }
+
+  function lagKort(n) {
+    var a = document.createElement('article');
+    a.className = 'nr2-kort';
+    a.innerHTML = '<p class="nr2-kilde"></p><p class="nr2-dato"></p><h3></h3><p class="nr2-tekst"></p><a class="nr2-lenke">Les saken →</a>';
+    a.querySelector('.nr2-kilde').textContent = n.kilde;
+    a.querySelector('.nr2-dato').textContent = n.dato;
+    a.querySelector('h3').textContent = n.tittel;
+    a.querySelector('.nr2-tekst').textContent = n.tekst;
+
+    var lenkeEl = a.querySelector('a');
+    if (n.lenke) {
+      lenkeEl.href = n.lenke;
+      lenkeEl.addEventListener('click', function (e) {
+        e.preventDefault();          // bli på javis.no
+        apneVindu(n);
+      });
+    } else {
+      lenkeEl.remove();
+    }
+    return a;
+  }
+
+  function vis() {
+    rute.innerHTML = '';
+    KILDER.forEach(function (kd) {
+      var saker = kd.saker.slice(side * PER_KILDE, side * PER_KILDE + PER_KILDE);
+      if (!saker.length) return;                 // tom kolonne vises ikke
+      var kol = document.createElement('div');
+      kol.className = 'nr2-kolonne';
+      saker.forEach(function (n) { kol.appendChild(lagKort(n)); });
+      rute.appendChild(kol);
+    });
+    sideTekst.textContent = (side + 1) + ' / ' + antallSider;
+    forrige.disabled = side === 0;
+    neste.disabled = side >= antallSider - 1;
+  }
+
+  fetch('/wp-json/wp/v2/posts/' + INNLEGG + '?_fields=content')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var doc = new DOMParser().parseFromString(d.content.rendered, 'text/html');
+      var kortene = doc.querySelectorAll('.nr2-kort, .nr-kort');
+      if (!kortene.length) { rute.innerHTML = '<p class="nr2-laster">Ingen nyheter funnet.</p>'; return; }
+
+      var sist = doc.querySelector('.nr2-oppdatert, .nr-oppdatert');
+      if (sist) opp.textContent = tx(sist);
+
+      kortene.forEach(function (c) {
+        var kildeTekst = tx(c.querySelector('.nr2-kilde'));
+        var dato = tx(c.querySelector('.nr2-dato, .nr-dato'));
+        if (dato.indexOf('·') > -1) {
+          var deler = dato.split('·');
+          dato = deler[0].trim();
+          if (!kildeTekst) kildeTekst = deler[1].trim();
+        }
+        var lenkeEl = c.querySelector('a');
+        var lenke = lenkeEl ? lenkeEl.getAttribute('href') : '';
+        var kd = finnKilde(lenke, kildeTekst);
+        if (!kd) return;   // ukjent kilde hoppes over
+
+        var kopi = c.cloneNode(true);
+        kopi.querySelectorAll('h3, a, .nr2-kilde, .nr-kilde, .nr2-dato, .nr-dato').forEach(function (e) { e.remove(); });
+
+        // Fjerner kildenavnet hvis teksten begynner med det
+        var tekst = tx(kopi);
+        [kd.navn, kildeTekst].forEach(function (navn) {
+          if (!navn) return;
+          var esc = navn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          tekst = tekst.replace(new RegExp('^(the\\s+)?' + esc + '\\s*[:·–—|-]?\\s*', 'i'), '');
+        });
+
+        kd.saker.push({ kilde: kd.navn, dato: dato, tittel: tx(c.querySelector('h3')), tekst: tekst, lenke: lenke });
+      });
+
+      antallSider = Math.max(1, Math.max.apply(null, KILDER.map(function (g) { return Math.ceil(g.saker.length / PER_KILDE); })));
+      vis();
+    })
+    .catch(function () { rute.innerHTML = '<p class="nr2-laster">Kunne ikke laste nyhetene.</p>'; });
+
+  forrige.onclick = function () { if (side > 0) { side--; vis(); } };
+  neste.onclick = function () { if (side < antallSider - 1) { side++; vis(); } };
+})();
+</script>
+<!-- ===== NYHETSRAPPORT SLUTT ===== -->

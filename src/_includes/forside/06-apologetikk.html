@@ -1,0 +1,124 @@
+<div class="apol2" id="apol2">
+  <div class="apol2__spor"><p class="apol2__melding">Henter videoer …</p></div>
+</div>
+
+<style>
+  .apol2{width:100%}
+  .apol2__spor{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * 4px) / 4);gap:4px;overflow-x:auto;scrollbar-width:none}
+  .apol2__spor::-webkit-scrollbar{display:none}
+  @media (max-width:1024px){.apol2__spor{grid-auto-columns:calc((100% - 4px) / 2)}}
+  @media (max-width:767px){.apol2__spor{grid-auto-columns:80%}}
+  .apol2__kort{display:block;color:inherit;text-decoration:none}
+  .apol2__bilde{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#2b3a42}
+  .apol2__bilde img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
+  .apol2__overskrift{margin:.6rem .25rem 0;font-size:1rem;line-height:1.3;font-weight:600}
+  .apol2__kort:hover .apol2__overskrift{text-decoration:underline;text-underline-offset:3px}
+  .apol2__kort:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:14px}
+  .apol2__melding{margin:0}
+</style>
+
+<script>
+(function(){
+  var rot = document.getElementById('apol2');
+  if (!rot) return;
+  var spor = rot.querySelector('.apol2__spor');
+  var GAP = 4;
+  var INTERVALL = 4000; // millisekunder mellom hvert steg
+
+  var OVERSKRIFTER = {
+    8989: 'Hvorfor finnes det noe i stedet for ingenting?',
+    8987: 'Er universet tilfeldig innstilt for liv?',
+    8985: 'Har universet en begynnelse – og en årsak?',
+    8982: 'Finnes objektiv moral uten Gud?',
+    8972: 'Stod Jesus virkelig opp fra de døde?',
+    8970: 'Har livet mening uten Gud?',
+    6672: 'Hva nå, når du har blitt kristen?'
+  };
+
+  function ytId(html){
+    var m = html.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/|(?:[?&]|&amp;|&#038;)v=)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : '';
+  }
+  function rentekst(html){ var d = document.createElement('div'); d.innerHTML = html; return d.textContent.trim(); }
+
+  function lagKort(p){
+    var media = p._embedded && p._embedded['wp:featuredmedia'] && p._embedded['wp:featuredmedia'][0];
+    var yt = ytId(p.content && p.content.rendered || '');
+    var src = (media && media.source_url) || (yt ? 'https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg' : '');
+    var tittel = rentekst(p.title.rendered);
+
+    var a = document.createElement('a');
+    a.className = 'apol2__kort';
+    a.href = p.link;
+
+    var bilde = document.createElement('div');
+    bilde.className = 'apol2__bilde';
+    if (src) {
+      var img = document.createElement('img');
+      img.src = src; img.alt = tittel; img.loading = 'lazy';
+      bilde.appendChild(img);
+    }
+
+    var h = document.createElement('h3');
+    h.className = 'apol2__overskrift';
+    h.textContent = OVERSKRIFTER[p.id] || tittel;
+
+    a.appendChild(bilde); a.appendChild(h);
+    return a;
+  }
+
+  fetch('/wp-json/wp/v2/posts?categories=91&per_page=20&_embed=wp:featuredmedia')
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(innlegg){
+      spor.innerHTML = '';
+      if (!innlegg.length) { spor.innerHTML = '<p class="apol2__melding">Ingen videoer funnet.</p>'; return; }
+      var antall = innlegg.length;
+
+      // Originalene
+      innlegg.forEach(function(p){ spor.appendChild(lagKort(p)); });
+      // Kopier som gjør at karusellen kan gå rundt uten hopp
+      innlegg.forEach(function(p){
+        var k = lagKort(p);
+        k.setAttribute('aria-hidden', 'true');
+        k.tabIndex = -1;
+        spor.appendChild(k);
+      });
+
+      startRundtOgRundt(antall);
+    })
+    .catch(function(){ spor.innerHTML = '<p class="apol2__melding">Kunne ikke hente videoene.</p>'; });
+
+  function startRundtOgRundt(antall){
+    function steg(){ var k = spor.querySelector('.apol2__kort'); return k ? k.offsetWidth + GAP : 0; }
+    function settBredde(){ return steg() * antall; }
+
+    // Hopp usynlig tilbake når man har passert første runde (eller sveipet før start)
+    function holdInnenfor(){
+      var b = settBredde();
+      if (!b) return;
+      if (spor.scrollLeft >= b) spor.scrollLeft -= b;
+      else if (spor.scrollLeft <= 0) spor.scrollLeft += b;
+    }
+
+    var ventId;
+    spor.addEventListener('scroll', function(){
+      clearTimeout(ventId);
+      ventId = setTimeout(holdInnenfor, 150);
+    }, { passive: true });
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var pause = false;
+    rot.addEventListener('mouseenter', function(){ pause = true; });
+    rot.addEventListener('mouseleave', function(){ pause = false; });
+    spor.addEventListener('touchstart', function(){ pause = true; }, { passive: true });
+    spor.addEventListener('touchend', function(){ setTimeout(function(){ pause = false; }, 3000); }, { passive: true });
+
+    setInterval(function(){
+      if (pause || document.hidden) return;
+      holdInnenfor();
+      spor.scrollBy({ left: steg(), behavior: 'smooth' });
+    }, INTERVALL);
+  }
+})();
+</script>

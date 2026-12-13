@@ -106,24 +106,6 @@ collections:
               - { label: Tittel, name: tittel, widget: string }
               - { label: "Sammendrag (maks 60 ord)", name: sammendrag, widget: text }
               - { label: Lenke, name: lenke, widget: string }
-      - name: sitater
-        label: Sitater
-        file: src/_data/sitater.json
-        fields:
-          - label: "Sitater fra Kirkeledelse (blått bånd)"
-            name: kirkeledelse
-            widget: list
-            fields:
-              - { label: "Sitat (eksakt ordlyd)", name: tekst, widget: text }
-              - { label: "Forfattere (hvis medforfattere)", name: forfattere, widget: string, required: false }
-              - { label: Kapittel, name: kapittel, widget: string, required: false }
-          - label: "Sitater fra Kirkevekstboka"
-            name: kirkevekstboka
-            widget: list
-            fields:
-              - { label: "Sitat (eksakt ordlyd)", name: tekst, widget: text }
-              - { label: Kapittel, name: tittel, widget: string }
-              - { label: "Lenke til kapitlet", name: lenke, widget: string, required: false }
       - name: fagartikler
         label: Fagartikler
         file: src/_data/fagartikler.json

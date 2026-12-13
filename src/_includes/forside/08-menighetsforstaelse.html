@@ -1,0 +1,246 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+.jpk{
+  --jpk-aksent:#0F766E; --jpk-aksent-lys:#E0F2EE; --jpk-kort:#F7FBFA; --jpk-kant:#DCE9E6;
+  --jpk-tekst:#17262C; --jpk-dempet:#5A6B71;
+  position:relative;margin:1rem 0;font-family:'Open Sans',sans-serif;color:var(--jpk-tekst);
+}
+.jpk-vindu{overflow:hidden;padding:4px 2px 10px;margin:-4px -2px 0;}
+.jpk-spor{display:flex;gap:16px;transition:transform .6s cubic-bezier(.22,.8,.3,1);margin:0;padding:0;}
+
+/* Kort */
+.jpk-kort{
+  flex:0 0 100%;box-sizing:border-box;display:flex;flex-direction:column;margin:0;padding:0 0 14px;
+  background:var(--jpk-kort);border:1px solid var(--jpk-kant);border-radius:12px;overflow:hidden;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;
+}
+.jpk-kort:hover{background:#fff;transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,80,75,.12);border-color:#BFDDD7;}
+
+/* Bilde */
+.jpk-bildeboks{position:relative;display:block;margin:0 0 12px;overflow:hidden;aspect-ratio:16/10;background:linear-gradient(135deg,#0F766E,#2BB3A3);}
+.jpk-bilde{display:block;width:100%;height:100%;object-fit:cover;margin:0;transition:transform .5s ease;}
+.jpk-kort:hover .jpk-bilde{transform:scale(1.05);}
+.jpk-merke{
+  position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:var(--jpk-aksent);
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;line-height:1.2;backdrop-filter:blur(4px);
+}
+
+/* Tekst */
+.jpk-meta{font-size:12px;color:var(--jpk-dempet);margin:0 16px 6px;}
+.jpk-tittel{
+  font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.28;font-weight:600;margin:0 16px 8px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.jpk-tittel a{color:var(--jpk-tekst) !important;text-decoration:none !important;}
+.jpk-tittel a:hover{color:var(--jpk-aksent) !important;}
+.jpk-utdrag{
+  font-size:13.5px;line-height:1.5;color:var(--jpk-dempet);margin:0 16px 12px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.jpk-mer{
+  margin:auto 16px 0;font-size:13px;font-weight:600;color:var(--jpk-aksent) !important;text-decoration:none !important;
+}
+.jpk-mer span{display:inline-block;transition:transform .2s ease;}
+.jpk-kort:hover .jpk-mer span{transform:translateX(4px);}
+
+/* Plassholdere mens innleggene hentes */
+.jpk-skjelett{display:flex;gap:16px;}
+.jpk-skjelett-kort{flex:1 1 0;border:1px solid var(--jpk-kant);border-radius:12px;overflow:hidden;background:var(--jpk-kort);}
+.jpk-skjelett-kort > div{
+  background:linear-gradient(90deg,#E6EFED 25%,#F2F7F6 50%,#E6EFED 75%);background-size:200% 100%;
+  animation:jpk-glimt 1.2s ease-in-out infinite;border-radius:6px;margin:0 16px 10px;
+}
+.jpk-skjelett-kort .s-bilde{aspect-ratio:16/10;border-radius:0;margin:0 0 14px;}
+.jpk-skjelett-kort .s-linje{height:12px;width:45%;}
+.jpk-skjelett-kort .s-tittel{height:18px;width:85%;}
+.jpk-skjelett-kort .s-tekst{height:12px;width:calc(100% - 32px);}
+.jpk-skjelett-kort .s-tekst.kort{width:60%;margin-bottom:18px;}
+@keyframes jpk-glimt{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* Piler */
+.jpk-pil{
+  position:absolute;top:0;width:38px;height:38px;border:1px solid var(--jpk-kant);border-radius:50%;
+  background:#fff;color:var(--jpk-aksent);font-size:22px;line-height:1;padding:0 0 2px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;
+  box-shadow:0 4px 14px rgba(15,80,75,.15);transition:background .15s ease,transform .15s ease;
+}
+.jpk-pil:hover{background:var(--jpk-aksent-lys);transform:scale(1.06);}
+.jpk-forrige{left:-12px;}
+.jpk-neste{right:-12px;}
+
+/* Prikker */
+.jpk-prikker{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:.4rem;}
+.jpk-prikk{width:8px;height:8px;border-radius:999px;border:none;padding:0;background:#C9DCD8;cursor:pointer;transition:width .25s ease,background .25s ease;}
+.jpk-prikk.aktiv{width:22px;background:var(--jpk-aksent);}
+
+.jpk-status{padding:1rem 0;color:var(--jpk-dempet);font-size:14px;}
+
+@media (max-width:600px){
+  .jpk-forrige{left:4px;} .jpk-neste{right:4px;}
+}
+</style>
+<div class="jpk" data-kategori-id="94" data-kategori-navn="Menighetsforståelse" data-antall="11" data-ord="50"></div>
+<script>
+(function(){
+  var MELLOMROM = 16;
+  function el(tag, klasse, tekst){ var e = document.createElement(tag); if (klasse) e.className = klasse; if (tekst) e.textContent = tekst; return e; }
+  function rensTekst(html){ var d = document.createElement('div'); d.innerHTML = html; return (d.textContent || '').trim(); }
+  function kort(tekst, ord){ var w = tekst.split(/\s+/); return w.length > ord ? w.slice(0, ord).join(' ') + ' …' : tekst; }
+  function perVisning(){ var b = window.innerWidth; if (b >= 1100) return 4; if (b >= 800) return 3; if (b >= 550) return 2; return 1; }
+
+  function hentJson(url){
+    return fetch(url, { credentials: 'same-origin' }).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  function api(sti, params){
+    var q = new URLSearchParams(params).toString();
+    return hentJson('/wp-json' + sti + '?' + q).catch(function(){
+      var p2 = new URLSearchParams(params); p2.set('rest_route', sti);
+      return hentJson('/?' + p2.toString());
+    });
+  }
+
+  // Mellomlager i nettleseren: viser forrige versjon umiddelbart
+  function lesLager(n){ try { var v = localStorage.getItem(n); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+  function skrivLager(n, data){ try { localStorage.setItem(n, JSON.stringify(data)); } catch(e){} }
+
+  // Plukker bare ut det vi trenger fra svaret
+  function forenkle(innlegg, ord){
+    return innlegg.map(function(p){
+      var emb = p._embedded || {};
+      var m = emb['wp:featuredmedia'] ? emb['wp:featuredmedia'][0] : null;
+      var bilde = '', alt = '';
+      if (m && m.source_url) {
+        bilde = m.source_url;
+        var st = m.media_details ? m.media_details.sizes : null;
+        if (st) bilde = (st.medium_large || st.large || st.medium || {}).source_url || bilde;
+        alt = m.alt_text || '';
+      }
+      return {
+        lenke: p.link,
+        dato: p.date,
+        tittel: rensTekst(p.title.rendered),
+        utdrag: kort(rensTekst(p.excerpt.rendered), ord),
+        forfatter: emb.author && emb.author[0] ? (emb.author[0].name || '') : '',
+        bilde: bilde,
+        alt: alt
+      };
+    });
+  }
+
+  function visSkjelett(k){
+    k.innerHTML = '';
+    var s = el('div', 'jpk-skjelett');
+    for (var j = 0; j < perVisning(); j++) {
+      var c = el('div', 'jpk-skjelett-kort');
+      ['s-bilde','s-linje','s-tittel','s-tekst','s-tekst kort'].forEach(function(kl){ c.appendChild(el('div', kl)); });
+      s.appendChild(c);
+    }
+    k.appendChild(s);
+  }
+
+  document.querySelectorAll('.jpk').forEach(function(k){
+    var katId = k.dataset.kategoriId;
+    var katNavn = k.dataset.kategoriNavn;
+    var antall = parseInt(k.dataset.antall, 10) || 10;
+    var ord = parseInt(k.dataset.ord, 10) || 50;
+    var lagerNavn = 'jpk-' + katId + '-' + antall + '-' + ord;
+
+    var lagret = lesLager(lagerNavn);
+    if (lagret && lagret.length) bygg(k, lagret, katNavn);
+    else visSkjelett(k);
+
+    api('/wp/v2/posts', {
+      categories: katId,
+      per_page: antall,
+      _embed: 'wp:featuredmedia,author',
+      _fields: 'link,date,title,excerpt,_links,_embedded'
+    })
+      .then(function(innlegg){
+        if (!Array.isArray(innlegg) || !innlegg.length) {
+          if (!lagret) { k.innerHTML = ''; k.appendChild(el('div', 'jpk-status', 'Fant ingen publiserte innlegg i kategorien.')); }
+          return;
+        }
+        var ferske = forenkle(innlegg, ord);
+        // Bygg på nytt bare hvis noe faktisk er endret
+        if (!lagret || JSON.stringify(ferske) !== JSON.stringify(lagret)) bygg(k, ferske, katNavn);
+        skrivLager(lagerNavn, ferske);
+      })
+      .catch(function(e){
+        if (!lagret) { k.innerHTML = ''; k.appendChild(el('div', 'jpk-status', 'Får ikke kontakt med WordPress (' + (e ? e.message : 'ukjent feil') + ').')); }
+      });
+  });
+
+  function bygg(k, innlegg, katNavn){
+    k.innerHTML = '';
+    var vindu = el('div', 'jpk-vindu');
+    var spor = el('div', 'jpk-spor');
+    vindu.appendChild(spor); k.appendChild(vindu);
+    var pvStart = perVisning();
+    innlegg.forEach(function(p, nr){
+      var c = el('div', 'jpk-kort');
+
+      var boks = el('a', 'jpk-bildeboks'); boks.href = p.lenke; boks.setAttribute('aria-hidden', 'true'); boks.tabIndex = -1;
+      if (p.bilde) {
+        var img = el('img', 'jpk-bilde'); img.src = p.bilde; img.alt = p.alt; img.decoding = 'async';
+        // De synlige bildene lastes med en gang, resten når de trengs
+        img.loading = nr < pvStart ? 'eager' : 'lazy';
+        if (nr < pvStart) img.setAttribute('fetchpriority', 'high');
+        boks.appendChild(img);
+      }
+      boks.appendChild(el('span', 'jpk-merke', katNavn));
+      c.appendChild(boks);
+
+      var dato = new Date(p.dato).toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' });
+      c.appendChild(el('div', 'jpk-meta', p.forfatter ? dato + ' · ' + p.forfatter : dato));
+
+      var h = el('h3', 'jpk-tittel'); var a = el('a', '', p.tittel); a.href = p.lenke; h.appendChild(a); c.appendChild(h);
+      c.appendChild(el('p', 'jpk-utdrag', p.utdrag));
+
+      var mer = el('a', 'jpk-mer', 'Les mer '); mer.href = p.lenke; mer.appendChild(el('span', '', '→')); c.appendChild(mer);
+      spor.appendChild(c);
+    });
+    var kortene = spor.children, n = kortene.length, i = 0;
+    var forrige = el('button', 'jpk-pil jpk-forrige', '‹'); forrige.type = 'button'; forrige.setAttribute('aria-label', 'Forrige');
+    var neste = el('button', 'jpk-pil jpk-neste', '›'); neste.type = 'button'; neste.setAttribute('aria-label', 'Neste');
+    var prikker = el('div', 'jpk-prikker');
+    k.appendChild(forrige); k.appendChild(neste); k.appendChild(prikker);
+    function maksIndeks(){ return Math.max(0, n - perVisning()); }
+    function plasserPiler(){
+      var b = spor.querySelector('.jpk-bildeboks');
+      var topp = b ? (b.offsetHeight / 2 - 15) : 70;
+      forrige.style.top = topp + 'px'; neste.style.top = topp + 'px';
+    }
+    function oppsett(){
+      var pv = perVisning();
+      for (var j = 0; j < n; j++) kortene[j].style.flex = '0 0 calc((100% - ' + ((pv - 1) * MELLOMROM) + 'px) / ' + pv + ')';
+      prikker.innerHTML = '';
+      for (var d = 0; d <= maksIndeks(); d++) {
+        (function(d){ var b = el('button', 'jpk-prikk'); b.type = 'button'; b.setAttribute('aria-label', 'Gå til ' + (d + 1)); b.onclick = function(){ vis(d); }; prikker.appendChild(b); })(d);
+      }
+      var synlig = maksIndeks() > 0 ? '' : 'none';
+      forrige.style.display = synlig; neste.style.display = synlig; prikker.style.display = synlig;
+      vis(Math.min(i, maksIndeks()));
+      plasserPiler();
+    }
+    function vis(ny){
+      var mi = maksIndeks();
+      if (ny > mi) ny = 0;
+      if (ny < 0) ny = mi;
+      i = ny;
+      spor.style.transform = 'translateX(-' + kortene[i].offsetLeft + 'px)';
+      var p = prikker.children;
+      for (var j = 0; j < p.length; j++) p[j].classList.toggle('aktiv', j === i);
+    }
+    forrige.onclick = function(){ vis(i - 1); };
+    neste.onclick = function(){ vis(i + 1); };
+    var t; window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(oppsett, 150); });
+    oppsett();
+  }
+})();
+</script>
