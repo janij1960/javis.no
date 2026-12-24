@@ -17,12 +17,14 @@
 .nr2-kort p.nr2-tekst{color:#555;font-size:.95em;line-height:1.6;margin:0 0 16px;flex:1}
 .nr2-kort a.nr2-lenke{color:#8b1a1a;font-weight:700;text-decoration:none;cursor:pointer}
 .nr2-laster{color:#777;margin:0}
-.nr2-navigasjon{display:flex;justify-content:center;align-items:center;gap:16px;margin:20px 0 0}
+.nr2-navigasjon{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:20px 0 0}
+.nr2-piler{display:flex;justify-content:center;align-items:center;gap:16px}
+@media(max-width:700px){.nr2-navigasjon{grid-template-columns:1fr}.nr2-tom{display:none}.nr2-navigasjon .nr2-ki{order:2;text-align:center}}
 .nr2-pil{width:36px;height:36px;border-radius:50%;border:none;background:#8b1a1a;color:#fff;font-size:20px;line-height:1;cursor:pointer}
 .nr2-pil:disabled{opacity:.3;cursor:default}
 .nr2-side{color:#777;font-size:.85em;min-width:40px;text-align:center}
 .nr2-oppdatert{color:#777;font-size:.8em;text-align:right;margin:8px 0 0}
-.nr2-ki{color:#777;font-size:.8em;font-style:italic;text-align:center;margin:12px 0 0}
+.nr2-ki{color:#777;font-size:.8em;font-style:italic;text-align:left;margin:0;line-height:1.4}
 
 /* Vindu som viser saken på javis.no */
 .nr2-bak{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99999;padding:20px}
@@ -39,13 +41,16 @@
 <div class="nr2-karusell" id="nr2k">
   <div class="nr2-rutenett"><p class="nr2-laster">Laster nyheter …</p></div>
   <div class="nr2-navigasjon">
-    <button class="nr2-pil nr2-forrige" aria-label="Forrige">‹</button>
-    <span class="nr2-side"></span>
-    <button class="nr2-pil nr2-neste" aria-label="Neste">›</button>
+    <p class="nr2-ki">Oppsummeringene er KI-generert ut fra artiklene hos kildene. Les originalsaken for fullstendig informasjon.</p>
+    <div class="nr2-piler">
+      <button class="nr2-pil nr2-forrige" aria-label="Forrige">‹</button>
+      <span class="nr2-side"></span>
+      <button class="nr2-pil nr2-neste" aria-label="Neste">›</button>
+    </div>
+    <span class="nr2-tom"></span>
   </div>
 </div>
 <p class="nr2-oppdatert" id="nr2k-oppdatert"></p>
-<p class="nr2-ki">Oppsummeringene er KI-generert ut fra artiklene hos kildene. Les originalsaken for fullstendig informasjon.</p>
 
 <script>
 (function () {
