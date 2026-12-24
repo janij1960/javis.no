@@ -3,6 +3,7 @@ backend:
   name: github
   repo: janij1960/javis.no
   branch: main
+  base_url: https://sveltia-cms-auth.jan-i-jenssen.workers.dev
   commit_messages:
     create: "Nytt innlegg: {{slug}}"
     update: "Oppdatert: {{slug}}"
