@@ -200,6 +200,9 @@ a{color:var(--jv-petrol)}
 .jv-lytt input[type=range]{width:180px;height:44px;margin:0;accent-color:var(--jv-petrol);cursor:pointer}
 .jv-lytt-tid{font-variant-numeric:tabular-nums;min-width:5.5em}
 .jv-lytt select{font:inherit;min-height:44px;padding:4px 8px;margin-left:6px;border:1px solid var(--jv-petrol);background:#fff;color:var(--jv-tekst)}
+/* «Lytt» på artikkelbildene på forsiden (grunnstilen .jm-lytt ligger i 02-mosaikk.html) */
+.jpk-kort{position:relative}
+.jv-kortlytt{top:6px!important;right:6px!important}
 .jv-relaterte{margin-top:40px}
 
 /* ---------- Arkiv / kategorier ---------- */

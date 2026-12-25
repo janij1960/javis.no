@@ -507,7 +507,7 @@
     function startTidsur() {
       clearInterval(tidsur);
       tidsur = setInterval(function () {
-        if (pause || document.hidden) return;
+        if (pause || document.hidden || window.JV_LYTTER) return;
         neste();
       }, 5250); /* tid mellom hvert steg i millisekunder */
     }

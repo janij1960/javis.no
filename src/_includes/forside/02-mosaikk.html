@@ -59,7 +59,7 @@
     var grid=root.querySelector('.jm-grid');
     var posts=[], tiles=[], index=0, timer=null;
     // «Lytt»-knapp på bildet for innlegg med lydfil (window.JV_LYD fylles ut i src/index.njk)
-    var LYD=window.JV_LYD||{}, lyd=new Audio(), lydSti='';
+    var LYD=window.JV_LYD||{}, lyd=window.JV_MOSAIKK_LYD=new Audio(), lydSti='';
     lyd.preload='none';
     function sti(u){try{return new URL(u,location.href).pathname;}catch(e){return u;}}
     function spiller(){return lydSti!==''?!lyd.paused:false;}
