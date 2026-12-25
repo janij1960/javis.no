@@ -1,0 +1,65 @@
+---
+layout: base.njk
+title: Bilder fra Israel
+description: "Bilder fra Israel: Jerusalem, Galilea, Tel Aviv, Negev, Dødehavet, bibelske steder og hverdagsliv."
+permalink: /israel/
+---
+<article class="jv-artikkel isg" style="max-width:1240px">
+<h1>Bilder fra Israel</h1>
+<p class="isg-ingress">Jerusalem, Galilea, Tel Aviv, ørkenen og Dødehavet. Klikk på et bilde for å se det stort.</p>
+<div class="isg-filter" role="group" aria-label="Filtrer etter tema">
+  <button type="button" data-t="" aria-pressed="true">Alle</button>
+  {%- set temaer = [] %}{% for b in israel %}{% if b.tema not in temaer %}{% set temaer = (temaer.push(b.tema), temaer) %}{% endif %}{% endfor %}
+  {%- for t in temaer %}<button type="button" data-t="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}
+</div>
+<div class="isg-rutenett">
+  {%- for b in israel %}
+  <figure id="bilde-{{ loop.index }}" data-t="{{ b.tema }}">
+    <a href="{{ b.fil }}" data-i="{{ loop.index0 }}"><img src="{{ b.liten }}" alt="{{ b.tekst }}" loading="lazy" decoding="async" width="{{ b.b }}" height="{{ b.h }}"></a>
+    <figcaption>{{ b.tekst }}<small>{% if b.kilde == "Eget bilde" %}Foto: {{ b.fotograf }}{% else %}Foto: {% if b.side %}<a href="{{ b.side }}">{{ b.fotograf }}</a>{% else %}{{ b.fotograf }}{% endif %} / {{ b.kilde }}{% if b.lisens %}, {{ b.lisens }}{% endif %}{% endif %}</small></figcaption>
+  </figure>
+  {%- endfor %}
+</div>
+</article>
+<div class="isg-lys" hidden>
+  <button type="button" class="isg-lukk" aria-label="Lukk">×</button>
+  <button type="button" class="isg-f" aria-label="Forrige">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="isg-n" aria-label="Neste">›</button>
+</div>
+{% raw %}<style>
+.isg-ingress{font-size:1.1em}
+.isg-filter{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.isg-filter button{border:1px solid #c9bfa9;background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font:inherit;font-size:15px}
+.isg-filter button[aria-pressed=true]{background:#1c2d4d;color:#fff;border-color:#1c2d4d}
+.isg-rutenett{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.isg-rutenett figure{margin:0;min-width:0}
+.isg-rutenett figure[hidden]{display:none}
+.isg-rutenett img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:#e9e3d6}
+.isg-rutenett figcaption{font-size:14px;line-height:1.35;margin-top:6px}
+.isg-rutenett small{display:block;opacity:.7;font-size:12.5px;margin-top:2px}
+.isg-lys{position:fixed;inset:0;z-index:1000;background:rgba(10,14,22,.94);display:flex;align-items:center;justify-content:center}
+.isg-lys[hidden]{display:none}
+.isg-lys figure{margin:0;max-width:92vw;text-align:center;color:#eee}
+.isg-lys img{max-width:92vw;max-height:84vh;display:block;margin:auto}
+.isg-lys figcaption{font-size:14px;margin-top:8px}
+.isg-lys figcaption a{color:#c8a44d}
+.isg-lys button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:30px;line-height:1;cursor:pointer}
+.isg-lukk{top:14px;right:14px}.isg-f{left:12px;top:50%}.isg-n{right:12px;top:50%}
+</style>
+<script>
+(function(){
+var figs=[].slice.call(document.querySelectorAll('.isg-rutenett figure')),lys=document.querySelector('.isg-lys'),img=lys.querySelector('img'),cap=lys.querySelector('figcaption'),nr=0;
+function synlige(){return figs.filter(function(f){return !f.hidden})}
+function vis(f){nr=synlige().indexOf(f);var a=f.querySelector('a');img.src=a.href;img.alt=f.querySelector('img').alt;cap.innerHTML=f.querySelector('figcaption').innerHTML;lys.hidden=false;document.body.style.overflow='hidden'}
+function steg(d){var s=synlige();vis(s[(nr+d+s.length)%s.length])}
+function lukk(){lys.hidden=true;img.src='';document.body.style.overflow=''}
+figs.forEach(function(f){f.querySelector('a').addEventListener('click',function(e){e.preventDefault();vis(f)})});
+lys.querySelector('.isg-lukk').onclick=lukk;lys.querySelector('.isg-f').onclick=function(){steg(-1)};lys.querySelector('.isg-n').onclick=function(){steg(1)};
+lys.addEventListener('click',function(e){if(e.target===lys)lukk()});
+document.addEventListener('keydown',function(e){if(lys.hidden)return;if(e.key==='Escape')lukk();if(e.key==='ArrowLeft')steg(-1);if(e.key==='ArrowRight')steg(1)});
+var knapper=[].slice.call(document.querySelectorAll('.isg-filter button'));
+knapper.forEach(function(k){k.onclick=function(){var t=k.dataset.t;knapper.forEach(function(x){x.setAttribute('aria-pressed',x===k)});figs.forEach(function(f){f.hidden=t&&f.dataset.t!==t})}});
+var m=location.hash.match(/^#bilde-(\d+)$/);if(m&&figs[m[1]-1]){figs[m[1]-1].scrollIntoView();vis(figs[m[1]-1])}
+})();
+</script>{% endraw %}

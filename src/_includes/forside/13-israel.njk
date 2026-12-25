@@ -1,0 +1,38 @@
+<section class="isr" aria-label="Bilder fra Israel">
+  <div class="isr-topp">
+    <h2><a href="/israel/">Bilder fra Israel</a></h2>
+    <div class="isr-piler">
+      <button type="button" class="isr-forrige" aria-label="Forrige bilder">‹</button>
+      <button type="button" class="isr-neste" aria-label="Neste bilder">›</button>
+    </div>
+  </div>
+  <div class="isr-bane">
+    {%- for b in israel %}
+    <a class="isr-kort" href="/israel/#bilde-{{ loop.index }}"><img src="{{ b.liten }}" alt="{{ b.tekst }}" loading="lazy" decoding="async" width="320" height="240"><span>{{ b.tema }}</span></a>
+    {%- endfor %}
+  </div>
+  <p class="isr-mer"><a href="/israel/">Se hele galleriet ({{ israel.length }} bilder) ›</a></p>
+</section>
+<style>
+.isr{padding:24px 0 8px}
+.isr-topp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.isr h2{margin:0;font-size:1.6em}
+.isr h2 a{color:inherit;text-decoration:none}
+.isr-piler{display:flex;gap:8px}
+.isr-piler button{width:44px;height:44px;border-radius:50%;border:0;background:#1c2d4d;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.isr-piler button:hover{background:#c8a44d;color:#1b2a44}
+.isr-bane{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:thin}
+.isr-kort{flex:0 0 clamp(220px,26vw,320px);min-width:0;scroll-snap-align:start;position:relative;display:block;border-radius:4px;overflow:hidden}
+.isr-kort img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9e3d6;transition:transform .4s}
+.isr-kort:hover img{transform:scale(1.04)}
+.isr-kort span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.isr-mer{text-align:right;margin:8px 0 0}
+.isr-mer a{font-weight:600}
+@media (prefers-reduced-motion:reduce){.isr-bane{scroll-behavior:auto}.isr-kort img{transition:none}}
+</style>
+<script>
+(function(){var s=document.querySelector('.isr');if(!s)return;var b=s.querySelector('.isr-bane');
+function flytt(r){b.scrollBy({left:r*b.clientWidth*0.9})}
+s.querySelector('.isr-forrige').onclick=function(){flytt(-1)};
+s.querySelector('.isr-neste').onclick=function(){flytt(1)};})();
+</script>
