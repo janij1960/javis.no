@@ -8,8 +8,8 @@ forside: true
 <script src="/assets/wp-shim.js"></script>
 <div class="fs fs-boks">
   {% raa "forside/01-nyhetslinje.html" %}
+  <script>window.JV_LYD = { {% for p in collections.innlegg | medLyd %}{{ p.url | dump | safe }}: "/lyd/{{ p.fileSlug }}.mp3"{% if not loop.last %}, {% endif %}{% endfor %} };</script>
   {% raa "forside/02-mosaikk.html" %}
-  {% include "forside/02b-lytt.njk" %}
   {% raa "forside/03-sitater-kirkeledelse.html" %}
 </div>
 <div class="fs fs-boks">{% raa "forside/04-kirkevekstboka.html" %}</div>
