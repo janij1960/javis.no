@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 ---
-{% set visLytt = page.fileSlug | harLyd %}
+{% set visLytt = page.fileSlug | harLyd %}{% set lyttSlug = page.fileSlug %}{% set lyttTittel = title %}
 {% set hovedkat = (categories[0] or "uncategorized") | kategori(kategorier) %}
 <nav class="jv-brodsmuler" aria-label="Brødsmuler"><a href="/">Forsiden</a> / <a href="/category/{{ hovedkat.slug }}/">{{ hovedkat.navn }}</a> / {{ title }}</nav>
 <article class="jv-artikkel">
@@ -18,7 +18,6 @@ layout: base.njk
   <div class="jv-innhold">
     {{ content | safe }}
   </div>
-  {% if visLytt %}{% include "lytt.njk" %}{% endif %}
   <div class="jv-del">
     Del:
     <a href="https://www.facebook.com/sharer/sharer.php?u={{ site.url }}{{ page.url | urlencode }}" target="_blank" rel="noopener">Facebook</a>
@@ -39,4 +38,4 @@ layout: base.njk
   {% endif %}
 </article>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ title | dump | safe }},"datePublished":"{{ page.date | isodato }}","author":{"@type":"Person","name":"Jan Inge Jenssen"},"publisher":{"@type":"Organization","name":"Javis"},"mainEntityOfPage":"{{ site.url }}{{ page.url }}"{% if image %},"image":"{{ site.url }}{{ image }}"{% endif %}}</script>
-{% if visLytt %}<script src="/assets/lytt.js?v=2" defer></script>{% endif %}
+{% if visLytt %}<script src="/assets/lytt.js?v=3" defer></script>{% endif %}

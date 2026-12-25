@@ -63,6 +63,7 @@ export default function (eleventyConfig) {
   });
   // Innlegg med lydfil i src/lyd får «Lytt til artikkelen»-knappen
   eleventyConfig.addFilter("harLyd", (slug) => fs.existsSync(`src/lyd/${slug}.mp3`));
+  eleventyConfig.addFilter("medLyd", (arr) => (arr || []).filter((p) => fs.existsSync(`src/lyd/${p.fileSlug}.mp3`)));
   eleventyConfig.addFilter("isodato", (d) => new Date(d).toISOString());
   eleventyConfig.addFilter("kategori", (slug, liste) => (liste.find((k) => k.slug === slug) || { navn: slug, slug }));
   eleventyConfig.addFilter("lesetid", (html) => {

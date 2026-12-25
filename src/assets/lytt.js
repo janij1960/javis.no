@@ -3,23 +3,25 @@
 (function () {
   var bokser = [].slice.call(document.querySelectorAll(".jv-lytt"));
   if (!bokser.length) return;
-  var lyd = new Audio(), startet = false, drar = false;
-  lyd.preload = "none"; lyd.src = bokser[0].dataset.lyd;
+  var lyd = new Audio(), aktiv = null, startet = false, drar = false; // aktiv = boksen som spiller
+  lyd.preload = "none";
   var SPILL = "M3 1.5v13l11-6.5z", PAUSE = "M3 2h3.5v12H3zM9.5 2H13v12H9.5z";
 
   function tid(s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
-  function hver(fn) { bokser.forEach(function (b) { fn(function (v) { return b.querySelector(v); }); }); }
+  function hver(fn) { bokser.forEach(function (b) { fn(function (v) { return b.querySelector(v); }, b === aktiv); }); }
   function vis(melding) {
-    hver(function (q) {
-      q("path").setAttribute("d", startet && !lyd.paused ? PAUSE : SPILL);
-      q(".jv-lytt-tekst").textContent = !startet ? "Lytt til artikkelen" : lyd.paused ? "Fortsett" : "Pause";
-      q(".jv-lytt-kontroll").hidden = !startet;
-      q(".jv-lytt-melding").textContent = melding || "";
+    hver(function (q, er) {
+      var paa = er && startet;
+      q("path").setAttribute("d", paa && !lyd.paused ? PAUSE : SPILL);
+      q(".jv-lytt-tekst").textContent = !paa ? "Lytt til artikkelen" : lyd.paused ? "Fortsett" : "Pause";
+      q(".jv-lytt-kontroll").hidden = !paa;
+      q(".jv-lytt-melding").textContent = er && melding || "";
     });
   }
   function framdrift() {
     var l = isFinite(lyd.duration) ? lyd.duration : 0;
-    hver(function (q) {
+    hver(function (q, er) {
+      if (!er) return;
       var r = q("input");
       if (l) r.max = Math.floor(l);
       if (!drar) r.value = lyd.currentTime;
@@ -28,13 +30,17 @@
     });
   }
   function feil() { startet = false; vis("Lyden kunne ikke spilles av. Prøv igjen."); }
-  function spill() {
+  function spill(b) {
+    if (b !== aktiv) {
+      aktiv = b; lyd.src = b.dataset.lyd;
+      b.querySelector("input").value = 0; b.querySelector(".jv-lytt-tid").textContent = "0:00";
+    }
     startet = true;
     if (lyd.error) lyd.load();
     var p = lyd.play(); vis();
     if (p) p.catch(function (e) { if (e.name !== "AbortError") feil(); });
     if ("mediaSession" in navigator && window.MediaMetadata)
-      navigator.mediaSession.metadata = new MediaMetadata({ title: bokser[0].dataset.tittel, artist: "javis.no" });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: b.dataset.tittel, artist: "javis.no" });
   }
   function stopp() { startet = false; lyd.pause(); if (lyd.readyState) lyd.currentTime = 0; vis(); }
 
@@ -53,7 +59,7 @@
   settFart(fart);
   bokser.forEach(function (b) {
     var r = b.querySelector("input"), s = b.querySelector("select"), k = b.querySelector(".jv-lytt-spill");
-    k.addEventListener("click", function () { startet && !lyd.paused ? lyd.pause() : spill(); });
+    k.addEventListener("click", function () { b === aktiv && startet && !lyd.paused ? lyd.pause() : spill(b); });
     b.querySelector(".jv-lytt-stopp").addEventListener("click", function () { stopp(); k.focus(); });
     r.addEventListener("input", function () { drar = true; });
     r.addEventListener("change", function () { drar = false; lyd.currentTime = +r.value; });

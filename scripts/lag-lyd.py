@@ -3,7 +3,9 @@
 Bruk:  npm run build
        pip install piper-tts        (ffmpeg må også være installert)
        python scripts/lag-lyd.py <stemme.onnx> <innlegg> [<innlegg> ...]
-Ord som uttales feil, rettes i scripts/uttale.json. Teksten i artikkelen endres ikke.
+Uttalen styres i scripts/uttale.json. Teksten i artikkelen endres ikke.
+  "engelsk": navn og uttrykk som skal uttales på engelsk (verdien er lydskrift, tilpasset lydene stemmen mestrer)
+  "norsk":   ord som skal leses som om de var skrevet annerledes på norsk
 """
 import json, re, subprocess, sys, tempfile, wave
 from html.parser import HTMLParser
@@ -56,10 +58,16 @@ def aar(m):
     return under100(a) + (" " + under100(b) if b >= 10 else " hundre" + (f" og {SMAA[b]}" if b else ""))
 
 def tilrettelegg(t):
-    for fra in sorted(UTTALE, key=len, reverse=True):
-        t = re.sub(r"(?<!\w)" + re.escape(fra) + r"(?!\w)", UTTALE[fra], t)
+    for fra, til in UTTALE["norsk"].items():
+        t = re.sub(r"(?<!\w)" + re.escape(fra) + r"(?!\w)", til, t)
     t = re.sub(r"(?<![\d.,])(1[1-9]\d\d|20\d\d)(?![\d.,]\d|\d| (kroner|personer|prosent|mennesker|medlemmer))", aar, t)
-    return re.sub(r"[«»“”\"]", "", t).replace(" – ", ", ")
+    t = re.sub(r"[«»“”\"]", "", t).replace(" – ", ", ")
+    navn = sorted(UTTALE["engelsk"], key=len, reverse=True)  # lengste først, ett gjennomløp
+    return re.sub(r"(?<!\w)(" + "|".join(map(re.escape, navn)) + r")(s?)(?!\w)", engelsk, t)
+
+def engelsk(m):
+    """Bytter navnet ut med engelsk lydskrift, som Piper leser med samme stemme."""
+    return f"[[ {UTTALE['engelsk'][m[1]]}{'s' if m[2] else ''} ]]"
 
 def avsnitt(html):
     p = Artikkel(); p.feed(html)

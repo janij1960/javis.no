@@ -1,19 +1,27 @@
 {
-  "Han sier uttrykkelig «Christ is King», Kristus er konge, og": "Han sier uttrykkelig at «Kristus er konge», og",
-  "Christ is King": "Kristus er konge",
-  "Nick Fuentes": "Nikk Foentes",
-  "Fuentes": "Foentes",
-  "Candace Owens": "Kændiss Åvens",
-  "Tucker Carlson": "Tøkker Karlsen",
-  "Hasan Piker": "Hasan Paiker",
-  "Tammy": "Tæmmi",
-  "Peterson Academy": "Peterson Akæddemi",
-  "Job": "Jobb",
-  "Ricardo": "Rikardo",
-  "Keynes": "Keins",
-  "Friedrich List": "Fridrik List",
-  "Paul Krugman": "Pål Krugman",
-  "Paul Samuelson": "Pål Samuelsen",
-  "Albert O. Hirschman": "Albert Hirsjman",
-  "fibromyalgi": "fibro-myalgi"
+  "engelsk": {
+    "Christ is King": "krˈɑɪst ɪs kˈɪŋ",
+    "Jordan Peterson": "djˈoːrdən pˈiːtərsən",
+    "Peterson Academy": "pˈiːtəsən ɐkˈædəmɪ",
+    "Peterson": "pˈiːtəsən",
+    "Nick Fuentes": "nˈɪk fvˈɛntɛɪs",
+    "Fuentes": "fvˈɛntɛɪs",
+    "Candace Owens": "kˈændɪs ˈɔʊəns",
+    "Tucker Carlson": "tˈakːər kˈɑːlsən",
+    "Hasan Piker": "hˈasən pˈɑɪkər",
+    "Tammy": "tˈæmɪ",
+    "David Ricardo": "dˈɛɪvɪd rɪkˈɑːrduː",
+    "Adam Smith": "ˈædəm smˈɪt",
+    "Smith": "smˈɪt",
+    "Keynes": "kˈɛɪnz",
+    "Alexander Hamilton": "ˌælɪɡzˈændər hˈæməltən",
+    "Paul Krugman": "pˈoːl krˈʉːɡmən",
+    "Paul Samuelson": "pˈoːl sˈæmjuːlsən",
+    "Albert O. Hirschman": "ˈælbərt ˈɔʊ hˈøːrʃmən"
+  },
+  "norsk": {
+    "Job": "Jobb",
+    "Friedrich List": "Fridrik List",
+    "fibromyalgi": "fibro-myalgi"
+  }
 }
