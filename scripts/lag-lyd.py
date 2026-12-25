@@ -5,6 +5,7 @@ Bruk:  npm run build
        python scripts/lag-lyd.py <stemme.onnx> <innlegg> [<innlegg> ...]
 Uttalen styres i scripts/uttale.json. Teksten i artikkelen endres ikke.
   "engelsk": navn og uttrykk som skal uttales på engelsk (verdien er lydskrift, tilpasset lydene stemmen mestrer)
+  "norsk_lyd": norske ord der regelsettet legger trykket feil (verdien er lydskrift)
   "norsk":   ord som skal leses som om de var skrevet annerledes på norsk
 """
 import json, re, subprocess, sys, tempfile, wave
@@ -63,7 +64,9 @@ def tilrettelegg(t):
     t = re.sub(r"(?<![\d.,])(1[1-9]\d\d|20\d\d)(?![\d.,]\d|\d| (kroner|personer|prosent|mennesker|medlemmer))", aar, t)
     t = re.sub(r"[«»“”\"]", "", t).replace(" – ", ", ")
     navn = sorted(UTTALE["engelsk"], key=len, reverse=True)  # lengste først, ett gjennomløp
-    return re.sub(r"(?<!\w)(" + "|".join(map(re.escape, navn)) + r")(s?)(?!\w)", engelsk, t)
+    t = re.sub(r"(?<!\w)(" + "|".join(map(re.escape, navn)) + r")(s?)(?!\w)", engelsk, t)
+    ord_ = lambda m: f"[[ {UTTALE['norsk_lyd'][m[0].lower()]} ]]" if m[0].lower() in UTTALE["norsk_lyd"] else m[0]
+    return "".join(d if d.startswith("[[") else re.sub(r"[^\W\d_]+", ord_, d) for d in re.split(r"(\[\[.*?\]\])", t))
 
 def engelsk(m):
     """Bytter navnet ut med engelsk lydskrift, som Piper leser med samme stemme."""
