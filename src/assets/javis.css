@@ -188,6 +188,15 @@ a{color:var(--jv-petrol)}
 .jv-innhold figcaption{font-size:14px;color:#666}
 .jv-del{display:flex;gap:8px;margin:36px 0 0;padding-top:20px;border-top:1px solid #ddd;font-size:14px}
 .jv-del a{border:1px solid var(--jv-petrol);padding:6px 12px;text-decoration:none}
+/* «Lytt til artikkelen» */
+.jv-lytt{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:0 0 24px;font-family:Jost,sans-serif;font-size:15px}
+.jv-innhold + .jv-lytt{margin:32px 0 0}
+.jv-lytt [hidden],.jv-lytt[hidden]{display:none}
+.jv-lytt button{font:inherit;font-weight:600;min-height:44px;padding:8px 20px;border:1px solid var(--jv-petrol);border-radius:0;cursor:pointer;background:none;color:var(--jv-petrol)}
+.jv-lytt .jv-lytt-spill{background:var(--jv-petrol);color:var(--jv-gull)}
+.jv-lytt button:hover{border-color:var(--jv-gull-mork)}
+.jv-lytt button:focus-visible,.jv-lytt select:focus-visible{outline:2px solid var(--jv-gull-mork);outline-offset:3px}
+.jv-lytt select{font:inherit;min-height:44px;padding:4px 8px;margin-left:6px;border:1px solid var(--jv-petrol);background:#fff;color:var(--jv-tekst)}
 .jv-relaterte{margin-top:40px}
 
 /* ---------- Arkiv / kategorier ---------- */
