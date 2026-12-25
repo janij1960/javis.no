@@ -6,6 +6,7 @@ export default function (eleventyConfig) {
   // Filer som kopieres rett over (bilder, stil, redigeringsverktøy)
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/wp-content": "wp-content" });
+  eleventyConfig.addPassthroughCopy({ "src/lyd": "lyd" });
   eleventyConfig.addPassthroughCopy({ "src/admin/config.yml": "admin/config.yml" });
   eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
@@ -60,6 +61,8 @@ export default function (eleventyConfig) {
     const x = new Date(d);
     return `${x.getDate()}. ${MND[x.getMonth()]} ${x.getFullYear()}`;
   });
+  // Innlegg med lydfil i src/lyd får «Lytt til artikkelen»-knappen
+  eleventyConfig.addFilter("harLyd", (slug) => fs.existsSync(`src/lyd/${slug}.mp3`));
   eleventyConfig.addFilter("isodato", (d) => new Date(d).toISOString());
   eleventyConfig.addFilter("kategori", (slug, liste) => (liste.find((k) => k.slug === slug) || { navn: slug, slug }));
   eleventyConfig.addFilter("lesetid", (html) => {

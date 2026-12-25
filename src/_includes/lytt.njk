@@ -1,8 +1,10 @@
-<div class="jv-lytt" data-pagefind-ignore role="group" aria-label="Lytt til artikkelen" hidden>
-  <button type="button" class="jv-lytt-spill"><span aria-hidden="true" class="jv-lytt-ikon">🔊</span> <span class="jv-lytt-tekst">Lytt til artikkelen</span></button>
-  <button type="button" class="jv-lytt-stopp" hidden>Stopp</button>
-  <label class="jv-lytt-fart" hidden>Hastighet
-    <select><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.5">1,5×</option></select>
-  </label>
+<div class="jv-lytt" data-lyd="/lyd/{{ page.fileSlug }}.mp3" data-tittel="{{ title }}" data-pagefind-ignore role="group" aria-label="Lytt til artikkelen">
+  <button type="button" class="jv-lytt-spill"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg><span class="jv-lytt-tekst">Lytt til artikkelen</span></button>
+  <span class="jv-lytt-kontroll" hidden>
+    <input type="range" min="0" max="100" value="0" step="1" aria-label="Spol i artikkelen">
+    <span class="jv-lytt-tid">0:00</span>
+    <button type="button" class="jv-lytt-stopp">Stopp</button>
+    <label>Hastighet <select><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.5">1,5×</option></select></label>
+  </span>
   <span class="jv-lytt-melding" role="status"></span>
 </div>

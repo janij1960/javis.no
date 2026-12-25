@@ -1,118 +1,62 @@
-/* javis.no – «Lytt til artikkelen». Bruker nettleserens egen norske stemme (gratis, ingen konto).
-   Hvilke innlegg som har knappen, styres i src/_data/lytt.json ("alle": true = alle innlegg). */
+/* javis.no – «Lytt til artikkelen». Spiller src/lyd/<innlegg>.mp3, som lages med scripts/lag-lyd.py.
+   Knappen vises automatisk på innlegg som har en lydfil. */
 (function () {
-  var synth = window.speechSynthesis;
   var bokser = [].slice.call(document.querySelectorAll(".jv-lytt"));
-  if (!synth || !window.SpeechSynthesisUtterance || !bokser.length) return;
+  if (!bokser.length) return;
+  var lyd = new Audio(), startet = false, drar = false;
+  lyd.preload = "none"; lyd.src = bokser[0].dataset.lyd;
+  var SPILL = "M3 1.5v13l11-6.5z", PAUSE = "M3 2h3.5v12H3zM9.5 2H13v12H9.5z";
 
-  var stemme = null, biter = null, nr = 0, tilstand = "stoppet", runde = 0, fart = 1, naa = null;
-
-  /* ---------- Stemme: bare norsk, helst bokmål og helst en naturlig variant ---------- */
-  function finnStemme() {
-    var beste = null, topp = -1;
-    synth.getVoices().forEach(function (v) {
-      var m = /^(nb|nob|no|nor|nn|nno)([-_]|$)/i.exec(v.lang || "");
-      if (!m) return;
-      var p = /^nn/i.test(m[1]) ? 0 : 10;
-      if (/natural|neural|premium|enhanced|forbedret/i.test(v.name)) p += 5;
-      if (v.default) p += 1;
-      if (p > topp) { topp = p; beste = v; }
-    });
-    if (!beste) return;
-    if (!naa) stemme = beste;
-    bokser.forEach(function (b) { b.hidden = false; });
-  }
-
-  /* ---------- Tekst: tittel og brødtekst, uten bildetekster og kilder ---------- */
-  function setninger(t) {
-    var ut = [], start = 0, m, re = /[.!?…]+["»”’)]*\s+(?=["«“–(]*[A-ZÆØÅ0-9])/g;
-    while ((m = re.exec(t))) {
-      var foer = t.slice(start, m.index);
-      // ikke del ved «16. desember», «Albert O. Hirschman» eller forkortelser
-      if (t[m.index] === "." && /(\d|(^|[\s.])[A-ZÆØÅ]|\b(ca|dr|prof|nr|kl|jf|bl\.a|f\.eks|dvs|osv|mr|st))$/.test(foer) && !/\b\d{4}$/.test(foer)) continue;
-      ut.push(t.slice(start, re.lastIndex).trim());
-      start = re.lastIndex;
-    }
-    ut.push(t.slice(start).trim());
-    // svært lange setninger deles ved komma, ellers stopper noen nettlesere midt i
-    return ut.reduce(function (a, s) {
-      while (s.length > 280) {
-        var k = Math.max(s.lastIndexOf(", ", 260), s.lastIndexOf("; ", 260), s.lastIndexOf(": ", 260), s.lastIndexOf(" – ", 260));
-        if (k < 60) k = s.lastIndexOf(" ", 260);
-        if (k < 1) break;
-        a.push(s.slice(0, k + 1).trim()); s = s.slice(k + 1).trim();
-      }
-      if (/[A-Za-zÆØÅæøå0-9]/.test(s)) a.push(s);
-      return a;
-    }, []);
-  }
-
-  function lagBiter() {
-    var ut = setninger(document.querySelector(".jv-artikkel h1").textContent.trim());
-    var kopi = document.querySelector(".jv-innhold").cloneNode(true);
-    kopi.querySelectorAll("figure,figcaption,script,style,iframe,video,audio,table,pre,sup,[aria-hidden=true]").forEach(function (e) { e.remove(); });
-    kopi.querySelectorAll("br").forEach(function (e) { e.replaceWith("\u0001"); });
-    var valg = "p,h2,h3,h4,h5,h6,li", el = kopi.querySelectorAll(valg);
-    for (var i = 0; i < el.length; i++) {
-      if (el[i].parentElement.closest(valg)) continue; // leses sammen med elementet rundt
-      var t = el[i].textContent.replace(/\s+/g, " ").trim();
-      if (/^(kilder?|referanser|litteratur(liste)?|fotnoter|noter)\s*:?$/i.test(t)) break;
-      if (/^(kilder?\s*:|foto\s*:|les hele |publisert (i|på) )/i.test(t) && t.length < 250) continue;
-      t.split("\u0001").forEach(function (d) { if (d.trim()) ut = ut.concat(setninger(d.trim())); });
-    }
-    return ut;
-  }
-
-  /* ---------- Avspilling: én setning om gangen ---------- */
+  function tid(s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+  function hver(fn) { bokser.forEach(function (b) { fn(function (v) { return b.querySelector(v); }); }); }
   function vis(melding) {
-    var aktiv = tilstand !== "stoppet";
-    bokser.forEach(function (b) {
-      b.querySelector(".jv-lytt-ikon").textContent = tilstand === "leser" ? "⏸" : aktiv ? "▶" : "🔊";
-      b.querySelector(".jv-lytt-tekst").textContent = tilstand === "leser" ? "Pause" : aktiv ? "Fortsett" : "Lytt til artikkelen";
-      b.querySelector(".jv-lytt-stopp").hidden = !aktiv;
-      b.querySelector(".jv-lytt-fart").hidden = !aktiv;
-      b.querySelector(".jv-lytt-melding").textContent = melding || "";
+    hver(function (q) {
+      q("path").setAttribute("d", startet && !lyd.paused ? PAUSE : SPILL);
+      q(".jv-lytt-tekst").textContent = !startet ? "Lytt til artikkelen" : lyd.paused ? "Fortsett" : "Pause";
+      q(".jv-lytt-kontroll").hidden = !startet;
+      q(".jv-lytt-melding").textContent = melding || "";
     });
   }
-
-  function les(r) {
-    if (r !== runde) return;
-    if (nr >= biter.length) { nr = 0; naa = null; tilstand = "stoppet"; vis(); return; }
-    var u = naa = new SpeechSynthesisUtterance(biter[nr]);
-    u.voice = stemme; u.lang = stemme.lang.replace("_", "-"); u.rate = fart;
-    u.onend = function () { if (r === runde) { nr++; les(r); } };
-    u.onerror = function () {
-      if (r !== runde) return;
-      runde++; naa = null; tilstand = "stoppet"; vis("Opplesningen stoppet. Trykk for å fortsette.");
-    };
-    synth.speak(u);
+  function framdrift() {
+    var l = isFinite(lyd.duration) ? lyd.duration : 0;
+    hver(function (q) {
+      var r = q("input");
+      if (l) r.max = Math.floor(l);
+      if (!drar) r.value = lyd.currentTime;
+      r.setAttribute("aria-valuetext", tid(lyd.currentTime) + " av " + tid(l));
+      q(".jv-lytt-tid").textContent = tid(lyd.currentTime) + (l ? " / " + tid(l) : "");
+    });
   }
-
-  function start() {
-    biter = biter || lagBiter();
-    var r = ++runde, opptatt = synth.speaking || synth.pending;
-    tilstand = "leser"; vis();
-    if (opptatt) { synth.cancel(); setTimeout(function () { les(r); }, 80); } else les(r);
+  function feil() { startet = false; vis("Lyden kunne ikke spilles av. Prøv igjen."); }
+  function spill() {
+    startet = true;
+    if (lyd.error) lyd.load();
+    var p = lyd.play(); vis();
+    if (p) p.catch(function (e) { if (e.name !== "AbortError") feil(); });
+    if ("mediaSession" in navigator && window.MediaMetadata)
+      navigator.mediaSession.metadata = new MediaMetadata({ title: bokser[0].dataset.tittel, artist: "javis.no" });
   }
-  // Pause husker setningen og leser den på nytt; nettleserens egen pause virker ikke på Android
-  function stans(ny) { runde++; synth.cancel(); naa = null; tilstand = ny; if (ny === "stoppet") nr = 0; vis(); }
+  function stopp() { startet = false; lyd.pause(); if (lyd.readyState) lyd.currentTime = 0; vis(); }
 
-  try { fart = +localStorage.getItem("jv-lytt-fart") || 1; } catch (e) {}
+  lyd.addEventListener("play", function () { vis(); });
+  lyd.addEventListener("pause", function () { vis(); });
+  lyd.addEventListener("ended", stopp);
+  lyd.addEventListener("timeupdate", framdrift);
+  lyd.addEventListener("loadedmetadata", framdrift);
+
+  var fart = "1";
+  try { fart = localStorage.getItem("jv-lytt-fart") || "1"; } catch (e) {}
+  function settFart(f) {
+    hver(function (q) { q("select").value = f; if (!q("select").value) q("select").value = f = "1"; });
+    lyd.defaultPlaybackRate = lyd.playbackRate = +f;
+  }
+  settFart(fart);
   bokser.forEach(function (b) {
-    var valg = b.querySelector("select");
-    valg.value = String(fart); if (!valg.value) { valg.value = "1"; fart = 1; }
-    b.querySelector(".jv-lytt-spill").addEventListener("click", function () { tilstand === "leser" ? stans("pause") : start(); });
-    b.querySelector(".jv-lytt-stopp").addEventListener("click", function () { stans("stoppet"); b.querySelector(".jv-lytt-spill").focus(); });
-    valg.addEventListener("change", function () {
-      fart = +valg.value;
-      bokser.forEach(function (x) { x.querySelector("select").value = valg.value; });
-      try { localStorage.setItem("jv-lytt-fart", valg.value); } catch (e) {}
-      if (tilstand === "leser") start();
-    });
+    var r = b.querySelector("input"), s = b.querySelector("select"), k = b.querySelector(".jv-lytt-spill");
+    k.addEventListener("click", function () { startet && !lyd.paused ? lyd.pause() : spill(); });
+    b.querySelector(".jv-lytt-stopp").addEventListener("click", function () { stopp(); k.focus(); });
+    r.addEventListener("input", function () { drar = true; });
+    r.addEventListener("change", function () { drar = false; lyd.currentTime = +r.value; });
+    s.addEventListener("change", function () { settFart(s.value); try { localStorage.setItem("jv-lytt-fart", s.value); } catch (e) {} });
   });
-  window.addEventListener("pagehide", function () { stans("stoppet"); });
-
-  finnStemme();
-  if (synth.addEventListener) synth.addEventListener("voiceschanged", finnStemme); else synth.onvoiceschanged = finnStemme;
-  [300, 1000, 3000].forEach(function (ms) { setTimeout(finnStemme, ms); }); // noen mobiler varsler ikke
 })();

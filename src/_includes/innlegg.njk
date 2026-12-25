@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 ---
-{% set visLytt = lytt.alle or (page.fileSlug in lytt.innlegg) %}
+{% set visLytt = page.fileSlug | harLyd %}
 {% set hovedkat = (categories[0] or "uncategorized") | kategori(kategorier) %}
 <nav class="jv-brodsmuler" aria-label="Brødsmuler"><a href="/">Forsiden</a> / <a href="/category/{{ hovedkat.slug }}/">{{ hovedkat.navn }}</a> / {{ title }}</nav>
 <article class="jv-artikkel">
@@ -39,4 +39,4 @@ layout: base.njk
   {% endif %}
 </article>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ title | dump | safe }},"datePublished":"{{ page.date | isodato }}","author":{"@type":"Person","name":"Jan Inge Jenssen"},"publisher":{"@type":"Organization","name":"Javis"},"mainEntityOfPage":"{{ site.url }}{{ page.url }}"{% if image %},"image":"{{ site.url }}{{ image }}"{% endif %}}</script>
-{% if visLytt %}<script src="/assets/lytt.js" defer></script>{% endif %}
+{% if visLytt %}<script src="/assets/lytt.js?v=2" defer></script>{% endif %}
