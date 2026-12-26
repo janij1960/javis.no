@@ -9,7 +9,6 @@ on:
         default: Charon
       innlegg:
         description: Artikler (adressen etter javis.no/, med mellomrom mellom)
-        default: jordan-peterson-tro-lidelse-og-kristendommens-betydning-for-vesten politikerne-som-glemte-sikkerhetspolitikken
         required: true
 permissions:
   contents: write
