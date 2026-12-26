@@ -65,7 +65,7 @@ def hent(tekst, spraak, stemme):
             if forsok == 5: raise Feil(f"Fikk ikke kontakt med Google: {e}")
         time.sleep(5 * 2 ** forsok)
 
-def avvik(lyd, tekst):
+def avvik(lyd, tekst, spraak="nb-NO"):
     """Hva som eventuelt er galt med lyden: avkuttet, for lang, hull i midten eller for svak. Tom tekst når den er god."""
     a = array.array("h", lyd); sek = len(a) / HZ; n = HZ // 20
     niva = [max(map(abs, a[i:i + n]), default=0) for i in range(0, len(a), n)]
@@ -74,13 +74,13 @@ def avvik(lyd, tekst):
     hull = max((j - i for i, j in zip(hoert, hoert[1:])), default=0) / 20
     if hull > 2.5: return f"{hull:.1f} s stillhet"
     tale = (hoert[-1] - hoert[0] + 1) / 20
-    if len(tekst) >= 60 and not 8 <= len(tekst) / tale <= 23: return f"{len(tekst) / tale:.1f} tegn i sekundet"
+    if len(tekst) >= 60 and not 8 <= len(tekst) / tale <= (28 if spraak == "en-US" else 23): return f"{len(tekst) / tale:.1f} tegn i sekundet"
     return f"{sek:.0f} s for {len(tekst)} tegn" if len(tekst) < 60 and sek > 12 else ""
 
 def les(tekst, spraak, stemme):
     try:
         for forsok in range(3):
-            lyd = hent(tekst, spraak, stemme); galt = avvik(lyd, tekst)
+            lyd = hent(tekst, spraak, stemme); galt = avvik(lyd, tekst, spraak)
             if not galt: return lyd
             print(f"  {'LEST INN PÅ NYTT' if forsok < 2 else 'SJEKK'} ({galt}): {tekst[:70]}", flush=True)
         return lyd
