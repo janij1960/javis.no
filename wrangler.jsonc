@@ -1,8 +1,15 @@
- {
+{
   "name": "javis-no",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./_site",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
-  }
+  },
+  // Lagrer antall sidevisninger (AB i bunnmenyen)
+  "durable_objects": {
+    "bindings": [{ "name": "TELLER", "class_name": "Teller" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Teller"] }]
 }
