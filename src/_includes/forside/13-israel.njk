@@ -24,7 +24,8 @@
 .isr-bane{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/3);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:thin}
 .isr-kort{min-width:0;scroll-snap-align:start;position:relative;display:block;border-radius:4px;overflow:hidden}
 @media (max-width:900px){.isr-bane{grid-auto-columns:calc((100% - 12px)/2)}}
-@media (max-width:560px){.isr-bane{grid-auto-columns:85%}}
+/* mobil: fire bilder under hverandre, pilene blar til de fire neste */
+@media (max-width:600px){.isr-bane{grid-template-rows:repeat(4,auto);grid-auto-columns:100%}}
 .isr-kort img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9e3d6;transition:transform .4s}
 .isr-kort:hover img{transform:scale(1.04)}
 .isr-kort span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
