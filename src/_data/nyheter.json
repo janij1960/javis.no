@@ -3,17 +3,101 @@
   "saker": [
     {
       "kilde": "Times of Israel",
-      "dato": "2026-12-25",
-      "tittel": "13 pågrepet under høyreopptøyer i Jerusalem",
-      "sammendrag": "Politiet pågrep 13 personer under en høyreorientert demonstrasjon mot regjeringen ved inngangen til Jerusalem torsdag kveld. Demonstranter angrep politi og journalister og satte fyr på veien. To ble pågrepet for å ha angrepet en politibetjent. Netanyahu ba tilhengerne la være å angripe arabere og journalister, men fordømte ikke tydelig antiarabiske slagord.",
-      "lenke": "https://www.timesofisrael.com/13-arrested-at-right-wing-riot-in-jerusalem-as-protesters-attack-police-journalists/"
+      "dato": "2026-12-26",
+      "tittel": "Tel Aviv slo 100 år gammel varmerekord",
+      "sammendrag": "Tel Aviv målte 30 grader denne uken, det varmeste i slutten av desember på 100 år, ifølge Israels meteorologiske institutt. Jerusalems 24,7 grader slo en 20 år gammel rekord. Instituttet tilskriver varmen klimaendringer og El Niño, med temperaturer «8 til 11 grader over gjennomsnittet». Ifølge Verdens meteorologiorganisasjon er dagens El Niño den sterkeste siden 1950.",
+      "lenke": "https://www.timesofisrael.com/tel-aviv-temperature-breaks-100-year-record-for-late-december-monitor-says"
     },
     {
       "kilde": "Fox News",
+      "dato": "2026-12-25",
+      "tittel": "Putin innkaller 286 000 vernepliktige",
+      "sammendrag": "President Vladimir Putin har signert et dekret om å innkalle 286 000 russere til militærtjeneste i 2027, en økning på 25 000 fra 2026, ifølge The Moscow Times. Det blir den nest største innkallingen på et tiår, etter 295 000 i 2025. Dekretet kom første juledag, mens en USA-meglet julevåpenhvile i Ukraina viste tegn til å slå sprekker.",
+      "lenke": "https://www.foxnews.com/world/putin-orders-massive-military-draft-2027-second-largest-russian-call-up-decade-report"
+    },
+    {
+      "kilde": "Restoring the West",
+      "dato": "2026-12-25",
+      "tittel": "Fem «algospeak»-ord foreldre bør kjenne",
+      "sammendrag": "Danielle Shapiro skriver at filtre i sosiale medier har fått unge til å bruke omskrivinger for alvorlige ord: «unalived» for myrdet, drue-emoji for voldtekt, «go camping» for abort, «accountant» for prostituert og «neurospicy» for autistisk. Hun mener omskrivingene visker ut moralske skiller og bagatelliserer alvorlige handlinger, og at foreldre bør motvirke at ordforrådet forvitrer.",
+      "lenke": "https://www.restoringthewest.com/p/five-algospeak-terms-every-parent"
+    },
+    {
+      "kilde": "Daily Wire",
+      "dato": "2026-12-25",
+      "tittel": "De glemte gledene i juletiden",
+      "sammendrag": "Rebekah Bills tar til orde for å feire julen gjennom alle de tolv juledagene, fra 25. desember til helligtrekongersdag 6. januar. En lengre juletid gir familier roligere tid etter travelheten til å fokusere på juleevangeliet, med mindre vekt på gaver og julenisse. Hun foreslår å gjenopplive eldre tradisjoner som Lord of Misrule, trettendagskake og gaver på Boxing Day.",
+      "lenke": "https://www.dailywire.com/news/the-forgotten-joys-of-christmastide"
+    },
+    {
+      "kilde": "Times of Israel",
+      "dato": "2026-12-26",
+      "tittel": "Amerikansk krigsskip observert utenfor Cuba",
+      "sammendrag": "Det amerikanske marinefartøyet Hershel «Woody» Williams ble observert utenfor Cubas kyst i julehelgen av passasjerer på cruiseskipet MS Volendam. En video fra 24. desember, verifisert av Reuters, viste skipet 12 kilometer fra Playa Covarrubias. Observasjonen kommer midt i økende spenning mellom Washington og Havana og frykt for et mulig amerikansk militærangrep.",
+      "lenke": "https://timesofisrael.com/liveblog_entry/us-warship-spotted-off-coast-of-cuba-amid-fears-of-military-action"
+    },
+    {
+      "kilde": "Fox News",
+      "dato": "2026-12-25",
+      "tittel": "Trinidad og Tobago nedgraderer forholdet til Cuba",
+      "sammendrag": "Trinidad og Tobago trekker sitt diplomatiske personell fra Cuba og nedgraderer forbindelsene til Havana, midt i bekymring for en mulig amerikansk militærintervensjon. Utenriksdepartementet understreker at de konsulære forbindelsene består, og at landet «bekrefter sitt vennskap med det cubanske folk». President Trump sa USA ikke har bestemt seg: «Vi får se hva som skjer med Cuba.»",
+      "lenke": "https://foxnews.com/world/caribbean-nation-downgrades-diplomatic-ties-cuba-us-military-tensions-mount"
+    },
+    {
+      "kilde": "Restoring the West",
       "dato": "2026-12-24",
-      "tittel": "Trump advarer Iran på julaften",
-      "sammendrag": "På julaften sa president Trump til journalister på Mar-a-Lago at Cuba er en «mislykket nasjon» og at USA har «tatt over Venezuela». Han sa utenriksminister Marco Rubio har snakket med Cuba. Trump advarte Iran om å «oppføre seg», ellers vil landet «ikke være her særlig lenge». Han avfeide også en rapport om at iranske droner inneholder Nvidia-brikker.",
-      "lenke": "https://www.foxnews.com/world/trump-weighs-iran-cuba-christmas-eve-remarks-following-norad-calls-warns-tehran-better-behave"
+      "tittel": "Ayaan Hirsi Alis julehilsen",
+      "sammendrag": "I sin julehilsen setter Ayaan Hirsi Ali publikasjonens vanlige dystre prognoser opp mot juleevangeliets budskap om håp. Hun minner om at Jesus ble født i en hard tid under romersk styre og Herodes’ vold. Fred og glede avhenger ikke av lette kår, skriver hun, og oppfordrer slitne lesere til å legge bekymringene til side, gå i kirken og glede seg.",
+      "lenke": "https://www.restoringthewest.com/p/a-christmas-message-from-ayaan-the"
+    },
+    {
+      "kilde": "Daily Wire",
+      "dato": "2026-12-24",
+      "tittel": "Healey nevnte ikke julen i høytidshilsen",
+      "sammendrag": "Massachusetts’ guvernør Maura Healey publiserte en høytidshilsen uten å nevne julen og ønsket innbyggerne en «virkelig god høytid». Utelatelsen ble kritisert i sosiale medier. Healey gjorde noe lignende i 2025 og publiserte da en julehilsen dagen etter. Guvernørene Tony Evers i Wisconsin og Josh Shapiro i Pennsylvania ønsket uttrykkelig god jul.",
+      "lenke": "https://www.dailywire.com/news/catholic-dem-governor-cant-bring-herself-to-say-two-words-on-christmas-eve"
+    },
+    {
+      "kilde": "Times of Israel",
+      "dato": "2026-12-26",
+      "tittel": "Russiske raketter mot Kyiv etter julevåpenhvilen",
+      "sammendrag": "Eksplosjoner ble hørt i Kyiv sent fredag og natt til lørdag etter varsel om innkommende russiske raketter, melder AFP. Minst to eksplosjoner ble hørt på hver side av midnatt, omtrent en time etter at en 48 timers julevåpenhvile med Moskva var over.",
+      "lenke": "https://timesofisrael.com/liveblog_entry/russian-missiles-target-kyiv-after-christmas-ceasefire-ends"
+    },
+    {
+      "kilde": "Fox News",
+      "dato": "2026-12-25",
+      "tittel": "Iran truer amerikansk KI-infrastruktur",
+      "sammendrag": "Revolusjonsgardens talsmann, brigadegeneral Hossein Mohebbi, sa i Teheran at Iran vil gjøre amerikansk KI-infrastruktur i Midtøsten til «aske» dersom USA angriper igjen. Infrastrukturen ligger hovedsakelig i Gulf-statene og Israel. Trump har antydet nye angrep, men sier det ikke finnes noen «umiddelbar plan», og at Iran «ikke vil være her særlig lenge» uten kursendring.",
+      "lenke": "https://foxnews.com/world/iran-vows-destroy-us-artificial-intelligence-infrastructure-war-resumes"
+    },
+    {
+      "kilde": "Restoring the West",
+      "dato": "2026-12-24",
+      "tittel": "EUs migrasjonspakt flytter penger, ikke migranter",
+      "sammendrag": "John Gustavsson skriver at EUs migrasjonspakt lar land kjøpe seg fri med 20 000 euro per asylsøker. EU satte et mål om 21 000 omfordelinger i 2026, men bare 1 283 migranter skal omfordeles, alle fra Kypros, mot 669 000 asylsøknader i 2025. Han mener de fleste land velger å betale eller søke unntak, og at ordningen styrker EUs makt.",
+      "lenke": "https://www.restoringthewest.com/p/how-did-the-eus-migration-pact-become"
+    },
+    {
+      "kilde": "Daily Wire",
+      "dato": "2026-12-24",
+      "tittel": "Forbud mot kristne julehilsener blir stående",
+      "sammendrag": "Ankedomstolen for 9. krets lot med 2–1 stå et forbud som hindrer landbruksminister Brooke Rollins i å sende kristent pregede høytidshilsener til rundt 100 000 ansatte. Flertallet tok ikke stilling til om e-postene er grunnlovsstridige, men fant at Rollins ikke hadde vist et nødstilfelle. Dommer Lawrence VanDyke dissenterte. Anken behandles raskt, med frist for innlegg i slutten av februar.",
+      "lenke": "https://www.dailywire.com/news/judge-finds-clever-way-around-courts-christmas-crackdown"
+    },
+    {
+      "kilde": "Times of Israel",
+      "dato": "2026-12-25",
+      "tittel": "Politiet forbereder lørdagens regjeringsprotest",
+      "sammendrag": "Politiet har lagt fram planer for lørdagens protest mot statsminister Gadi Eisenkots regjering i Kaplan-gaten i Tel Aviv, og ber deltakerne «opptre ansvarlig». Kaplan-gaten stenges fra klokken 17.30, og det blir ekstra politi ved Hashalom stasjon. Politiet advarer mot angrep på betjenter og bål, etter at to tidligere protester der ble voldelige.",
+      "lenke": "https://www.timesofisrael.com/liveblog_entry/police-update-public-on-preparations-for-sat-night-anti-government-protest-urges-attendees-to-act-responsibly"
+    },
+    {
+      "kilde": "Fox News",
+      "dato": "2026-12-25",
+      "tittel": "Trumps julehilsen tok et oppgjør med kriminelle",
+      "sammendrag": "I sin julehilsen på Truth Social ønsket president Trump «GOD JUL TIL ALLE, unntatt dem som raner, myrder og dreper uskyldige», og la skylden for kriminalitet på demokratstyrte delstater og byer. Han hevdet drapstallet er det laveste siden 1900 og at kriminaliteten i Washington D.C. er ned 90 prosent. Han avsluttet med «America is Great Again».",
+      "lenke": "https://www.foxnews.com/politics/trump-says-america-is-great-again-calling-out-blue-state-crime-christmas-post"
     },
     {
       "kilde": "Restoring the West",
@@ -25,23 +109,23 @@
     {
       "kilde": "Daily Wire",
       "dato": "2026-12-24",
-      "tittel": "Healey nevnte ikke julen i høytidshilsen",
-      "sammendrag": "Massachusetts’ guvernør Maura Healey publiserte en høytidshilsen uten å nevne julen og ønsket innbyggerne en «virkelig god høytid». Utelatelsen ble kritisert i sosiale medier. Healey gjorde noe lignende i 2025 og publiserte da en julehilsen dagen etter. Guvernørene Tony Evers i Wisconsin og Josh Shapiro i Pennsylvania ønsket uttrykkelig god jul.",
-      "lenke": "https://www.dailywire.com/news/catholic-dem-governor-cant-bring-herself-to-say-two-words-on-christmas-eve"
+      "tittel": "Delta-fly skled av isete taksebane",
+      "sammendrag": "Et Delta-fly med nesten 200 passasjerer skled av en isete taksebane på Minneapolis-St. Paul lufthavn på julaften, før avgang til Seattle. Passasjerene gikk av via trapper og ble kjørt til terminalen med buss. Ingen ble skadet. Hendelsen bidro til et landsdekkende forsinkelsesprogram fra FAA, med nesten 11 000 forsinkede flyvninger.",
+      "lenke": "https://www.dailywire.com/news/delta-jet-packed-with-passengers-skids-off-icy-taxiway-on-christmas-eve"
     },
     {
       "kilde": "Times of Israel",
-      "dato": "2026-12-24",
-      "tittel": "Eisenkot i første samtale med Jeffries",
-      "sammendrag": "Statsminister Gadi Eisenkot hadde sin første telefonsamtale med påtroppende speaker i Representantenes hus, Hakeem Jeffries. Ifølge Jeffries’ kontor drøftet de den humanitære krisen i Gaza, oppløsning av Hamas og slutt på bosettervold på Vestbredden. Jeffries bekreftet Israels rett til å eksistere som jødisk og demokratisk stat. Eisenkots kontor har ikke gitt noe referat.",
-      "lenke": "https://www.timesofisrael.com/liveblog_entry/eisenkot-holds-phone-call-with-incoming-us-house-speaker-hakeem-jeffries/"
+      "dato": "2026-12-25",
+      "tittel": "Eisenkot orienterte sikkerhetskabinettet om Trump-samtalene",
+      "sammendrag": "Statsminister Gadi Eisenkot orienterte sikkerhetskabinettet om sitt første møte med president Trump, og skal ha sagt at Israel forbereder en militærkampanje til støtte for USAs blokade av Iran. Ifølge Channel 12 ble de enige om iranske «røde linjer», blant annet anriking av uran fra 60 til 90 prosent. Eisenkot møtte også opposisjonsleder Netanyahu om amerikansk militærhjelp.",
+      "lenke": "https://www.timesofisrael.com/eisenkot-briefs-security-cabinet-on-trump-talks-said-to-advance-iran-strike-plans/"
     },
     {
       "kilde": "Fox News",
-      "dato": "2026-12-24",
-      "tittel": "Demokrater uenige om hatkrim i T-banedrap",
-      "sammendrag": "Kokken Jacky Liang fra Kina ble slått i hjel på T-banen i New York 25. november etter en vakt på 11 timer. Ifølge påtalemyndigheten trakasserte tre tenåringer på 17, 15 og 13 år ham. To av dem er siktet for drap. Ingen er siktet for hatkriminalitet. Rep. Lloyd Doggett kalte det «klart» en hatforbrytelse, mens andre var avventende.",
-      "lenke": "https://foxnews.com/politics/fatal-subway-beating-jacky-liang-hate-crime-dems-weigh"
+      "dato": "2026-12-25",
+      "tittel": "Pentagons UFO-filer frigitt",
+      "sammendrag": "Pentagons PURSUE-utgivelser i 2026 dekker nesten åtte tiår med uforklarte UAP-observasjoner, etter Trumps pålegg i februar om å åpne føderale arkiver. Blant funnene er en svart trekant rapportert til FBI og et radarspor fra 2023 på rundt 1 650 miles i timen. Myndighetene sier filene ikke inneholder bevis for havarerte romskip, men flere hendelser er fortsatt uforklart.",
+      "lenke": "https://foxnews.com/us/pentagons-biggest-2026-ufo-file-releases-silent-black-triangles-glowing-orbs"
     },
     {
       "kilde": "Restoring the West",
@@ -53,93 +137,9 @@
     {
       "kilde": "Daily Wire",
       "dato": "2026-12-24",
-      "tittel": "Forbud mot kristne julehilsener blir stående",
-      "sammendrag": "Ankedomstolen for 9. krets lot med 2–1 stå et forbud som hindrer landbruksminister Brooke Rollins i å sende kristent pregede høytidshilsener til rundt 100 000 ansatte. Flertallet tok ikke stilling til om e-postene er grunnlovsstridige, men fant at Rollins ikke hadde vist et nødstilfelle. Dommer Lawrence VanDyke dissenterte. Anken behandles raskt, med frist for innlegg i slutten av februar.",
-      "lenke": "https://www.dailywire.com/news/judge-finds-clever-way-around-courts-christmas-crackdown"
-    },
-    {
-      "kilde": "Times of Israel",
-      "dato": "2026-12-24",
-      "tittel": "Eisenkot vil orientere Netanyahu om Trump-møtet",
-      "sammendrag": "Statsminister Gadi Eisenkot har invitert opposisjonsleder Benjamin Netanyahu til et møte for å orientere ham om møtet med Trump. Eisenkot sa han vil finne ut hva Netanyahu ble enig med Trump om når det gjelder å avslutte amerikansk militærhjelp. IDF hadde regnet med 3,8 milliarder dollar i amerikansk støtte i budsjettet for 2027.",
-      "lenke": "https://www.timesofisrael.com/liveblog_entry/eisenkot-to-update-netanyahu-tomorrow-on-trump-meeting-told-reporters-he-wants-to-find-out-what-ex-pm-agreed-to-on-ending-military-aid/"
-    },
-    {
-      "kilde": "Fox News",
-      "dato": "2026-12-24",
-      "tittel": "Huckabee hyller kristne i Israel",
-      "sammendrag": "USAs ambassadør til Israel, Mike Huckabee, holdt et julebudskap fra Haifa der han hyllet de kristne samfunnene i Det hellige land. Rundt 182 000 kristne bor i Israel, om lag 1,8 prosent av befolkningen. Huckabee fordømte nylige angrep på kirker på Vestbredden og beskrev gjerningspersonene som en svært liten gruppe lovbrytere. Israel venter rundt 140 000 kristne turister denne måneden.",
-      "lenke": "https://www.foxnews.com/world/huckabee-delivers-christmas-message-faith-hope-from-holy-land"
-    },
-    {
-      "kilde": "Restoring the West",
-      "dato": "2026-12-22",
-      "tittel": "Fire tiår senere underholder vi oss fortsatt til døde",
-      "sammendrag": "En gjennomgang av Neil Postmans bok fra 1985 om hvordan fjernsynet gjorde offentligheten til underholdning. Artikkelen mener kritikken nå treffer podkaster, TikTok, Instagram og YouTube. Noen kulturreferanser er utdaterte, men hovedargumentet står seg, og boken anbefales for å forstå hvordan medier former det offentlige ordskiftet.",
-      "lenke": "https://www.restoringthewest.com/p/four-decades-later-were-still-amusing"
-    },
-    {
-      "kilde": "Daily Wire",
-      "dato": "2026-12-24",
-      "tittel": "Delta-fly skled av isete taksebane",
-      "sammendrag": "Et Delta-fly med nesten 200 passasjerer skled av en isete taksebane på Minneapolis-St. Paul lufthavn på julaften, før avgang til Seattle. Passasjerene gikk av via trapper og ble kjørt til terminalen med buss. Ingen ble skadet. Hendelsen bidro til et landsdekkende forsinkelsesprogram fra FAA, med nesten 11 000 forsinkede flyvninger.",
-      "lenke": "https://www.dailywire.com/news/delta-jet-packed-with-passengers-skids-off-icy-taxiway-on-christmas-eve"
-    },
-    {
-      "kilde": "Times of Israel",
-      "dato": "2026-12-24",
-      "tittel": "Rekordvarme i Israel i slutten av desember",
-      "sammendrag": "Israel fikk rekordhøye temperaturer for slutten av desember. Tel Mond målte landets høyeste temperatur med 30,8 grader. Rosh Hanikra nådde 29 grader og slo en rekord fra 2010, mens tre nordlige samfunn nådde rundt 28 grader og slo rekorder fra 1963. Det ventes kjøligere vær med regn til helgen.",
-      "lenke": "https://www.timesofisrael.com/liveblog_entry/israel-bakes-under-record-setting-late-december-heat"
-    },
-    {
-      "kilde": "Fox News",
-      "dato": "2026-12-24",
-      "tittel": "Flertall mener julen blir mindre religiøs",
-      "sammendrag": "En ny undersøkelse fra Pew Research Center viser at nesten 70 prosent av amerikanske voksne mener samfunnet legger mindre vekt på julens religiøse sider. 41 prosent ser det som en negativ utvikling. Bare 23 prosent ser julen først og fremst som en religiøs høytid, mens 39 prosent ser den som både religiøs og kulturell.",
-      "lenke": "https://foxnews.com/media/most-americans-say-christmas-losing-its-religious-meaning-new-survey-finds"
-    },
-    {
-      "kilde": "Restoring the West",
-      "dato": "2026-12-21",
-      "tittel": "Den hellige familie er ikke en politisk rekvisitt",
-      "sammendrag": "Forfatteren mener det er misbruk av Skriften å bruke Den hellige families flukt til Egypt som argument mot grensekontroll. Kristne har en plikt til å beskytte de sårbare, men den avgjør ikke moderne innvandringspolitikk. Kristendommen bør ikke gjøres til et redskap for politiske mål.",
-      "lenke": "https://www.restoringthewest.com/p/the-holy-family-is-not-a-political"
-    },
-    {
-      "kilde": "Daily Wire",
-      "dato": "2026-12-24",
       "tittel": "Stort narkotikabeslag i juleuken",
       "sammendrag": "Amerikanske og costaricanske myndigheter beslagla 577 kilo kokain og rundt 31 600 pund marihuana i juleuken. Et amerikansk overvåkingsfly oppdaget to hurtiggående båter og ledet costaricanske styrker til dem. Sju personer ble pågrepet. Myndighetene holder den nøyaktige datoen for beslaget hemmelig for å beskytte fremtidige operasjoner.",
       "lenke": "https://www.dailywire.com/news/exclusive-inside-americas-christmas-week-crackdown-on-drug-smugglers"
-    },
-    {
-      "kilde": "Times of Israel",
-      "dato": "2026-12-24",
-      "tittel": "Hizbollah stanser protestene i julen",
-      "sammendrag": "Hizbollah sier de setter protestene mot regjeringen på pause 24. og 25. desember for ikke å forstyrre julefeiringen, og at de gjenopptas etterpå. Protestene har pågått daglig i rundt tre uker mot regjeringsvedtak som forbyr Hizbollahs militære virksomhet. Et juletre ble satt i brann i Beirut sentrum, noe Hizbollah nekter å stå bak.",
-      "lenke": "https://www.timesofisrael.com/liveblog_entry/hezbollah-says-it-is-freezing-fiery-protests-for-christmas"
-    },
-    {
-      "kilde": "Fox News",
-      "dato": "2026-12-24",
-      "tittel": "Dommer avviser søksmål mot Trumps presidentbibliotek",
-      "sammendrag": "Den føderale dommeren Rodolfo Ruiz har avvist et søksmål som skulle stanse Trumps planlagte presidentbibliotek på 47 etasjer i Miami sentrum. Saksøkerne mente at overføringen av en offentlig tomt til bibliotekstiftelsen ville gagne Trump-familien i strid med grunnloven. Ruiz slo fast at de ikke hadde vist «faktisk og overhengende skade», siden prosjektet fortsatt er på planleggingsstadiet.",
-      "lenke": "https://www.foxnews.com/politics/trump-miami-presidential-library-lawsuit-dismissed"
-    },
-    {
-      "kilde": "Restoring the West",
-      "dato": "2026-12-20",
-      "tittel": "Åpne grenser er en gave til islamister",
-      "sammendrag": "Artikkelen hevder at islamistiske grupper som IS og Hamas handler ut fra en tro på at islam ikke er bundet av menneskeskapte grenser, og viser til grunnlagstekster og grunnlovene til Pakistan og Iran. Forfatteren mener vestlig grensepolitikk dermed gir rom for grupper som ikke anerkjenner Vestens rett til egne grenser.",
-      "lenke": "https://www.restoringthewest.com/p/open-borders-are-a-gift-to-islamists"
-    },
-    {
-      "kilde": "Daily Wire",
-      "dato": "2026-12-24",
-      "tittel": "Påtroppende demokrat: Hver graviditet skader moren",
-      "sammendrag": "Texas-demokraten Sara McGee, som tar plass i delstatsforsamlingen i januar, avsluttet en flere dager lang nettdebatt om abort med å hevde at hver graviditet skader moren. Hun mener abort bør være valgfritt fram til levedyktighet, men ville ikke angi et bestemt antall uker. Derrick Wilson i Texas Young Republican Federation og delstatsrepresentant Cody Vasut kritiserte standpunktet.",
-      "lenke": "https://www.dailywire.com/news/incoming-dem-goes-a-step-further-than-defending-abortion"
     }
   ]
 }
