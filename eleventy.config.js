@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 // Eleventy-oppsett for javis.no
 const MND = ["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"];
@@ -63,6 +64,11 @@ export default function (eleventyConfig) {
   });
   // Innlegg med lydfil i src/lyd får «Lytt til artikkelen»-knappen
   eleventyConfig.addFilter("harLyd", (slug) => fs.existsSync(`src/lyd/${slug}.mp3`));
+  // Adressen får et avtrykk av filen, så ny lyd ikke skjules av en mellomlagret gammel
+  eleventyConfig.addFilter("lydUrl", (slug) => {
+    const fil = `src/lyd/${slug}.mp3`;
+    return `/lyd/${slug}.mp3?v=${createHash("md5").update(fs.readFileSync(fil)).digest("hex").slice(0, 8)}`;
+  });
   eleventyConfig.addFilter("medLyd", (arr) => (arr || []).filter((p) => fs.existsSync(`src/lyd/${p.fileSlug}.mp3`)));
   eleventyConfig.addFilter("isodato", (d) => new Date(d).toISOString());
   eleventyConfig.addFilter("kategori", (slug, liste) => (liste.find((k) => k.slug === slug) || { navn: slug, slug }));
