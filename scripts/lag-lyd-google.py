@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 ROT = Path(__file__).resolve().parent.parent
 _s = importlib.util.spec_from_file_location("lag_lyd", ROT / "scripts/lag-lyd.py")
 L = importlib.util.module_from_spec(_s); _s.loader.exec_module(L)
-HZ, MAKS_TEGN, MAKS_BIT = 24000, 950_000, 900
+HZ, MAKS_TEGN, MAKS_BIT = 24000, 980_000, 900
 TELLER = ROT / "scripts/google-tegn.json"
 SENDT, LAAS = 0, threading.Lock()
 L.UTTALE["norsk"].pop("fibromyalgi", None)           # omskriving som bare den gamle stemmen trengte
