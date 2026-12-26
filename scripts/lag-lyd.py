@@ -18,7 +18,6 @@ import json, re, subprocess, sys, tempfile, wave
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
-import numpy as np
 
 ROT = Path(__file__).resolve().parent.parent
 UTTALE = json.loads((ROT / "scripts/uttale.json").read_text("utf8"))
@@ -146,8 +145,10 @@ def _espeak():
     _ipa = globals().get("_ipa") or EspeakPhonemizer()
     return _ipa
 
-for _n in UTTALE["engelsk_auto"]:
-    UTTALE["engelsk"].setdefault(_n, eng(_n))
+try:
+    for _n in UTTALE["engelsk_auto"]:
+        UTTALE["engelsk"].setdefault(_n, eng(_n))
+except ImportError: pass                    # lag-lyd-google.py bruker bare teksten, ikke lydskriften
 _ENGORD = set("""the and of is was that you your with from are we our this by who what how his her my there it were have had which when their them
 been will would should could does did but if than then into about he she they to a i""".split())
 _NORSKORD = set("""og er det som på av til en et ikke vi har om de den med at ut han hun der dette synger finnes sier skal kan ble blir var fra ved også eller seg sin""".split())
@@ -223,6 +224,7 @@ def avsnitt(html):
         if t: yield type_, t
 
 def lag(stemme, slug, engelsk=None):
+    import numpy as np
     from piper_tts import PiperVoice, SynthesisConfig
     v = PiperVoice.load(stemme); hz = v.config.sample_rate
     pause = lambda s: np.zeros(int(s * hz), np.int16)
