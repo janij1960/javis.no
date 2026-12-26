@@ -3,12 +3,14 @@
 Bruk:  npm run build
        GOOGLE_TTS_KEY=... python scripts/lag-lyd-google.py <stemme> <innlegg> [<innlegg> ...]
 <stemme> er f.eks. Charon. Hele setninger på engelsk leses av samme stemme på engelsk.
+Nyhetene: «python scripts/lag-lyd-google.py --nyheter <stemme>» lager lyd til sakene i src/_data/nyheter.json som mangler det.
+Filene legges i .nyhetslyd/ og lagres som vedlegg til utgivelsen «nyhetslyd» på GitHub (.github/workflows/lyd-nyheter.yml).
 Kontroll: hvert avsnitt som har uventet lengde, lange hull eller nesten ikke lyd, leses inn på nytt.
 Teller: scripts/google-tegn.json viser hvor mange tegn som er sendt hver måned. Google har 1 million gratis tegn i måneden,
 og kjøringen stopper før noe sendes hvis den ville gitt mer enn MAKS_TEGN den måneden. «--reserver» før <stemme> fører
 tegnene opp i telleren uten å sende noe. Den vanlige kjøringen etterpå retter tallet til det som faktisk ble sendt.
 """
-import array, base64, datetime, importlib.util, io, json, os, re, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request, wave
+import array, base64, datetime, hashlib, importlib.util, io, json, os, re, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request, wave
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -91,7 +93,7 @@ def les(tekst, spraak, stemme):
         m = min(k, key=lambda x: abs(x - len(tekst) / 2))
         return les(tekst[:m].strip(), spraak, stemme) + les(tekst[m:].strip(), spraak, stemme)
 
-def lag(stemme, slug, deler):
+def lag(stemme, slug, deler, mp3=None):
     pause = lambda s: b"\0\0" * int(s * HZ)
     ut = [pause(.3)]
     with ThreadPoolExecutor(4) as ex: lyder = list(ex.map(lambda d: d[2] and les(d[2], d[1], stemme), deler))
@@ -99,7 +101,7 @@ def lag(stemme, slug, deler):
         if type_ == "slutt": ut.append(pause(.45)); continue
         if type_ == "h": ut.append(pause(.35))
         ut += [lyd, pause(.15)]
-    mp3 = ROT / f"src/lyd/{slug}.mp3"
+    mp3 = mp3 or ROT / f"src/lyd/{slug}.mp3"
     with tempfile.NamedTemporaryFile(suffix=".wav") as f:
         with wave.open(f.name, "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(HZ); w.writeframes(b"".join(ut))
@@ -107,8 +109,36 @@ def lag(stemme, slug, deler):
                         "-ar", "24000", "-ac", "1", "-b:a", "48k", str(mp3)], check=True)
     print(slug, f"{sum(map(len, ut)) / 2 / HZ / 60:.1f} min", flush=True)
 
+class Alle:
+    def __contains__(self, x): return True
+
+def nyheter(stemme):
+    """Lager lyd til nyhetssakene som mangler det, nyeste først, så langt månedsgrensen rekker."""
+    L.UTTALE["forbokstaver"] = Alle()              # IDF, FBI, MS osv. skal leses som forkortelser
+    mappe = ROT / ".nyhetslyd"; mappe.mkdir(exist_ok=True)
+    finnes = set(os.environ.get("FINNES", "").split()); mnd = maaned(); feil = []
+    for n in json.loads((ROT / "src/_data/nyheter.json").read_text("utf8"))["saker"]:
+        # samme avtrykk regnes ut i eleventy.config.js og scripts/hent-nyhetslyd.mjs
+        id_ = hashlib.md5("|".join([n["kilde"], n["tittel"], n["sammendrag"]]).encode()).hexdigest()[:16]
+        if f"{id_}.mp3" in finnes: continue
+        finnes.add(f"{id_}.mp3")
+        deler = [(ty, "nb-NO", " ".join(L.setninger(L.tilrettelegg(t)))) for ty, t in
+                 (("h", n["tittel"]), ("p", n["sammendrag"]), ("p", "Kilde: " + n["kilde"]))]
+        tegn = sum(len(t) for *_, t in deler)
+        if tell(mnd, 0) + tegn > MAKS_TEGN - 5000:       # litt av kvoten holdes av til nye artikler
+            print("Månedsgrensen er nådd. Resten av nyhetene får ikke lyd før neste måned."); break
+        foer = SENDT
+        try: lag(stemme, n["tittel"], deler, mappe / f"{id_}.mp3")
+        except Feil as e:
+            feil.append(n["tittel"]); print(f"FEIL {n['tittel']}: {e}", flush=True)
+        tell(mnd, SENDT - foer)
+        if len(feil) >= 3: break
+    print(f"Sendt {SENDT} tegn. Brukt i {mnd}: {tell(mnd, 0)} av {MAKS_TEGN}.")
+    if feil: sys.exit(f"Mangler: {feil}")
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a[0] == "--nyheter": nyheter(a[1]); sys.exit()
     reserver = a[0] == "--reserver"
     stemme, *slugs = a[1:] if reserver else a
     slugs = list(dict.fromkeys(slugs))

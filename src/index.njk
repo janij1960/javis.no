@@ -8,7 +8,8 @@ forside: true
 <script src="/assets/wp-shim.js"></script>
 <div class="fs fs-boks">
   {% raa "forside/01-nyhetslinje.html" %}
-  <script>window.JV_LYD = { {% for p in collections.innlegg | medLyd %}{{ p.url | dump | safe }}: "{{ p.fileSlug | lydUrl }}"{% if not loop.last %}, {% endif %}{% endfor %} };</script>
+  <script>window.JV_LYD = { {% for p in collections.innlegg | medLyd %}{{ p.url | dump | safe }}: "{{ p.fileSlug | lydUrl }}"{% if not loop.last %}, {% endif %}{% endfor %} };
+  window.JV_NYHETSLYD = {{ nyheter.saker | nyhetslyd | safe }};</script>
   {% raa "forside/02-mosaikk.html" %}
   {% raa "forside/03-sitater-kirkeledelse.html" %}
 </div>
@@ -22,4 +23,4 @@ forside: true
 <div class="fs fs-full">{% raa "forside/11-videoer.html" %}</div>
 <div class="fs fs-boks">{% raa "forside/12-bibelord.html" %}</div>
 <div class="fs fs-boks">{% include "forside/13-israel.njk" %}</div>
-<script src="/assets/lytt-forside.js?v=1" defer></script>
+<script src="/assets/lytt-forside.js?v=2" defer></script>

@@ -203,6 +203,11 @@ a{color:var(--jv-petrol)}
 /* «Lytt» på artikkelbildene på forsiden (grunnstilen .jm-lytt ligger i 02-mosaikk.html) */
 .jpk-kort{position:relative}
 .jv-kortlytt{top:6px!important;right:6px!important}
+.nr2-kort,.jv-nyhet{position:relative}
+.jv-nyhetslytt{position:absolute;top:12px!important;right:12px!important;display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:4px 10px;border:0;border-radius:0;background:#ebe5e0;color:#6b2a2a;font:500 13px/1.2 Jost,sans-serif;cursor:pointer}
+.jv-nyhetslytt::before{content:"";position:absolute;inset:-8px}
+.jv-nyhetslytt:hover{background:#ded5ce}
+.nr2-kort:has(.jv-nyhetslytt) .nr2-kilde,.jv-nyhet:has(.jv-nyhetslytt) .kilde{padding-right:84px}
 .jv-relaterte{margin-top:40px}
 
 /* ---------- Arkiv / kategorier ---------- */

@@ -8,6 +8,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/wp-content": "wp-content" });
   eleventyConfig.addPassthroughCopy({ "src/lyd": "lyd" });
+  fs.mkdirSync(".nyhetslyd", { recursive: true });               // fylles av scripts/hent-nyhetslyd.mjs
+  const nyhetsfil = (n) => createHash("md5").update([n.kilde, n.tittel, n.sammendrag].join("|")).digest("hex").slice(0, 16) + ".mp3";
+  for (const n of JSON.parse(fs.readFileSync("src/_data/nyheter.json", "utf8")).saker)
+    if (fs.existsSync(`.nyhetslyd/${nyhetsfil(n)}`)) eleventyConfig.addPassthroughCopy({ [`.nyhetslyd/${nyhetsfil(n)}`]: `lyd/nyheter/${nyhetsfil(n)}` });
+  // { lenken til saken: lydfilen } for nyhetene som har lyd
+  eleventyConfig.addFilter("nyhetslyd", (saker) => JSON.stringify(Object.fromEntries((saker || [])
+    .filter((n) => fs.existsSync(`.nyhetslyd/${nyhetsfil(n)}`))
+    .map((n) => [new URL(n.lenke).href, `/lyd/nyheter/${nyhetsfil(n)}`]))).replace(/</g, "\\u003c"));
   eleventyConfig.addPassthroughCopy({ "src/admin/config.yml": "admin/config.yml" });
   eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
@@ -65,10 +73,10 @@ export default function (eleventyConfig) {
   // Innlegg med lydfil i src/lyd får «Lytt til artikkelen»-knappen
   eleventyConfig.addFilter("harLyd", (slug) => fs.existsSync(`src/lyd/${slug}.mp3`));
   // Adressen får et avtrykk av filen, så ny lyd ikke skjules av en mellomlagret gammel
-  eleventyConfig.addFilter("lydUrl", (slug) => {
-    const fil = `src/lyd/${slug}.mp3`;
-    return `/lyd/${slug}.mp3?v=${createHash("md5").update(fs.readFileSync(fil)).digest("hex").slice(0, 8)}`;
-  });
+  const lydUrl = {};
+  eleventyConfig.on("eleventy.before", () => { for (const k in lydUrl) delete lydUrl[k]; });
+  eleventyConfig.addFilter("lydUrl", (slug) => (lydUrl[slug] ||=
+    `/lyd/${slug}.mp3?v=${createHash("md5").update(fs.readFileSync(`src/lyd/${slug}.mp3`)).digest("hex").slice(0, 8)}`));
   eleventyConfig.addFilter("medLyd", (arr) => (arr || []).filter((p) => fs.existsSync(`src/lyd/${p.fileSlug}.mp3`)));
   eleventyConfig.addFilter("isodato", (d) => new Date(d).toISOString());
   eleventyConfig.addFilter("kategori", (slug, liste) => (liste.find((k) => k.slug === slug) || { navn: slug, slug }));

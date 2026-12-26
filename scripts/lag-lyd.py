@@ -107,7 +107,9 @@ def tilrettelegg(t):
     t = re.sub(r"(?<=\d) (?=\d{3}\b)", "", t)                       # 30 000
     t = re.sub(r"(\d),(\d)", r"\1 komma \2", t)
     t = re.sub(r"(?<=\d)[–-](?=\d)", " til ", t)
-    t = re.sub(r"(?<![\d.,])(1[1-9]\d\d|20\d\d)(?![\d.,]\d|\d| (kroner|personer|prosent|mennesker|medlemmer))", aar, t)
+    # årstall: «i 1814», «20. mai 1814», men ikke «bare 1283 migranter»
+    er_aar = lambda m: int(m[0]) >= 1900 or re.search(r"(?:\b(?:i|år|året|årene|fra|siden|før|etter|rundt|ca\.?|cirka|omkring|mellom|til|og|innen|(?:janu|febru|mars|april|mai|juni|juli|august|septem|okto|novem|desem)\w*) |\(|^)$", m.string[:m.start()], re.I)
+    t = re.sub(r"(?<![\d.,])(1[1-9]\d\d|20\d\d)(?![\d.,]\d|\d| (kroner|personer|prosent|mennesker|medlemmer|migranter|dollar|euro))", lambda m: aar(m) if er_aar(m) else m[0], t)
     t = re.sub(r"[«»“”„\"]", "", t)
     t = re.sub(r"\s*[()]\s*|\s+[–—-]\s+", ", ", t).replace("/", " eller ")
     t = re.sub(r"(?<!\.)\.\s*,", ",", t)                              # «frelst ved.» (Apg 4,12)

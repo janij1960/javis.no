@@ -4,7 +4,7 @@
   "description": "Statisk versjon av javis.no – Samfunn, lederskap og tro.",
   "main": "index.js",
   "scripts": {
-    "build": "eleventy && pagefind --site _site",
+    "build": "node scripts/hent-nyhetslyd.mjs && eleventy && pagefind --site _site",
     "start": "eleventy --serve",
     "import": "node scripts/importer-wordpress.mjs"
   },
