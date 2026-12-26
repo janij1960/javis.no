@@ -1,5 +1,5 @@
 {
-  "_forklaring": "Nyhetsrapporten på forsiden. Nyeste sak øverst. Felter: kilde, dato (ÅÅÅÅ-MM-DD), tittel, sammendrag (maks 60 ord), lenke.",
+  "_forklaring": "Nyhetsrapporten på forsiden. Nyeste sak øverst. Felter: kilde, dato (ÅÅÅÅ-MM-DD), tittel, sammendrag (maks 60 ord), lenke. Lyd til nye saker lages automatisk når filen endres.",
   "saker": [
     {
       "kilde": "Times of Israel",
