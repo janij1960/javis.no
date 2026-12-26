@@ -3,15 +3,29 @@
 Bruk:  npm run build
        GOOGLE_TTS_KEY=... python scripts/lag-lyd-google.py <stemme> <innlegg> [<innlegg> ...]
 <stemme> er f.eks. Charon. Hele setninger på engelsk leses av samme stemme på engelsk.
-Kjøringen stopper før noe sendes hvis teksten er lengre enn MAKS_TEGN (Google har 1 million gratis tegn i måneden).
+Teller: scripts/google-tegn.json viser hvor mange tegn som er sendt hver måned. Google har 1 million gratis tegn i måneden,
+og kjøringen stopper før noe sendes hvis den ville gitt mer enn MAKS_TEGN den måneden. «--reserver» før <stemme> fører
+tegnene opp i telleren uten å sende noe. Den vanlige kjøringen etterpå retter tallet til det som faktisk ble sendt.
 """
-import base64, importlib.util, io, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request, wave
+import base64, datetime, importlib.util, io, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request, wave
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROT = Path(__file__).resolve().parent.parent
 _s = importlib.util.spec_from_file_location("lag_lyd", ROT / "scripts/lag-lyd.py")
 L = importlib.util.module_from_spec(_s); _s.loader.exec_module(L)
-HZ, MAKS_TEGN, MAKS_BIT = 24000, int(os.environ.get("MAKS_TEGN", 60000)), 900
+HZ, MAKS_TEGN, MAKS_BIT = 24000, 950_000, 900
+TELLER = ROT / "scripts/google-tegn.json"
+SENDT = 0
+
+def maaned():
+    return datetime.datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m")    # Google regner måneden etter amerikansk tid
+
+def tell(mnd, endring):
+    d = json.loads(TELLER.read_text()) if TELLER.exists() else {}
+    d[mnd] = max(0, d.get(mnd, 0) + endring)
+    TELLER.write_text(json.dumps(d, indent=1) + "\n")
+    return d[mnd]
 
 def biter(slug):
     """(type, språk, tekst) for hver bit som sendes: avsnitt, delt ved setninger når de er lange."""
@@ -27,7 +41,9 @@ def biter(slug):
 def les(tekst, spraak, stemme):
     data = json.dumps({"input": {"text": tekst}, "voice": {"languageCode": spraak, "name": f"{spraak}-Chirp3-HD-{stemme}"},
                        "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": HZ}}).encode()
+    global SENDT
     for forsok in range(5):
+        SENDT += len(tekst)                        # også mislykkede forsøk telles, for sikkerhets skyld
         try:
             r = urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize", data,
                                        {"Content-Type": "application/json", "X-Goog-Api-Key": os.environ["GOOGLE_TTS_KEY"].strip()})
@@ -56,11 +72,23 @@ def lag(stemme, slug, deler):
     print(slug, f"{sum(map(len, ut)) / 2 / HZ / 60:.1f} min", flush=True)
 
 if __name__ == "__main__":
-    stemme, slugs = sys.argv[1], sys.argv[2:]
+    a = sys.argv[1:]
+    reserver = a[0] == "--reserver"
+    stemme, *slugs = a[1:] if reserver else a
+    slugs = list(dict.fromkeys(slugs))
     if not slugs or any(not re.fullmatch(r"[\w-]+", s) or not (ROT / f"_site/{s}/index.html").exists() for s in slugs): sys.exit(f"Ukjent innlegg: {slugs}")
     if not os.environ.get("GOOGLE_TTS_KEY"): sys.exit("Nøkkelen mangler: legg den inn i GitHub som GOOGLE_TTS_KEY.")
     alt = {s: list(biter(s)) for s in slugs}
     tegn = sum(len(t) for d in alt.values() for *_, t in d)
-    print(f"{tegn} tegn i {len(slugs)} artikler", flush=True)
-    if tegn > MAKS_TEGN: sys.exit(f"Stoppet: over grensen på {MAKS_TEGN} tegn.")
-    for s, d in alt.items(): lag(stemme, s, d)
+    if reserver:
+        mnd = maaned(); brukt = tell(mnd, 0)
+        print(f"{tegn} tegn i {len(slugs)} artikler. Brukt i {mnd}: {brukt} av {MAKS_TEGN}.", flush=True)
+        if brukt + tegn > MAKS_TEGN: sys.exit(f"Stoppet: dette ville gitt {brukt + tegn} tegn denne måneden. Ingenting er sendt til Google.")
+        tell(mnd, tegn)
+        if os.environ.get("GITHUB_ENV"): open(os.environ["GITHUB_ENV"], "a").write(f"TEGN_MND={mnd}\n")
+        sys.exit()
+    mnd = os.environ.get("TEGN_MND") or sys.exit("Kjør med --reserver først, og sett TEGN_MND.")
+    try:
+        for s, d in alt.items(): lag(stemme, s, d)
+    finally:
+        print(f"Sendt {SENDT} tegn. Brukt i {mnd}: {tell(mnd, SENDT - tegn)} av {MAKS_TEGN}.", flush=True)
