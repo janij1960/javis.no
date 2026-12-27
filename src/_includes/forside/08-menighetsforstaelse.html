@@ -89,7 +89,7 @@
   function el(tag, klasse, tekst){ var e = document.createElement(tag); if (klasse) e.className = klasse; if (tekst) e.textContent = tekst; return e; }
   function rensTekst(html){ var d = document.createElement('div'); d.innerHTML = html; return (d.textContent || '').trim(); }
   function kort(tekst, ord){ var w = tekst.split(/\s+/); return w.length > ord ? w.slice(0, ord).join(' ') + ' …' : tekst; }
-  function perVisning(){ var b = window.innerWidth; if (b >= 1100) return 4; if (b >= 800) return 3; if (b >= 550) return 2; return 1; }
+  function perVisning(){ var b = window.innerWidth; if (b >= 1745) return 4; /* smalere: boksen til høyre tar en plass */ if (b >= 800) return 3; if (b >= 550) return 2; return 1; }
 
   function hentJson(url){
     return fetch(url, { credentials: 'same-origin' }).then(function(r){

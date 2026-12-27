@@ -1,0 +1,29 @@
+<!-- Lenke til Great Commission Research Journal, til høyre for menighetsforståelse. Samme ramme og farger som boksen for SJLT. Navnetrekket er tidsskriftets eget. -->
+<aside class="gc" aria-label="Tidsskrift om menighet og misjon">
+  <a class="gc-lenke" href="https://place.asburyseminary.edu/gcrj/" target="_blank" rel="noopener" aria-label="Les Great Commission Research Journal (åpnes i ny fane)">
+    <span class="gc-merke">Tidsskrift</span>
+    <img class="gc-logo" src="/assets/gcrj-logo.webp" alt="" width="504" height="78" loading="lazy">
+    <span class="gc-om">Forskning på menighet og misjon</span>
+    <span class="gc-knapp">Les tidsskriftet →</span>
+  </a>
+</aside>
+<style>
+.mf-rad{position:relative}
+.gc{box-sizing:border-box;padding:14px;border:1px solid #919785;background:#fcfcfc}
+.gc-lenke{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;height:100%;box-sizing:border-box;padding:20px 14px;background:#51637f;color:#fbf8f1;text-align:center;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:transform .2s ease}
+.gc-lenke:hover{transform:translateY(-3px)}
+.gc-lenke:focus-visible{outline:3px solid #E0B65E;outline-offset:2px}
+.gc-merke{color:#f2dca6;font:500 13px/1.2 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.gc-logo{display:block;width:100%;max-width:270px;height:auto}
+.gc-om{font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.4}
+.gc-knapp{white-space:nowrap;padding:7px 14px;border-radius:3px;background:#c8a44d;color:#1b2a44;font-size:14px;font-weight:600;line-height:1.3}
+.gc-lenke:hover .gc-knapp{background:#d8b65e}
+@media (min-width:1025px){.gc{position:absolute;top:0;bottom:24px}}
+/* brede skjermer: i høyre marg, på linje med de andre boksene */
+@media (min-width:1745px){.gc{left:calc(100% + 8px);width:286px}.mf-rad .jpk-neste{right:4px}}
+/* vanlige PC-er: til høyre innenfor bredden; tre innlegg om gangen i stedet for fire */
+@media (min-width:1025px) and (max-width:1744px){.gc{right:0;width:251px}.mf-rad .jpk{margin-right:267px}}
+/* nettbrett og mobil: under innleggene */
+@media (max-width:1024px){.gc{margin:0 0 14px}.gc-lenke{gap:14px;padding:18px}}
+@media (prefers-reduced-motion:reduce){.gc-lenke{transition:none}}
+</style>
