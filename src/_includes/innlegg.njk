@@ -6,7 +6,7 @@ layout: base.njk
 <nav class="jv-brodsmuler" aria-label="Brødsmuler"><a href="/">Forsiden</a> / <a href="/category/{{ hovedkat.slug }}/">{{ hovedkat.navn }}</a> / {{ title }}</nav>
 <article class="jv-artikkel">
   {% if video %}<div class="jv-toppvideo"><iframe src="https://www.youtube-nocookie.com/embed/{{ video | ytid }}" title="{{ title }}" allowfullscreen loading="lazy"></iframe></div>
-  {% elif image %}<img class="jv-toppbilde" src="{{ image }}" alt="{{ imageAlt or title }}">{% endif %}
+  {% elif image %}<img class="jv-toppbilde" src="{{ image }}" alt="{{ imageAlt or title }}">{% if imageCredit %}<p class="jv-foto">Foto: {{ imageCredit }}</p>{% endif %}{% endif %}
   <h1>{{ title }}</h1>
   <div class="jv-meta">
     <span>{{ site.forfatter }}</span>
