@@ -1,0 +1,53 @@
+<!-- Lenke til Craig Groeschels lederpodkast. Samme ramme som boka Kirkeledelse (.jm-bok i 02-mosaikk.html). Bildet er tegnet for javis.no. -->
+<aside class="lp" aria-label="Anbefalt podkast">
+  <a class="lp-lenke" href="https://www.craiggroeschel.com/leadershippodcast" target="_blank" rel="noopener" aria-label="Lytt til Craig Groeschel Leadership Podcast (åpnes i ny fane)">
+    <svg class="lp-bilde" viewBox="0 0 320 210" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="lp-bak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17302f"/><stop offset="1" stop-color="#2b5350"/></linearGradient>
+        <radialGradient id="lp-lys" cx="258" cy="86" r="130" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e0b65e" stop-opacity=".5"/><stop offset="1" stop-color="#e0b65e" stop-opacity="0"/></radialGradient>
+        <linearGradient id="lp-metall" x1="0" x2="1"><stop offset="0" stop-color="#b9ad95"/><stop offset=".38" stop-color="#fbf4e6"/><stop offset="1" stop-color="#a3977f"/></linearGradient>
+        <linearGradient id="lp-gull" x1="0" x2="1"><stop offset="0" stop-color="#a8842f"/><stop offset=".4" stop-color="#f0cf80"/><stop offset="1" stop-color="#a8842f"/></linearGradient>
+        <clipPath id="lp-hode"><rect x="231" y="30" width="54" height="94" rx="27"/></clipPath>
+      </defs>
+      <rect width="320" height="210" fill="url(#lp-bak)"/>
+      <rect width="320" height="210" fill="url(#lp-lys)"/>
+      <g fill="none" stroke="#e0b65e" stroke-width="2" stroke-linecap="round">
+        <path d="M212 52a56 56 0 0 0 0 58" opacity=".75"/><path d="M198 42a80 80 0 0 0 0 78" opacity=".45"/>
+        <path d="M304 52a56 56 0 0 1 0 58" opacity=".75"/><path d="M318 42a80 80 0 0 1 0 78" opacity=".45"/>
+      </g>
+      <rect x="231" y="30" width="54" height="94" rx="27" fill="url(#lp-metall)"/>
+      <g clip-path="url(#lp-hode)" stroke="#5d5545" stroke-width="1.6" opacity=".55">
+        <path d="M225 42h66M225 50h66M225 58h66M225 66h66M225 74h66M239 28v52M248.500 28v52M258 28v52M267.500 28v52M277 28v52" fill="none"/>
+      </g>
+      <rect x="229" y="80" width="58" height="9" fill="url(#lp-gull)"/>
+      <path d="M220 88v10a38 38 0 0 0 76 0V88" fill="none" stroke="url(#lp-gull)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M255 136h6v44h-6z" fill="#d9b159"/>
+      <rect x="228" y="178" width="60" height="8" rx="4" fill="#d9b159"/>
+    </svg>
+    <span class="lp-tekst">
+      <span class="lp-merke">Podkast</span>
+      <span class="lp-tittel">Craig Groeschel <span>Leadership Podcast</span></span>
+      <span class="lp-knapp">Lytt →</span>
+    </span>
+  </a>
+</aside>
+<style>
+.lp-rad{position:relative;display:flex;gap:6px;align-items:stretch;margin:.5rem 0}
+.lp-rad .javis-sitater{flex:1 1 0;min-width:0;width:auto;margin:0}
+.lp{flex:0 0 22%;min-width:0;box-sizing:border-box;padding:8px;border:2px solid rgba(0,0,0,.3)}
+.lp-lenke{position:relative;display:block;height:100%;min-height:140px;overflow:hidden;background:#17302f;color:#f3ece0;text-decoration:none;container-type:inline-size;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .2s ease}
+.lp-lenke:hover{transform:translateY(-3px)}
+.lp-lenke:focus-visible{outline:3px solid #E0B65E;outline-offset:2px}
+.lp-bilde{position:absolute;inset:0;width:100%;height:100%}
+.lp-tekst{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;width:70%;padding:clamp(10px,5cqw,22px);box-sizing:border-box}
+.lp-merke{color:#e0b65e;font:500 clamp(11px,4.4cqw,15px)/1.2 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.lp-tittel{font-family:Georgia,'Times New Roman',serif;font-size:clamp(16px,7cqw,28px);line-height:1.15;white-space:nowrap}
+.lp-tittel span{display:block;margin-top:.25em;font-size:.72em;color:#e6dcc8}
+.lp-knapp{padding:5px 12px;border-radius:3px;background:#c8a44d;color:#1b2a44;font-size:14px;font-weight:600;line-height:1.3}
+.lp-lenke:hover .lp-knapp{background:#d8b65e}
+@container (max-width:215px){.lp-bilde{opacity:.4}.lp-tekst{width:100%}.lp-tittel{white-space:normal}}
+@media (max-width:700px){.lp-rad{flex-direction:column}.lp-rad .javis-sitater{flex:none}.lp{flex:none;padding:14px}.lp-lenke{height:auto;aspect-ratio:320/200}}
+/* brede skjermer: i høyre marg mellom boka og sitatene fra Kirkevekstboka, som begge er 286 px brede */
+@media (min-width:1745px){.lp{position:absolute;top:0;bottom:0;left:calc(100% + 8px);width:286px}}
+@media (prefers-reduced-motion:reduce){.lp-lenke{transition:none}}
+</style>

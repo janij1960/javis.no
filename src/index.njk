@@ -11,7 +11,10 @@ forside: true
   <script>window.JV_LYD = { {% for p in collections.innlegg | medLyd %}{{ p.url | dump | safe }}: "{{ p.fileSlug | lydUrl }}"{% if not loop.last %}, {% endif %}{% endfor %} };
   window.JV_NYHETSLYD = {{ nyheter.saker | nyhetslyd | safe }};</script>
   {% raa "forside/02-mosaikk.html" %}
+  <div class="lp-rad">
   {% raa "forside/03-sitater-kirkeledelse.html" %}
+  {% raa "forside/03b-lederpodkast.html" %}
+  </div>
 </div>
 <div class="fs fs-boks">{% raa "forside/04-kirkevekstboka.html" %}</div>
 <div class="fs fs-boks">{% raa "forside/05-artikkelrutenett.html" %}</div>
