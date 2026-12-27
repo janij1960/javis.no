@@ -246,7 +246,6 @@ a{color:var(--jv-petrol)}
 .fs-fou-indre{width:43.795%;min-width:min(598px,100%)}
 @media (max-width:1024px){.fs-fou-indre{width:100%;padding:0 10px}}
 .jv-insta{padding:0 0 10px}
-.jv-insta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .jv-insta-bilde{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#ddd}
 .jv-insta-bilde img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
 .jv-insta-bilde:hover img{opacity:.85}
@@ -256,5 +255,3 @@ a{color:var(--jv-petrol)}
 .jv-insta-folg{display:inline-flex;align-items:center;gap:7px;background:#408BD1;color:#fff;border-radius:4px;padding:7px 14px;font-size:13px;text-decoration:none;font-family:sans-serif}
 .jv-insta-folg svg{width:14px;height:14px}
 .jv-insta-folg:hover{filter:brightness(1.1)}
-@media (max-width:1024px){.jv-insta-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:480px){.jv-insta-grid{grid-template-columns:1fr}}
