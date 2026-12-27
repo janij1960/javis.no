@@ -1,20 +1,7 @@
-<!-- Lenke til Scandinavian Journal for Leadership and Theology, ved siden av FoU-artiklene. Samme ramme som boka Kirkeledelse. Bildet er tegnet for javis.no. -->
+<!-- Lenke til Scandinavian Journal for Leadership and Theology, ved siden av FoU-artiklene. Samme ramme som boka Kirkeledelse. Merket er tidsskriftets egen logo. -->
 <aside class="sj" aria-label="Tidsskrift">
   <a class="sj-lenke" href="https://sjlt-journal.com/index.php/sjlt/" target="_blank" rel="noopener" aria-label="Les Scandinavian Journal for Leadership and Theology (åpnes i ny fane)">
-    <svg class="sj-bilde" viewBox="0 0 200 170" aria-hidden="true">
-      <defs>
-        <radialGradient id="sj-lys" cx="100" cy="72" r="86" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e0b65e" stop-opacity=".55"/><stop offset="1" stop-color="#e0b65e" stop-opacity="0"/></radialGradient>
-        <linearGradient id="sj-v" x1="0" x2="1"><stop offset="0" stop-color="#fbf4e6"/><stop offset=".8" stop-color="#efe5d0"/><stop offset="1" stop-color="#c9bda3"/></linearGradient>
-        <linearGradient id="sj-h" x1="1" x2="0"><stop offset="0" stop-color="#fbf4e6"/><stop offset=".8" stop-color="#efe5d0"/><stop offset="1" stop-color="#c9bda3"/></linearGradient>
-      </defs>
-      <circle cx="100" cy="72" r="86" fill="url(#sj-lys)"/>
-      <g stroke="#e0b65e" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M100 10V2M66 18l-4-8M134 18l4-8M40 40l-7-6M160 40l7-6M28 68l-9-2M172 68l9-2"/></g>
-      <path d="M97 22h6v14h13v6h-13v34h-6V42H84v-6h13z" fill="#f0cf80"/>
-      <path d="M100 152C78 138 48 135 16 140V96c32-5 62-2 84 12 22-14 52-17 84-12v44c-32-5-62-2-84 12z" fill="#a8842f"/>
-      <path d="M100 145C80 131 52 128 22 132V88c30-4 58-1 78 13z" fill="url(#sj-v)"/>
-      <path d="M100 145c20-14 48-17 78-13V88c-30-4-58-1-78 13z" fill="url(#sj-h)"/>
-      <g fill="none" stroke="#8f8368" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M33 98c20-1 39 1 55 9M33 108c20-1 39 1 55 9M33 118c14-1 27 0 39 4M167 98c-20-1-39 1-55 9M167 108c-20-1-39 1-55 9M167 118c-14-1-27 0-39 4"/></g>
-    </svg>
+    <img class="sj-bilde" src="/assets/sjlt-logo.webp" alt="" width="219" height="219" loading="lazy">
     <span class="sj-tekst">
       <span class="sj-merke">Tidsskrift</span>
       <span class="sj-tittel">Scandinavian Journal for Leadership and Theology</span>
@@ -25,12 +12,12 @@
 <style>
 .fs-fou{position:relative}
 .sj{position:absolute;top:47px;bottom:18px;box-sizing:border-box;padding:14px;border:2px solid rgba(0,0,0,.3);background:#fcfcfc}
-.sj-lenke{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;height:100%;box-sizing:border-box;padding:20px 16px;background:#253a63;color:#f3ece0;text-align:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .2s ease}
+.sj-lenke{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;height:100%;box-sizing:border-box;padding:20px 16px;background:#51637f;color:#fbf8f1;text-align:center;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:transform .2s ease}
 .sj-lenke:hover{transform:translateY(-3px)}
 .sj-lenke:focus-visible{outline:3px solid #E0B65E;outline-offset:2px}
-.sj-bilde{width:100%;max-width:200px;height:auto;flex:0 1 auto;min-height:0;min-width:0;overflow:visible}
+.sj-bilde{display:block;width:130px;height:130px;flex:none}
 .sj-tekst{display:flex;flex-direction:column;align-items:center;gap:12px}
-.sj-merke{color:#e0b65e;font:500 13px/1.2 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.sj-merke{color:#f2dca6;font:500 13px/1.2 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .sj-tittel{font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.3}
 .sj-knapp{white-space:nowrap;margin-top:4px;padding:7px 14px;border-radius:3px;background:#c8a44d;color:#1b2a44;font-size:14px;font-weight:600;line-height:1.3}
 .sj-lenke:hover .sj-knapp{background:#d8b65e}
@@ -47,10 +34,9 @@
 .fs-fou{flex-direction:column;align-items:center}
 .sj{position:static;width:calc(100vw - 32px);margin:2px 0 6px}
 .sj-lenke{flex-direction:row-reverse;justify-content:center;gap:28px;height:auto;padding:18px;text-align:left}
-.sj-bilde{flex:0 0 34%;max-width:190px}
 .sj-tekst{align-items:flex-start}
 }
-@media (max-width:600px){.sj{width:calc(100vw - 24px)}.sj-lenke{gap:10px;padding:16px}.sj-tekst{flex:1 1 0;min-width:0;gap:10px}.sj-tittel{font-size:17px}}
+@media (max-width:600px){.sj{width:calc(100vw - 24px)}.sj-lenke{gap:14px;padding:16px}.sj-bilde{width:92px;height:92px}.sj-tekst{flex:1 1 0;min-width:0;gap:10px}.sj-tittel{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.sj-lenke{transition:none}}
 </style>
 <script>/* sidetallet i FoU-karusellen regnes på nytt når bredden over er på plass */window.dispatchEvent(new Event("resize"));</script>
