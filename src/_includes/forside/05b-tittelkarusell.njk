@@ -1,0 +1,72 @@
+{# Karusell med titlene på alle artiklene i rutenettet til venstre (samme fire kategorier). Lages når siden bygges, så nye artikler kommer med selv. #}
+{% set merker = { "ledelse": "Ledelse", "organisering": "Organisering", "lederutvikling": "Lederutvikling", "endringsledelse": "Endringsledelse" } %}
+<aside class="at" aria-label="Alle artiklene om ledelse">
+  <p class="at-topp">Alle artiklene</p>
+  <div class="at-vindu">
+    <ul class="at-liste">
+      {%- for p in collections.innlegg %}{% set merke = "" %}{% for c in p.data.categories %}{% if merker[c] and not merke %}{% set merke = merker[c] %}{% endif %}{% endfor %}{% if merke %}
+      <li><a href="{{ p.url }}"><span>{{ merke }}</span>{{ p.data.title }}</a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+  <div class="at-nav">
+    <button type="button" class="at-opp" aria-label="Forrige tittel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button type="button" class="at-pause" aria-label="Stopp karusellen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+    <button type="button" class="at-ned" aria-label="Neste tittel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+</aside>
+<style>
+.at-rad{position:relative}
+.at{display:flex;flex-direction:column;box-sizing:border-box;height:370px;padding:14px 16px 10px;border:2px solid rgba(0,0,0,.3)}
+.at-topp{margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid #d9cdb8;color:#5b4a3a;font-family:Spectral,Georgia,serif;font-size:18px;letter-spacing:.04em;text-align:center}
+.at-vindu{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.at-gaar .at-vindu{overflow:hidden}
+.at-liste{margin:0;padding:0;list-style:none}
+.at-liste li{margin:0;border-bottom:1px solid #ece5d8}
+.at-liste a{display:block;padding:9px 2px;color:#232121;font-size:16px;font-weight:600;line-height:1.3;text-decoration:none}
+.at-liste a:hover{color:#0F766E;text-decoration:underline}
+.at-liste a:focus-visible{outline:2px solid #0F766E;outline-offset:-2px}
+.at-liste span{display:block;margin-bottom:1px;color:#8a6a2c;font-size:12px;font-weight:600}
+.at-nav{display:none;justify-content:center;gap:8px;padding-top:8px}
+.at-gaar .at-nav{display:flex}
+.at-nav button{display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid #d9cdb8;border-radius:50%;background:#fff;color:#232121;cursor:pointer}
+.at-nav button:hover{background:#BFA178;border-color:#BFA178;color:#fff}
+.at-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+/* brede skjermer: i høyre marg under boka, podkasten og sitatene */
+@media (min-width:1745px){.at{position:absolute;top:0;left:calc(100% + 8px);width:286px}}
+/* vanlige PC-er: til høyre innenfor bredden, artikkelbildene blir litt smalere */
+@media (min-width:1025px) and (max-width:1744px){
+.at{position:absolute;top:0;right:0;width:251px}
+.at-rad .jvc{margin-right:257px}
+.at-rad .jvc-title{font-size:20px}
+}
+/* nettbrett og mobil: under artiklene */
+@media (max-width:1024px){.at{height:320px;margin-top:16px}}
+</style>
+<script>
+(function(){
+var s=document.querySelector('.at');if(!s)return;
+var v=s.querySelector('.at-vindu'),l=s.querySelector('.at-liste'),k=s.querySelector('.at-pause'),
+rolig=window.matchMedia('(prefers-reduced-motion:reduce)').matches,opptatt=false,over=false,synlig=true,stoppet=rolig;
+if(l.children.length<5)return;
+s.classList.add('at-gaar');
+function flytt(ned){
+if(opptatt)return;opptatt=true;v.scrollTop=0;
+var e=ned?l.firstElementChild:l.lastElementChild;
+if(!ned)l.insertBefore(e,l.firstElementChild);
+var h=e.getBoundingClientRect().height;
+function slutt(){if(ned)l.appendChild(e);opptatt=false}
+if(rolig||!l.animate)return slutt();
+var a=l.animate(ned?[{transform:'none'},{transform:'translateY(-'+h+'px)'}]:[{transform:'translateY(-'+h+'px)'},{transform:'none'}],{duration:600,easing:'ease'});
+a.onfinish=a.oncancel=slutt;
+}
+function vis(){k.setAttribute('aria-label',stoppet?'Start karusellen':'Stopp karusellen');k.querySelector('path').setAttribute('d',stoppet?'M8 5l11 7-11 7z':'M9 6v12M15 6v12')}
+s.querySelector('.at-ned').onclick=function(){flytt(true)};
+s.querySelector('.at-opp').onclick=function(){flytt(false)};
+k.onclick=function(){stoppet=!stoppet;vis()};vis();
+s.addEventListener('mouseenter',function(){over=true});s.addEventListener('mouseleave',function(){over=false});
+if('IntersectionObserver' in window)new IntersectionObserver(function(x){synlig=x[0].isIntersecting}).observe(s);
+// står stille mens noen peker på den, bruker tastaturet i den eller ikke ser den
+setInterval(function(){if(!stoppet&&!over&&synlig&&!document.hidden&&!l.contains(document.activeElement))flytt(true)},2500);
+})();
+</script>
