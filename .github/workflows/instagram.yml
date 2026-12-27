@@ -1,0 +1,28 @@
+name: Hent Instagram-bilder
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: instagram
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip install --quiet pillow || pip install --quiet --break-system-packages pillow
+      - name: Hent innlegg
+        env: { INSTAGRAM_TOKEN: "${{ secrets.INSTAGRAM_TOKEN }}" }
+        run: python3 scripts/hent-instagram.py
+      - name: Oppdater siden
+        run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          mkdir -p src/wp-content/uploads/instagram
+          git add -A src/_data/instagram.json src/wp-content/uploads/instagram
+          [ -f scripts/instagram-nokkel.enc ] && git add scripts/instagram-nokkel.enc
+          git diff --cached --quiet && exit 0
+          git commit -m "Instagram: oppdatert karusell"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done; exit 1
