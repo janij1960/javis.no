@@ -1,0 +1,267 @@
+knesset|Knesset|Knesset i Jerusalem|israel politikk regjering valg
+israel-hoyesterett|Supreme Court of Israel|Israels høyesterett|israel rett domstol
+jerusalem-gamlebyen|Old City of Jerusalem|Gamlebyen i Jerusalem|israel jerusalem
+vestmuren|Western Wall|Vestmuren i Jerusalem|israel jøder religion
+tempelhoyden|Temple Mount|Tempelhøyden i Jerusalem|israel jerusalem islam
+klippedomen|Dome of the Rock|Klippedomen i Jerusalem|jerusalem islam
+statsministerkontor-israel|Kiryat HaMemshala|Regjeringskvartalet i Jerusalem|israel regjering statsminister
+tel-aviv|Tel Aviv|Tel Aviv|israel by økonomi
+tel-aviv-hakirya|HaKirya|HaKirya, forsvarskvartalet i Tel Aviv|israel forsvar idf
+azrieli|Azrieli Center|Azrieli-senteret i Tel Aviv|israel by økonomi
+ben-gurion|Ben Gurion Airport|Ben Gurion-flyplassen|israel fly reise
+el-al|El Al|Fly fra El Al|israel fly reise
+f35-adir|Lockheed Martin F-35 Lightning II Israeli procurement|Israelsk F-35|israel flyvåpen angrep
+f16i|General Dynamics F-16 Fighting Falcon|F-16-kampfly|flyvåpen angrep
+israel-flyvapen|Israeli Air Force|Israels flyvåpen|israel flyvåpen
+merkava|Merkava|Israelsk Merkava-stridsvogn|israel hær krig
+namer|Namer|Israelsk pansret personellkjøretøy|israel hær
+iron-dome|Iron Dome|Israels luftvernsystem Iron Dome|israel luftvern raketter
+arrow|Arrow (missile family)|Israels Arrow-luftvern|israel luftvern raketter iran
+israel-marine|Israeli Navy|Israels marine|israel marine
+israel-politi|Israel Police|Israelsk politi|israel politi opptøyer
+metula|Metula|Metula ved grensen mot Libanon|israel libanon grense nord
+kiryat-shmona|Kiryat Shmona|Kiryat Shmona i Nord-Israel|israel nord libanon
+hermon|Mount Hermon|Hermon-fjellet|israel syria libanon golan
+golan|Golan Heights|Golanhøydene|israel syria
+haifa|Haifa|Haifa|israel by havn
+haifa-havn|Port of Haifa|Havnen i Haifa|israel havn handel
+ashdod|Port of Ashdod|Havnen i Ashdod|israel havn handel
+eilat|Eilat|Eilat ved Rødehavet|israel rødehavet
+sderot|Sderot|Sderot ved Gazastripen|israel gaza sør
+negev|Negev|Negev-ørkenen|israel ørken
+dimona|Shimon Peres Negev Nuclear Research Center|Atomsenteret ved Dimona|israel atom
+yad-vashem|Yad Vashem|Yad Vashem i Jerusalem|jøder holocaust
+hebron|Hebron|Hebron|vestbredden palestinere
+ramallah|Ramallah|Ramallah|vestbredden palestinske selvstyremyndigheter plo
+nablus|Nablus|Nablus|vestbredden palestinere
+jenin|Jenin|Jenin|vestbredden palestinere
+maale-adumim|Ma'ale Adumim|Bosetningen Ma'ale Adumim|bosetning vestbredden judea samaria
+ariel|Ariel (city)|Bosetningen Ariel|bosetning vestbredden samaria
+mur-vestbredden|West Bank barrier|Sperremuren ved Vestbredden|vestbredden grense
+gaza-by|Gaza City|Gaza by|gaza hamas
+rafah|Rafah Border Crossing|Grenseovergangen i Rafah|gaza egypt grense
+gaza-grense|Gaza–Israel barrier|Grensegjerdet ved Gaza|gaza israel grense
+beirut|Beirut|Beirut|libanon hizbollah
+tripoli-libanon|Tripoli, Lebanon|Tripoli i Libanon|libanon nord
+tyros|Tyre, Lebanon|Tyr i Sør-Libanon|libanon sør
+nabatieh|Nabatieh|Nabatieh i Sør-Libanon|libanon sør hizbollah
+litani|Litani River|Litani-elva i Libanon|libanon sør
+baalbek|Baalbek|Baalbek i Libanon|libanon bekaa
+unifil|United Nations Interim Force in Lebanon|FN-styrken UNIFIL i Libanon|libanon fn
+libanon-parlament|Parliament of Lebanon|Parlamentet i Beirut|libanon politikk
+damaskus|Damascus|Damaskus|syria
+umayyad|Umayyad Mosque|Umayyademoskeen i Damaskus|syria islam
+quneitra|Quneitra|Quneitra i Syria|syria golan
+teheran|Tehran|Teheran|iran regime
+azadi|Azadi Tower|Azadi-tårnet i Teheran|iran regime
+milad|Milad Tower|Milad-tårnet i Teheran|iran
+iran-parlament|Islamic Consultative Assembly|Irans parlament|iran politikk
+bushehr|Bushehr Nuclear Power Plant|Atomkraftverket i Bushehr|iran atom
+natanz|Natanz|Natanz i Iran|iran atom
+isfahan|Isfahan|Isfahan i Iran|iran
+qom|Qom|Den hellige byen Qom i Iran|iran islam
+bandar-abbas|Bandar Abbas|Bandar Abbas i Iran|iran hormuz havn
+kharg|Kharg Island|Kharg-øya i Iran|iran olje
+hormuz|Strait of Hormuz|Hormuzstredet|iran hormuz sjøfart olje
+mahan-air|Mahan Air|Fly fra Mahan Air|iran fly
+tankskip|Oil tanker|Oljetanker|olje sjøfart
+containerskip|Container ship|Containerskip|handel sjøfart
+suez|Suez Canal|Suezkanalen|egypt sjøfart rødehavet
+bab|Bab-el-Mandeb|Bab al-Mandab-stredet|jemen sjøfart rødehavet houthi
+sanaa|Sanaa|Sana i Jemen|jemen houthi
+hodeidah|Al Hudaydah|Havnebyen Hodeida i Jemen|jemen houthi havn
+abu-dhabi|Abu Dhabi|Abu Dhabi|emiratene
+sheikh-zayed|Sheikh Zayed Grand Mosque|Sheikh Zayed-moskeen i Abu Dhabi|emiratene islam
+burj-khalifa|Burj Khalifa|Burj Khalifa i Dubai|emiratene dubai
+flydubai|Flydubai|Fly fra flydubai|emiratene fly
+riyadh|Riyadh|Riyadh|saudi-arabia
+mekka|Masjid al-Haram|Den store moskeen i Mekka|islam saudi-arabia
+doha|Doha|Doha i Qatar|qatar
+manama|Manama|Manama i Bahrain|bahrain gulfen
+kuwait|Kuwait Towers|Kuwait-tårnene|kuwait gulfen
+kairo|Cairo|Kairo|egypt
+amman|Amman|Amman i Jordan|jordan
+bagdad|Baghdad|Bagdad|irak
+ankara|Grand National Assembly of Turkey|Tyrkias nasjonalforsamling|tyrkia politikk
+hagia-sofia|Hagia Sophia|Hagia Sofia i Istanbul|tyrkia islam
+rabat|Rabat|Rabat i Marokko|marokko
+nikosia|Nicosia|Nikosia på Kypros|kypros
+kabul|Kabul|Kabul|afghanistan taliban
+islamabad|Faisal Mosque|Faisal-moskeen i Islamabad|pakistan islam
+hvite-hus|White House|Det hvite hus|usa president
+ovale-kontor|Oval Office|Det ovale kontor|usa president
+kongressen|United States Capitol|Kongressbygningen i Washington|usa kongressen politikk
+hus-sal|Chamber of the United States House of Representatives|Representantenes hus|usa kongressen
+hoyesterett-us|United States Supreme Court Building|USAs høyesterett|usa rett høyesterett
+ankedomstol-dc|E. Barrett Prettyman United States Courthouse|Føderal domstol i Washington|usa rett ankedomstol
+pentagon|The Pentagon|Pentagon|usa forsvar
+utenriksdep|Harry S Truman Building|USAs utenriksdepartement|usa diplomati
+justisdep|Robert F. Kennedy Department of Justice Building|USAs justisdepartement|usa rett etterforskning
+fbi|J. Edgar Hoover Building|FBIs hovedkvarter|usa politi etterforskning
+cia|George Bush Center for Intelligence|CIAs hovedkvarter|usa etterretning
+finansdep|Treasury Building (Washington, D.C.)|USAs finansdepartement|usa økonomi sanksjoner
+fed|Eccles Building|USAs sentralbank|usa økonomi rente
+air-force-one|Air Force One|Air Force One|usa president reise
+mar-a-lago|Mar-a-Lago|Mar-a-Lago i Florida|usa trump
+usa-flagg|Flag of the United States|Det amerikanske flagget|usa
+washington-monument|Washington Monument|Washington-monumentet|usa washington
+lincoln-memorial|Lincoln Memorial|Lincoln-minnesmerket|usa historie
+frihetsgudinnen|Statue of Liberty|Frihetsgudinnen|usa innvandring frihet
+new-york|Manhattan|Manhattan i New York|usa new york
+nyc-radhus|New York City Hall|Rådhuset i New York|usa new york politikk
+nypd|New York City Police Department|Politiet i New York|usa new york politi
+nyc-metro|New York City Subway|T-banen i New York|usa new york kriminalitet
+times-square|Times Square|Times Square i New York|usa new york
+los-angeles|Los Angeles City Hall|Rådhuset i Los Angeles|usa california
+chicago|Chicago|Chicago|usa by
+california|California State Capitol|Delstatsforsamlingen i California|usa california politikk
+texas|Texas State Capitol|Delstatsforsamlingen i Texas|usa texas politikk
+florida|Florida State Capitol|Delstatsforsamlingen i Florida|usa florida politikk
+massachusetts|Massachusetts State House|Delstatsforsamlingen i Massachusetts|usa boston politikk
+minnesota|Minnesota State Capitol|Delstatsforsamlingen i Minnesota|usa minnesota politikk
+new-york-stat|New York State Capitol|Delstatsforsamlingen i New York|usa new york politikk
+virginia|Virginia State Capitol|Delstatsforsamlingen i Virginia|usa virginia politikk
+pennsylvania|Pennsylvania State Capitol|Delstatsforsamlingen i Pennsylvania|usa pennsylvania politikk
+michigan|Michigan State Capitol|Delstatsforsamlingen i Michigan|usa michigan politikk
+georgia-us|Georgia State Capitol|Delstatsforsamlingen i Georgia, USA|usa georgia politikk
+grensemur|Mexico–United States border wall|Grensemuren mellom USA og Mexico|usa innvandring grense
+grense-usa|Mexico–United States border|Grensen mellom USA og Mexico|usa innvandring grense
+tollkontroll|U.S. Customs and Border Protection|Amerikansk grensekontroll|usa toll grense
+politibil|Police car|Politibil|politi kriminalitet
+rettssal|Courtroom|Rettssal|rett domstol
+dommerklubbe|Gavel|Dommerklubbe|rett dom
+justitia|Lady Justice|Justitia, symbolet på rettferdighet|rett dom
+fengsel|Prison cell|Fengselscelle|fengsel kriminalitet
+stemmeurne|Ballot box|Stemmeurne|valg
+stemmelokale|Polling place|Stemmelokale|valg usa
+grunnloven-us|Constitution of the United States|USAs grunnlov|usa grunnlov ytringsfrihet
+harvard|Harvard University|Harvard-universitetet|universitet usa
+columbia|Low Memorial Library|Columbia-universitetet i New York|universitet usa antisemittisme
+yale|Yale University|Yale-universitetet|universitet usa
+klasserom|Classroom|Klasserom|skole barn utdanning
+skolebuss|School bus|Skolebuss|skole barn usa
+bibliotek|Library|Bibliotek|bøker kultur utdanning
+ar15|AR-15–style rifle|AR-15-rifle|våpen usa
+carrier|USS Gerald R. Ford|Hangarskipet USS Gerald R. Ford|usa marine forsvar
+destroyer|Arleigh Burke-class destroyer|Amerikansk destroyer|usa marine forsvar
+tomahawk|Tomahawk missile|Tomahawk-missil|usa angrep missil
+f35|Lockheed Martin F-35 Lightning II|F-35-kampfly|usa flyvåpen angrep
+b2|Northrop B-2 Spirit|B-2-bombefly|usa flyvåpen angrep
+reaper|General Atomics MQ-9 Reaper|Militær drone|drone angrep
+shahed|HESA Shahed 136|Iransk Shahed-drone|drone iran
+patriot|MIM-104 Patriot|Patriot-luftvern|luftvern raketter
+ubat|Virginia-class submarine|Atomubåt|usa marine ubåt
+havanna|Havana|Havanna|cuba
+kapitol-havanna|El Capitolio|El Capitolio i Havanna|cuba politikk
+morro|Morro Castle (Havana)|Festningen El Morro i Havanna|cuba havn
+havanna-havn|Havana Harbor|Havnen i Havanna|cuba havn verft
+malecon|Malecón, Havana|Malecón i Havanna|cuba
+revolusjonsplassen|Plaza de la Revolución|Revolusjonsplassen i Havanna|cuba regime kommunisme
+guantanamo|Guantanamo Bay Naval Base|Guantánamo-basen|cuba usa marine
+caracas|Caracas|Caracas i Venezuela|venezuela
+mexico-by|National Palace (Mexico)|Nasjonalpalasset i Mexico by|mexico
+ottawa|Parliament Hill|Parlamentet i Ottawa|canada politikk
+panama|Panama Canal|Panamakanalen|panama sjøfart
+buenos-aires|Casa Rosada|Casa Rosada i Buenos Aires|argentina
+westminster|Palace of Westminster|Parlamentet i London|storbritannia politikk
+overhuset|House of Lords|Overhuset i London|storbritannia overhuset
+underhuset|House of Commons of the United Kingdom|Underhuset i London|storbritannia underhuset
+downing|10 Downing Street|10 Downing Street|storbritannia statsminister
+tower-bridge|Tower Bridge|Tower Bridge i London|storbritannia london
+buckingham|Buckingham Palace|Buckingham Palace|storbritannia kongehus
+politi-london|Metropolitan Police|Politiet i London|storbritannia politi
+eiffel|Eiffel Tower|Eiffeltårnet i Paris|frankrike paris
+elysee|Élysée Palace|Élyséepalasset i Paris|frankrike president
+notre-dame|Notre-Dame de Paris|Notre-Dame i Paris|frankrike kirke kristendom
+assemblee|Palais Bourbon|Nasjonalforsamlingen i Paris|frankrike politikk
+omaha|Omaha Beach|Omaha Beach i Normandie|frankrike krig d-dagen historie
+riksdag-berlin|Reichstag building|Riksdagsbygningen i Berlin|tyskland politikk
+brandenburg|Brandenburg Gate|Brandenburger Tor i Berlin|tyskland berlin
+berlaymont|Berlaymont building|EU-kommisjonen i Brussel|eu europa
+eu-parlament|Seat of the European Parliament in Strasbourg|EU-parlamentet i Strasbourg|eu europa
+ecb|Seat of the European Central Bank|Den europeiske sentralbanken i Frankfurt|eu euro økonomi
+eurosedler|Euro banknotes|Eurosedler|euro økonomi eu
+binnenhof|Binnenhof|Binnenhof i Haag|nederland politikk
+icc|International Criminal Court|Den internasjonale straffedomstolen i Haag|icc rett
+icj|Peace Palace|Fredspalasset i Haag|icj rett
+fn-hk|Headquarters of the United Nations|FNs hovedkvarter i New York|fn
+fn-sikkerhetsrad|United Nations Security Council|FNs sikkerhetsråd|fn
+nato|NATO headquarters|NATOs hovedkvarter i Brussel|nato forsvar
+peterskirken|St. Peter's Basilica|Peterskirken i Roma|kristendom paven vatikanet
+roma|Colosseum|Colosseum i Roma|italia historie
+akropolis|Acropolis of Athens|Akropolis i Athen|hellas historie vesten
+wien|Hofburg|Hofburg i Wien|østerrike
+budapest|Hungarian Parliament Building|Parlamentet i Budapest|ungarn politikk
+warszawa|Royal Castle, Warsaw|Slottet i Warszawa|polen
+krakow|Wawel Castle|Wawel-slottet i Krakow|polen
+auschwitz|Auschwitz concentration camp|Auschwitz|jøder holocaust
+madrid|Congress of Deputies|Parlamentet i Madrid|spania politikk
+stockholm|Parliament House, Stockholm|Riksdagen i Stockholm|sverige politikk
+christiansborg|Christiansborg Palace|Christiansborg i København|danmark politikk
+stortinget|Parliament of Norway Building|Stortinget i Oslo|norge politikk
+nuuk|Nuuk|Nuuk på Grønland|grønland
+kyiv|Maidan Nezalezhnosti|Uavhengighetsplassen i Kyiv|ukraina krig
+kreml|Moscow Kremlin|Kreml i Moskva|russland
+den-himmelske-freds-plass|Tiananmen|Den himmelske freds port i Beijing|kina
+taipei|Taipei 101|Taipei 101 på Taiwan|taiwan kina
+seoul|National Assembly Building (South Korea)|Nasjonalforsamlingen i Seoul|sør-korea
+tokyo|National Diet Building|Parlamentet i Tokyo|japan
+new-delhi|India Gate|India Gate i New Delhi|india
+phuket|Phuket International Airport|Flyplassen i Phuket|thailand fly reise
+bangkok|Grand Palace|Det store palasset i Bangkok|thailand
+abuja|National Church of Nigeria|Nasjonalkirken i Abuja|nigeria kristne forfølgelse
+sydney|Sydney Opera House|Operahuset i Sydney|australia
+bibel|Bible|Bibel|kristendom tro
+gutenberg|Gutenberg Bible|Gutenbergbibelen|kristendom historie bøker
+kirkebenker|Pew|Kirkebenker|kristendom kirke
+kors|Christian cross|Kors|kristendom tro
+fodselskirken|Church of the Nativity|Fødselskirken i Betlehem|kristendom betlehem jul
+gravkirken|Church of the Holy Sepulchre|Gravkirken i Jerusalem|kristendom jerusalem påske
+julekrybbe|Nativity scene|Julekrybbe|jul kristendom
+torah|Torah scroll|Torarull|jøder tro
+menora|Menorah (Hanukkah)|Hanukkalysestake|jøder hanukka
+synagoge|Synagogue|Synagoge|jøder antisemittisme
+koran|Quran|Koranen|islam
+minaret|Minaret|Minaret|islam europa
+moske-europa|East London Mosque|Moské i Øst-London|islam europa storbritannia
+smarttelefon|Smartphone|Smarttelefoner|teknologi mobil sosiale medier
+iphone|iPhone|iPhone|teknologi apple mobil
+apple|Apple Park|Apples hovedkvarter i California|teknologi apple
+meta|Meta Platforms|Metas hovedkvarter i California|teknologi sosiale medier facebook
+google|Googleplex|Googles hovedkvarter i California|teknologi google
+datasenter|Data center|Datasenter|teknologi ki
+databrikke|Integrated circuit|Databrikke|teknologi økonomi
+tastatur|Computer keyboard|Tastatur|teknologi datakriminalitet
+aviser|Newspaper|Aviser|medier presse
+mikrofon|Microphone|Mikrofon|medier ytringsfrihet
+tv-studio|Television studio|TV-studio|medier presse
+nyse|New York Stock Exchange|Børsen i New York|økonomi børs
+dollar|United States one-hundred-dollar bill|Dollarsedler|økonomi penger usa
+gull|Gold bar|Gullbarrer|økonomi penger
+oljepumpe|Pumpjack|Oljepumpe|olje energi
+raffineri|Oil refinery|Oljeraffineri|olje energi
+bensinstasjon|Filling station|Bensinstasjon|olje priser økonomi
+atomkraft|Nuclear power plant|Atomkraftverk|energi atom
+vindkraft|Wind farm|Vindkraft|energi klima
+sykehus|Hospital|Sykehus|helse
+vaksine|Vaccine|Vaksine|helse vaksine
+cdc|Centers for Disease Control and Prevention|CDC i Atlanta|helse smitte usa
+laboratorium|Laboratory|Laboratorium|helse forskning
+ambulanse|Ambulance|Ambulanse|helse ulykke
+honning|Honey|Honning|mat
+supermarked|Supermarket|Matbutikk|priser økonomi mat
+nyfodt|Infant bed|Barneseng|barn familie abort
+lekeplass|Playground|Lekeplass|barn familie
+gifteringer|Wedding ring|Gifteringer|familie ekteskap
+bryllup|Wedding cake|Bryllupskake|familie ekteskap
+kirkegard|Arlington National Cemetery|Arlington-kirkegården|usa forsvar død
+brannbil|Fire engine|Brannbil|brann ulykke
+skogbrann|Wildfire|Skogbrann|brann klima
+orkan|Tropical cyclone|Orkan sett fra verdensrommet|vær uvær
+sno-fly|Deicing|Avising av fly|fly vinter vær
+passasjerfly|Airliner|Passasjerfly|fly reise
+flyplass|Airport terminal|Flyplass|fly reise
+jernbane|High-speed rail|Høyhastighetstog|samferdsel
+rakettoppskyting|Falcon 9|Rakettoppskyting|romfart teknologi
+manen|Moon|Månen|romfart
+kart-midtosten|Middle East|Midtøsten|midtøsten

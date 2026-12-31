@@ -1,5 +1,5 @@
 name: Bildekandidater
-on: { push: { branches: [bildekandidater], paths: [temaer.txt, hent.py] } }
+on: { push: { branches: [bildekandidater], paths: [temaer.txt, hent.py, w.txt] } }
 permissions: { contents: write }
 jobs:
   k:
