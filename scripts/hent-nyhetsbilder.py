@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Henter bildene i src/_data/nyhetsbilder.json fra Wikimedia Commons (kjøres av .github/workflows/nyhetsbilder.yml).
 
-Nye bilder legges inn med bare «id», «commons» (filnavnet, «File:…»), «tekst» og «emner». Skriptet kontrollerer at
+Nye bilder legges inn med bare «id», «tekst», «emner» og enten «commons» (filnavnet, «File:…») eller «wikipedia»
+(tittelen på en engelsk Wikipedia-artikkel om et sted, en bygning eller en ting; da brukes hovedbildet i artikkelen). Skriptet kontrollerer at
 lisensen er fri, lagrer et lite bilde i src/wp-content/uploads/nyheter/<id>.webp og fyller ut fotograf, lisens og side.
 Bilder som ikke kan brukes, får feltet «feil» og vises aldri på siden."""
 import io, json, pathlib, re, time, urllib.parse, urllib.request
@@ -24,9 +25,14 @@ def main():
     data = json.loads(FIL.read_text("utf8")); MAPPE.mkdir(parents=True, exist_ok=True)
     for b in data["bilder"]:
         ut = MAPPE / f"{b['id']}.webp"
-        if ut.exists() or b.get("feil") or not b.get("commons"): continue
+        if ut.exists() or b.get("feil") or not (b.get("commons") or b.get("wikipedia")): continue
         if not re.fullmatch(r"[a-z0-9-]+", b["id"]): b["feil"] = "ugyldig id"; continue
         try:
+            if not b.get("commons"):
+                q = urllib.parse.urlencode(dict(action="query", format="json", titles=b["wikipedia"], redirects=1, prop="pageimages", piprop="name"))
+                s = next(iter(json.loads(hent("https://en.wikipedia.org/w/api.php?" + q))["query"]["pages"].values()))
+                if not s.get("pageimage"): b["feil"] = "artikkelen har ikke noe bilde"; continue
+                b["commons"] = "File:" + s["pageimage"].replace("_", " ")
             q = urllib.parse.urlencode(dict(action="query", format="json", titles=b["commons"], redirects=1, prop="imageinfo",
                 iiprop="url|extmetadata|mime", iiurlwidth=960, iiextmetadatafilter="LicenseShortName|Artist"))
             side = next(iter(json.loads(hent("https://commons.wikimedia.org/w/api.php?" + q))["query"]["pages"].values()))

@@ -20,18 +20,16 @@
 .nk-jns strong{font-size:30px;font-weight:700;letter-spacing:.04em}
 .nk-jns span{margin-top:4px;font-size:11px}
 @media (min-width:1745px){
-/* egen spalte til høyre, nøyaktig like høy som de fire første sakene (--nk-h settes nederst i filen) */
+/* egen spalte til høyre, halvparten så høy som de fire første sakene (--nk-h settes nederst i filen) */
 .nk-rad{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:8px;align-items:start;margin-right:-294px}
 .nk-rad .nr2-kort{min-height:310px;box-sizing:border-box}
-.nk{flex-direction:column;height:var(--nk-h,640px);gap:26px;padding:26px 24px 28px;text-align:center}
-.nk-tekst{font-size:29px;line-height:1.3}
-.nk-tekst::after{content:"";display:block;width:44px;margin:22px auto 0;border-top:2px solid #c29a45}
+.nk{flex-direction:column;height:max(var(--nk-h,420px),390px);gap:14px;padding:18px 26px;text-align:center}
+.nk-tekst{font-size:20px;line-height:1.35}
+.nk-tekst::after{content:"";display:block;width:44px;margin:12px auto 0;border-top:2px solid #c29a45}
 .nk-logoer{flex:1;flex-direction:column;justify-content:space-between;width:100%}
 .nk-logoer li{justify-content:center;width:100%}
-.nk-logoer img{max-width:236px}
-.nk-logoer .nk-fox{width:96px}
-.nk-jns strong{font-size:46px}
-.nk-jns span{font-size:16px}
+.nk-logoer img{max-width:184px}
+.nk-logoer .nk-fox{width:52px}
 }
 /* luft ned til Menighetsforståelse */
 @media (min-width:1025px){.nk-rad{margin-bottom:15px}}
@@ -59,7 +57,7 @@
   if (!rute || !boks || !window.ResizeObserver) return;
   function maal() {
     var k = rute.querySelectorAll(".nr2-kort"), siste = k[Math.min(k.length, 4) - 1];
-    if (siste) boks.style.setProperty("--nk-h", Math.round(siste.getBoundingClientRect().bottom - rute.getBoundingClientRect().top) + "px");
+    if (siste) boks.style.setProperty("--nk-h", Math.round((siste.getBoundingClientRect().bottom - rute.getBoundingClientRect().top) / 2) + "px");
   }
   new ResizeObserver(maal).observe(rute);
 })();

@@ -1,5 +1,5 @@
 {
- "_forklaring": "Bildearkiv til nyhetsrapporten. Nytt bilde: legg til id (små bokstaver a-z, tall og bindestrek), commons (filnavnet på Wikimedia Commons, «File:…»), tekst (hva bildet faktisk viser) og emner (søkeord). Resten fylles ut og bildet hentes automatisk (scripts/hent-nyhetsbilder.py).",
+ "_forklaring": "Bildearkiv til nyhetsrapporten. Nytt bilde: legg til id (små bokstaver a-z, tall og bindestrek), commons (filnavnet på Wikimedia Commons, «File:…») eller wikipedia (tittelen på en engelsk Wikipedia-artikkel; hovedbildet brukes), tekst (hva bildet faktisk viser) og emner (søkeord). Resten fylles ut og bildet hentes automatisk (scripts/hent-nyhetsbilder.py).",
  "bilder": [
   {
    "id": "knesset",
@@ -2467,6 +2467,24 @@
    "fotograf": "U.S. Customs and Border Protection",
    "lisens": "Public domain",
    "side": "https://commons.wikimedia.org/wiki/File:CBP_Seizes_Traveling_Garden_-_Prohibited_Plants_Found_in_Passenger%27s_Luggage_at_Dallas_Airport_(32523350480).jpg"
+  },
+  {
+   "id": "golan",
+   "wikipedia": "Lake Ram",
+   "tekst": "Ram-sjøen på Golanhøydene",
+   "emner": "israel syria golan"
+  },
+  {
+   "id": "hodeida",
+   "wikipedia": "Port of Hodeidah",
+   "tekst": "Havnen i Hodeida i Jemen",
+   "emner": "jemen houthi havn"
+  },
+  {
+   "id": "nigeria-abuja",
+   "wikipedia": "Aso Rock",
+   "tekst": "Aso Rock ved Abuja i Nigeria",
+   "emner": "nigeria"
   }
  ]
 }
