@@ -2472,19 +2472,28 @@
    "id": "golan",
    "wikipedia": "Lake Ram",
    "tekst": "Ram-sjøen på Golanhøydene",
-   "emner": "israel syria golan"
+   "emner": "israel syria golan",
+   "commons": "File:Brechat ram mt hermon.JPG",
+   "fotograf": "R. Ertov. Uploaded by his friend Asaf (אסף צ. העלה. ר. הרטוב יצר)",
+   "lisens": "CC BY-SA 3.0",
+   "side": "https://commons.wikimedia.org/wiki/File:Brechat_ram_mt_hermon.JPG"
   },
   {
    "id": "hodeida",
    "wikipedia": "Port of Hodeidah",
    "tekst": "Havnen i Hodeida i Jemen",
-   "emner": "jemen houthi havn"
+   "emner": "jemen houthi havn",
+   "feil": "artikkelen har ikke noe bilde"
   },
   {
    "id": "nigeria-abuja",
    "wikipedia": "Aso Rock",
    "tekst": "Aso Rock ved Abuja i Nigeria",
-   "emner": "nigeria"
+   "emner": "nigeria",
+   "commons": "File:Aso Rock as seen from the IBB golf course in Abuja, Nigeria.jpg",
+   "fotograf": "Mark Fischer",
+   "lisens": "CC BY-SA 2.0",
+   "side": "https://commons.wikimedia.org/wiki/File:Aso_Rock_as_seen_from_the_IBB_golf_course_in_Abuja,_Nigeria.jpg"
   }
  ]
 }
