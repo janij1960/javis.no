@@ -1,0 +1,167 @@
+knesset|Knesset building Jerusalem
+israel-hoyesterett|Supreme Court of Israel building
+jerusalem|Jerusalem Old City skyline
+vestmuren|Western Wall plaza
+tempelhoyden|Temple Mount aerial Dome of the Rock
+tel-aviv|Tel Aviv skyline
+ben-gurion|Ben Gurion Airport terminal
+el-al|El Al Boeing 787
+iaf-f35|Israeli Air Force F-35I Adir
+iaf-f16|Israeli Air Force F-16I
+merkava|Merkava Mark IV tank
+iron-dome|Iron Dome launcher
+idf|Israel Defense Forces vehicle border
+israel-flagg|Flag of Israel waving
+israel-libanon|Israel Lebanon border fence Metula
+sor-libanon|South Lebanon hills village
+beirut|Beirut skyline
+libanon-flagg|Flag of Lebanon
+tripoli-libanon|Tripoli Lebanon citadel port
+unifil|UNIFIL vehicle Lebanon
+golan|Golan Heights landscape Hermon
+syria-damaskus|Damascus panorama
+gaza|Gaza City skyline
+gaza-grense|Gaza Israel border fence
+vestbredden|West Bank landscape hills Samaria
+hebron|Hebron city
+ramallah|Ramallah city
+bosetning|Israeli settlement Judea Samaria houses
+haifa|Haifa port
+eilat|Eilat Red Sea port
+yad-vashem|Yad Vashem Hall of Names
+synagoge|Synagogue interior Europe
+menora|Hanukkah menorah public
+israel-politi|Israel Police car
+israel-hav|Israeli Navy Sa'ar corvette
+teheran|Tehran skyline Milad Tower
+iran-flagg|Flag of Iran
+azadi|Azadi Tower Tehran
+isfahan|Isfahan nuclear OR Natanz facility
+bushehr|Bushehr nuclear power plant
+iran-majlis|Iranian parliament building Baharestan
+hormuz|Strait of Hormuz satellite
+tankskip|Oil tanker at sea
+containerskip|Container ship at sea
+hangarskip|US Navy aircraft carrier underway
+destroyer|Arleigh Burke destroyer underway
+tomahawk|Tomahawk missile launch destroyer
+kampfly-us|F-35 Lightning II flight
+b2|B-2 Spirit bomber flight
+drone|MQ-9 Reaper flight
+houthi-jemen|Sanaa old city
+rodehavet|Suez Canal ship
+emiratene|Abu Dhabi skyline
+dubai|Dubai skyline
+flydubai|flydubai Boeing 737
+saudi|Riyadh skyline
+qatar|Doha skyline
+bahrain|Manama skyline
+kuwait|Kuwait City skyline
+egypt|Cairo skyline Nile
+jordan|Amman city
+irak|Baghdad skyline
+tyrkia|Istanbul Bosphorus
+ankara|Grand National Assembly of Turkey building
+marokko|Rabat Morocco city
+kypros|Nicosia Cyprus
+hvite-hus|White House north facade
+kongressen|United States Capitol west front
+senatet|United States Capitol dome night
+hoyesterett-us|United States Supreme Court building facade
+pentagon|The Pentagon aerial
+utenriksdep|Harry S Truman Building State Department
+justisdep|Robert F. Kennedy Department of Justice Building
+fbi|J. Edgar Hoover Building
+finansdep|Treasury Building Washington
+fed|Federal Reserve Eccles Building
+usa-flagg|Flag of the United States waving
+air-force-one|Air Force One flight
+mar-a-lago|Mar-a-Lago aerial
+new-york|New York City Manhattan skyline
+nyc-radhus|New York City Hall building
+new-york-politi|NYPD police car
+los-angeles|Los Angeles downtown skyline
+chicago|Chicago skyline
+washington|Washington Monument National Mall
+texas|Texas State Capitol
+florida|Florida State Capitol
+california|California State Capitol
+boston|Massachusetts State House
+minnesota|Minnesota State Capitol
+grense-mexico|Mexico United States border wall
+grensepoliti|Customs and Border Protection vehicle
+deportasjon|ICE Air deportation airplane
+politi-us|Police car lights United States
+rettssal|Courtroom empty United States
+fengsel|Prison fence razor wire
+valg-us|Voting booths United States polling place
+stemmeseddel|Ballot box election
+skole-us|American school classroom empty
+universitet|Harvard University yard
+columbia|Columbia University Low Library
+vapen|AR-15 rifle
+sykehus|Hospital corridor
+vaksine|Vaccine vials syringe
+mikroskop|Laboratory microscope
+cdc|CDC headquarters Atlanta
+kirke-us|White church New England
+kirke-interior|Church interior pews
+bibel|Open Bible
+kors|Cross sunset hill
+betlehem|Church of the Nativity Bethlehem
+vatikanet|St. Peter's Basilica Vatican
+moske|Mosque minaret Europe
+koran|Quran book open
+london-parlament|Palace of Westminster Thames
+overhuset|House of Lords chamber
+downing|10 Downing Street door
+london|London skyline
+paris|Paris Eiffel Tower panorama
+elysee|Elysee Palace courtyard
+berlin|Reichstag building Berlin
+brussel|Berlaymont building European Commission
+strasbourg|European Parliament Strasbourg building
+euro-sedler|Euro banknotes
+ecb|European Central Bank Frankfurt building
+den-haag|Binnenhof The Hague
+icc|International Criminal Court building The Hague
+fn-new-york|United Nations headquarters New York
+fn-sikkerhetsrad|United Nations Security Council chamber
+nato|NATO headquarters Brussels
+stockholm|Riksdag Stockholm
+kobenhavn|Christiansborg Copenhagen
+oslo|Stortinget Oslo
+kyiv|Kyiv Independence Square
+kreml|Moscow Kremlin river
+beijing|Tiananmen Gate Beijing
+taiwan|Taipei skyline
+havanna|Havana El Morro castle
+havanna-havn|Havana cityscape Malecon
+cuba-kapitol|El Capitolio Havana
+guantanamo|Guantanamo Bay Naval Base
+venezuela|Caracas skyline
+mexico|Mexico City skyline
+canada|Parliament Hill Ottawa
+india|New Delhi parliament India Gate
+pakistan|Islamabad Pakistan
+nigeria|Abuja Nigeria church OR city
+afghanistan|Kabul city
+smarttelefon|Smartphone in hand app screen
+datasenter|Data center server racks
+cyber|Computer keyboard code screen
+sosiale-medier|Meta headquarters Menlo Park sign
+aviser|Newspapers stack
+borsen|New York Stock Exchange facade
+dollar|US dollar banknotes
+oljepumpe|Oil pump jack
+bensinpris|Gas station price sign
+brann|Fire engine United States
+storm|Hurricane satellite
+fly-sno|Airplane snow airport deicing
+metro-nyc|New York City Subway station platform
+klima|Wind turbines field
+familie|Playground empty swing
+abort|Baby feet newborn
+regnbue|Rainbow flag building
+demonstrasjon|Protest crowd signs street
+tel-aviv-demo|Tel Aviv protest Kaplan flags
