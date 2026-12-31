@@ -4,14 +4,15 @@
 .jm-rad{display:flex;gap:6px;align-items:stretch}
 .jm-utenfor .jm-rad{gap:var(--jm-avstand,8px)}
 .jm-rad .jm-grid{flex:1 1 auto;min-width:0}
-.jm-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:16/9.1}
+.jm-grid{display:grid;grid-template-columns:56fr 25fr 19fr;grid-template-rows:44fr 15fr 41fr;grid-template-areas:"a c c" "a d e" "b d e";gap:6px;aspect-ratio:16/9.6}
 .jm-status{grid-column:1 / -1;padding:1em 0;opacity:.7}
 .jm-tile{position:relative;overflow:hidden;display:block;background:#333;text-decoration:none}
-.jm-tile.stor{grid-row:span 2}
-.jm-lag{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;background:#444 center/cover no-repeat;transition:opacity 1.2s ease-in-out}
+.jm-tile.siste{grid-area:a}.jm-tile.dagens{grid-area:b}.jm-tile.h1{grid-area:c}.jm-tile.h2{grid-area:d}.jm-tile.h3{grid-area:e}.jm-tile.h4{display:none}
+.jm-merke{position:absolute;top:10px;left:10px;z-index:2;padding:5px 10px;background:#c8a44d;color:#1b2a44;font:600 12px/1.2 Jost,sans-serif;letter-spacing:.04em;pointer-events:none}
+.jm-lag{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;background:#444 center 25%/cover no-repeat;transition:opacity 1.2s ease-in-out}
 .jm-lag.aktiv{opacity:1}
 .jm-lag h3{position:absolute;left:0;right:0;bottom:0;margin:0;padding:2.5em .8em .7em;color:#fff;font-size:1em;line-height:1.25;background:linear-gradient(transparent,rgba(0,0,0,.8))}
-.jm-tile.stor h3{font-size:1.6em;padding:3em 1em 1em}
+.jm-tile.stor h3{font-size:1.4em;padding:3em 1em .9em}
 .jm-lenke{position:absolute;top:0;right:0;bottom:0;left:0;display:block;text-decoration:none}
 .jm-lenke:hover h3,.jm-lenke:focus h3{text-decoration:underline}
 .jm-lenke:focus-visible{outline:3px solid #E0B65E;outline-offset:-3px}
@@ -34,19 +35,25 @@
 .jm-boktekst{color:#3d4f51;font-size:.95em}
 .jm-bokknapp{display:inline-block;padding:7px 16px;background:#c8a44d;color:#1b2a44;text-decoration:none;border-radius:3px;font-weight:600}
 .jm-bokknapp:hover{background:#d8b65e}
-@media (max-width:700px){.jm-rad{flex-direction:column}.jm-bok{flex:none}.jm-boklenke{flex:none;max-width:260px}.jm-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;aspect-ratio:auto}.jm-tile{aspect-ratio:4/3}.jm-tile.stor{grid-row:auto;grid-column:span 2;aspect-ratio:16/10}.jm-tile.stor h3{font-size:1.3em}}
+/* PC: ulike ruter og overskrifter, som på en avisforside */
+@media (min-width:701px){.jm-tile.siste h3{font-size:1.95em;line-height:1.15}.jm-tile.dagens h3{font-size:1.35em}.jm-tile.h1 h3{font-size:1.25em}.jm-tile.h2 h3{font-size:1.1em}.jm-tile.h3 h3{font-size:.95em}}
+@media (min-width:701px) and (max-width:1100px){.jm-grid{grid-template-columns:1fr 1fr;grid-template-rows:40fr 32fr 28fr;grid-template-areas:"a a" "b c" "d e"}.jm-rad .jm-grid{aspect-ratio:1/1}.jm-tile h3,.jm-tile.dagens h3,.jm-tile.h1 h3,.jm-tile.h2 h3,.jm-tile.h3 h3{font-size:1em}.jm-tile.siste h3{font-size:1.5em}}
+@media (max-width:700px){.jm-rad{flex-direction:column}.jm-bok{flex:none}.jm-boklenke{flex:none;max-width:260px}.jm-grid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-template-areas:"a a" "b b" "c d" "e f";aspect-ratio:auto}.jm-tile{aspect-ratio:1/1}.jm-tile.h4{display:block;grid-area:f}.jm-lag h3{font-size:.95em}.jm-tile.stor{aspect-ratio:16/10}.jm-tile.stor h3{font-size:1.3em}}
 @media (prefers-reduced-motion:reduce){.jm-lag{transition:none}.jm-omslag{transition:none}}
 </style>
 <script>
 (function(){
-  var ANTALL=20, FELTER=5, INTERVALL=5000, FORSINKELSE=120, MAKSBREDDE=0;
+  // Felt 0: de 10 siste sakene, én om gangen. Felt 1: dagens sak om ledelse. Felt 2–5: de neste sakene, som skiftes samtidig (tre på PC og nettbrett, fire på mobil).
+  var SISTE=10, HOYRE=18, FELTER=6, INTERVALL_SISTE=7000, INTERVALL_HOYRE=12000, MAKSBREDDE=0;
+  var DAGENS_KATEGORIER=[77,82,83,78]; // ledelse, lederutvikling, organisering, endringsledelse
+  var DAGENS_TIME=8;                   // ny sak hver dag klokka 8 norsk tid
   var UTELAT_KATEGORI_ID=123;          // kategorien «Nyheter»
   var UTELAT_KATEGORI_NAVN='nyheter';  // brukes for RSS-reserven
   var UTELAT_INNLEGG=13175;            // Nyhetsrapport-innlegget
   var BOKBILDE='';                     // valgfritt: URL til ekte forsidebilde erstatter den tegnede forsiden
   var BOKBREDDE=286;                   // bredden på sidebaren i margen (px)
   var BOKAVSTAND=8;                    // avstand mellom mosaikk og sidebar (px)
-  var CACHE_NOKKEL='jm-saker-v1';      // lagrer sakene i nettleseren for raskere visning
+  var CACHE_NOKKEL='jm-saker-v2';      // lagrer sakene i nettleseren for raskere visning
   var CACHE_MAKS=24*60*60*1000;        // bruk lagrede saker i inntil ett døgn (oppdateres i bakgrunnen)
   var AMP=String.fromCharCode(38);
   function init(){
@@ -57,7 +64,7 @@
     root.style.setProperty('--jm-bokbredde',BOKBREDDE+'px');
     root.style.setProperty('--jm-avstand',BOKAVSTAND+'px');
     var grid=root.querySelector('.jm-grid');
-    var posts=[], tiles=[], index=0, timer=null;
+    var posts=[], tiles=[], nrSiste=0, nrHoyre=0, timere=[];
     // «Lytt»-knapp på bildet for innlegg med lydfil (window.JV_LYD fylles ut i src/index.njk)
     var LYD=window.JV_LYD||{}, lyd=window.JV_MOSAIKK_LYD=new Audio(), lydSti='';
     lyd.preload='none';
@@ -128,31 +135,52 @@
       return null;
     }
     function skrivCache(liste){try{localStorage.setItem(CACHE_NOKKEL,JSON.stringify({t:Date.now(),p:liste}));}catch(e){}}
-    function vis(nyIndex,animer){
-      var n=posts.length;
-      index=((nyIndex%n)+n)%n;
-      tiles.forEach(function(tile,k){
-        var p=posts[(index+k)%n];
-        var lagene=tile.querySelectorAll('.jm-lag');
-        var aktiv=tile.querySelector('.jm-lag.aktiv');
-        var ny=aktiv===lagene[0]?lagene[1]:lagene[0];
-        ny.style.backgroundImage=p.bilde?'url("'+p.bilde+'")':'none';
-        ny.querySelector('h3').textContent=p.tittel;
-        var lenke=tile.querySelector('.jm-lenke');
-        lenke.href=p.link;
-        lenke.setAttribute('aria-label',p.tittel);
-        tile.setAttribute('data-sti',sti(p.link));
-        tile.setAttribute('data-tittel',p.tittel);
-        setTimeout(function(){
-          ny.classList.add('aktiv');
-          if(aktiv){aktiv.classList.remove('aktiv');}
-        },animer?k*FORSINKELSE:0);
-      });
+    function siste(){return posts.slice(0,SISTE);}
+    var mobil=window.matchMedia('(max-width:700px)');
+    function antall(){return mobil.matches?4:3;}
+    function hoyre(){var l=posts.slice(SISTE,SISTE+HOYRE);return l.slice(0,l.length-l.length%antall());}
+    // Hvilket «døgn» det er i Norge når døgnet begynner klokka 8
+    function dognNr(){
+      var d={};
+      new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Oslo',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'})
+        .formatToParts(new Date()).forEach(function(x){d[x.type]=+x.value;});
+      return Math.floor(Date.UTC(d.year,d.month-1,d.day)/864e5)-(d.hour<DAGENS_TIME?1:0);
+    }
+    // Tilfeldig rekkefølge som er lik for alle lesere: alle sakene vises én gang før noen kommer igjen
+    function dagens(){
+      var nye=siste().map(function(p){return p.link;});
+      var l=posts.filter(function(p){return nye.indexOf(p.link)<0?p.kat.some(function(k){return DAGENS_KATEGORIER.indexOf(k)>-1;}):false;});
+      if(!l.length){return posts[0];}
+      function tall(t){var h=2166136261;for(var i=0;i<t.length;i++){h=Math.imul(h^t.charCodeAt(i),16777619);}h^=h>>>15;h=Math.imul(h,2246822507);return (h^h>>>13)>>>0;}
+      l.sort(function(a,b){return tall(a.link)-tall(b.link);});
+      return l[dognNr()%l.length];
+    }
+    function sett(tile,p){
+      var s=sti(p.link);
+      if(tile.getAttribute('data-sti')===s){return;}
+      var lagene=tile.querySelectorAll('.jm-lag');
+      var aktiv=tile.querySelector('.jm-lag.aktiv');
+      var ny=aktiv===lagene[0]?lagene[1]:lagene[0];
+      ny.style.backgroundImage=p.bilde?'url("'+p.bilde+'")':'none';
+      ny.querySelector('h3').textContent=p.tittel;
+      var lenke=tile.querySelector('.jm-lenke');
+      lenke.href=p.link;
+      lenke.setAttribute('aria-label',p.tittel);
+      tile.setAttribute('data-sti',s);
+      tile.setAttribute('data-tittel',p.tittel);
+      ny.classList.add('aktiv');
+      if(aktiv){aktiv.classList.remove('aktiv');}
+    }
+    function vis(){
+      var a=siste(), b=hoyre();
+      sett(tiles[0],a[nrSiste%a.length]);
+      sett(tiles[1],dagens());
+      for(var k=0,n=antall();k<n;k++){if(b.length){sett(tiles[2+k],b[(nrHoyre*n+k)%b.length]);}}
       visLytt();
     }
     function forhandslastResten(){
       var last=function(){
-        posts.forEach(function(p,i){if(i>=FELTER){if(p.bilde){var img=new Image();img.src=p.bilde;}}});
+        posts.slice(0,SISTE+HOYRE).forEach(function(p){if(p.bilde){var img=new Image();img.src=p.bilde;}});
       };
       if(document.readyState==='complete'){setTimeout(last,1000);}
       else{window.addEventListener('load',function(){setTimeout(last,1000);});}
@@ -160,24 +188,28 @@
     function render(){
       grid.innerHTML='';
       tiles=[];
-      var felter=Math.min(FELTER,posts.length);
-      for(var k=0;k<felter;k++){
-        var t=el('div','jm-tile'+(k===0?' stor':'')), a=el('a','jm-lenke');
+            for(var k=0;k<FELTER;k++){
+        var t=el('div','jm-tile'+' '+['siste stor','dagens stor','h1','h2','h3','h4'][k]), a=el('a','jm-lenke');
         for(var l=0;l<2;l++){var lag=el('div','jm-lag');lag.setAttribute('aria-hidden','true');lag.appendChild(el('h3'));a.appendChild(lag);}
         var kn=el('button','jm-lytt');
         kn.type='button';kn.hidden=true;
         kn.innerHTML='<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d=""/></svg><span></span>';
         kn.addEventListener('click',function(){lytt(this.parentNode);});
         t.appendChild(a);t.appendChild(kn);
+        if(k<2){t.appendChild(el('span','jm-merke',k?'Dagens lederartikkel':'Siste saker'));}
         grid.appendChild(t);
         tiles.push(t);
       }
-      vis(0,false);
+      vis();
       forhandslastResten();
       sentrer();
     }
-    function start(){if(rolig){return;}if(spiller()){return;}if(posts.length<=FELTER){return;}stop();timer=setInterval(function(){vis(index+1,true);},INTERVALL);}
-    function stop(){if(timer){clearInterval(timer);timer=null;}}
+    function start(){
+      if(rolig){return;}if(spiller()){return;}if(!tiles.length){return;}
+      stop();
+      timere=[setInterval(function(){nrSiste++;vis();},INTERVALL_SISTE),setInterval(function(){nrHoyre++;vis();},INTERVALL_HOYRE)];
+    }
+    function stop(){timere.forEach(clearInterval);timere=[];}
     function bildeFra(p){
       var emb=p._embedded||{}, fm=emb['wp:featuredmedia'];
       if(!fm){return '';}
@@ -193,7 +225,7 @@
           if(p.categories){if(p.categories.indexOf(UTELAT_KATEGORI_ID)>-1){return false;}}
           return true;
         })
-        .map(function(p){return {link:p.link,tittel:tekst(p.title.rendered),bilde:bildeFra(p)};});
+        .map(function(p){return {link:p.link,tittel:tekst(p.title.rendered),bilde:bildeFra(p),kat:p.categories||[]};});
     }
     function felt(item,tag){var e=item.getElementsByTagName(tag)[0];return e?e.textContent:'';}
     function iUtelattKategori(item){
@@ -207,14 +239,14 @@
       var doc=new DOMParser().parseFromString(xml,'text/xml');
       var items=doc.getElementsByTagName('item'), ut=[];
       for(var i=0;i<items.length;i++){
-        if(ut.length>=ANTALL){break;}
+        if(ut.length>=SISTE+HOYRE){break;}
         var it=items[i];
         var link=felt(it,'link');
         if(iUtelattKategori(it)){continue;}
         if(link.indexOf('/nyhetsrapport')>-1){continue;}
         var html=new DOMParser().parseFromString(felt(it,'content:encoded')||felt(it,'description'),'text/html');
         var img=html.querySelector('img');
-        ut.push({link:link,tittel:tekst(felt(it,'title')),bilde:img?img.getAttribute('src'):''});
+        ut.push({link:link,tittel:tekst(felt(it,'title')),bilde:img?img.getAttribute('src'):'',kat:[]});
       }
       return ut;
     }
@@ -222,7 +254,7 @@
       if(!liste.length){throw new Error('tom');}
       skrivCache(liste);
       posts=liste;
-      if(tiles.length){start();return;}
+      if(tiles.length){vis();start();return;}
       render();
       start();
     }
@@ -237,19 +269,21 @@
     root.addEventListener('focusout',start);
     var rt;
     window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(sentrer,100);});
+    mobil.addEventListener('change',function(){if(tiles.length){vis();}});
     window.addEventListener('load',sentrer);
     sentrer();
     var lagret=lesCache();
     if(lagret){posts=lagret;render();start();}
     else{grid.innerHTML='';grid.appendChild(el('p','jm-status','Laster saker …'));}
-    var url='/wp-json/wp/v2/posts?per_page='+ANTALL
-      +AMP+'_embed=wp:featuredmedia'
-      +AMP+'_fields=id,link,title,categories,_links,_embedded'
-      +AMP+'categories_exclude='+UTELAT_KATEGORI_ID
-      +AMP+'exclude='+UTELAT_INNLEGG;
-    fetch(url)
-      .then(function(r){if(!r.ok){throw new Error('rest');}return r.json();})
-      .then(function(d){ferdig(fraRest(d));})
+    function hent(ekstra){
+      return fetch('/wp-json/wp/v2/posts?per_page=100'+AMP+'_embed=wp:featuredmedia'+AMP+'categories_exclude='+UTELAT_KATEGORI_ID+AMP+'exclude='+UTELAT_INNLEGG+ekstra)
+        .then(function(r){if(!r.ok){throw new Error('rest');}return r.json();});
+    }
+    Promise.all([hent(''),hent(AMP+'categories='+DAGENS_KATEGORIER.join(','))])
+      .then(function(d){
+        var nye=fraRest(d[0]).slice(0,SISTE+HOYRE), finnes=nye.map(function(p){return p.link;});
+        ferdig(nye.concat(fraRest(d[1]).filter(function(p){return finnes.indexOf(p.link)<0;})));
+      })
       .catch(function(){
         return fetch('/feed/')
           .then(function(r){if(!r.ok){throw new Error('rss');}return r.text();})
