@@ -53,7 +53,7 @@
   var BOKBILDE='';                     // valgfritt: URL til ekte forsidebilde erstatter den tegnede forsiden
   var BOKBREDDE=286;                   // bredden på sidebaren i margen (px)
   var BOKAVSTAND=8;                    // avstand mellom mosaikk og sidebar (px)
-  var CACHE_NOKKEL='jm-saker-v2';      // lagrer sakene i nettleseren for raskere visning
+  var CACHE_NOKKEL='jm-saker-v3';      // lagrer sakene i nettleseren for raskere visning
   var CACHE_MAKS=24*60*60*1000;        // bruk lagrede saker i inntil ett døgn (oppdateres i bakgrunnen)
   var AMP=String.fromCharCode(38);
   function init(){
@@ -157,7 +157,7 @@
     }
     function sett(tile,p){
       var s=sti(p.link);
-      if(tile.getAttribute('data-sti')===s){return;}
+      if(tile.getAttribute('data-sti')===s){if(tile.getAttribute('data-bilde')===(p.bilde||'')){return;}} // samme sak og samme bilde
       var lagene=tile.querySelectorAll('.jm-lag');
       var aktiv=tile.querySelector('.jm-lag.aktiv');
       var ny=aktiv===lagene[0]?lagene[1]:lagene[0];
@@ -167,6 +167,7 @@
       lenke.href=p.link;
       lenke.setAttribute('aria-label',p.tittel);
       tile.setAttribute('data-sti',s);
+      tile.setAttribute('data-bilde',p.bilde||'');
       tile.setAttribute('data-tittel',p.tittel);
       ny.classList.add('aktiv');
       if(aktiv){aktiv.classList.remove('aktiv');}
