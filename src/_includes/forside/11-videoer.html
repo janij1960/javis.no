@@ -1,9 +1,9 @@
 <style>
 /* Hindrer at Elementor klemmer eller kutter videoene på mobil */
 .elementor-widget:has(.jv-video-rad),.e-con:has(.jv-video-rad),.e-con-inner:has(.jv-video-rad),.elementor-section:has(.jv-video-rad),.elementor-column:has(.jv-video-rad),.elementor-widget-wrap:has(.jv-video-rad){flex-shrink:0 !important;height:auto !important;max-height:none !important;overflow:visible !important}
-.jv-video-rad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;width:100%;max-width:var(--container-max-width,1140px);margin:0 auto;padding:0}
+.jv-video-rad{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;width:100%;max-width:var(--container-max-width,1140px);margin:0 auto;padding:0}
 .jv-video-rad > div{min-width:0}
-.jv-video-rad h3{margin:0 0 12px}
+.jv-video-rad h3{margin:0 0 12px;line-height:28px}
 .jv-video{position:relative;width:100%;height:0;padding-bottom:56.25%;overflow:hidden;background:#000}
 .jv-video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 .jv-vk-melding{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#fff;font-size:15px}
@@ -13,12 +13,27 @@
 .jv-vk-kontroll button:focus-visible{outline:2px solid #000;outline-offset:2px}
 .jv-vk-teller{flex:1;text-align:center}
 @media (max-width:767px){
-  .jv-video-rad{grid-template-columns:1fr;gap:32px}
+  .jv-video-rad{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+/* Boksen «Trosforsvar forklart» til høyre for Apologi */
+.tf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;padding:16px 18px;border:1px solid #919785;background:#e7eeea;text-align:center;grid-column:1/-1}
+.tf-tittel{margin:0;color:#5b4a3a;font-family:Spectral,Georgia,serif;font-size:23px;font-weight:500;line-height:1.25}
+.tf-tittel::after{content:"";display:block;width:44px;margin:10px auto 0;border-top:2px solid #c29a45}
+.tf p{margin:0;color:#3b2e24;font-size:15px;line-height:1.5}
+.tf a{color:#3b2e24;font-size:15px;font-weight:600;text-underline-offset:3px}
+.tf a:hover{color:#8a6a2c}
+.tf a:focus-visible{outline:2px solid #3b2e24;outline-offset:3px}
+/* store skjermer: utenfor bredden, like høy som selve videoen (40 px overskrift over, 42 px knapper under) */
+@media (min-width:1745px){.tf{position:absolute;grid-row:1/2;top:40px;bottom:42px;left:calc(100% + 8px);width:286px}}
+/* vanlige PC-er: egen smal kolonne til høyre, ved begge radene */
+@media (min-width:1025px) and (max-width:1744px){
+.jv-video-rad{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 251px;column-gap:16px}
+.tf{grid-column:3;grid-row:1/3;margin:40px 0 42px}
 }
 </style>
 
 <div class="jv-video-rad">
-  <div class="jv-vk" data-nokkel="tro" data-navn="Tro">
+  <div class="jv-vk jv-vk-tro" data-nokkel="tro" data-navn="Tro">
     <h3>Tro</h3>
     <div class="jv-video"><div class="jv-spiller"></div></div>
     <div class="jv-vk-kontroll">
@@ -27,7 +42,21 @@
       <button type="button" class="jv-vk-neste" aria-label="Neste video om tro">›</button>
     </div>
   </div>
-  <div class="jv-vk" data-nokkel="samfunn" data-navn="Samfunn">
+  <div class="jv-vk jv-vk-apologi" data-nokkel="apologi" data-navn="Apologi">
+    <h3>Apologi</h3>
+    <div class="jv-video"><div class="jv-spiller"></div></div>
+    <div class="jv-vk-kontroll">
+      <button type="button" class="jv-vk-forrige" aria-label="Forrige video om apologi">‹</button>
+      <span class="jv-vk-teller" aria-live="polite"></span>
+      <button type="button" class="jv-vk-neste" aria-label="Neste video om apologi">›</button>
+    </div>
+  </div>
+  <aside class="tf" aria-labelledby="tf-tittel">
+    <h2 class="tf-tittel" id="tf-tittel">Trosforsvar forklart</h2>
+    <p>Apologetikk er å begrunne og forsvare den kristne troen. Videoene gir korte svar på store spørsmål om Gud, universet og Jesus.</p>
+    <a href="/category/apologetikk-videoer/">Se alle videoene →</a>
+  </aside>
+  <div class="jv-vk jv-vk-samfunn" data-nokkel="samfunn" data-navn="Samfunn">
     <h3>Samfunn</h3>
     <div class="jv-video"><div class="jv-spiller"></div></div>
     <div class="jv-vk-kontroll">
@@ -36,14 +65,25 @@
       <button type="button" class="jv-vk-neste" aria-label="Neste video om samfunn">›</button>
     </div>
   </div>
+  <div class="jv-vk jv-vk-ushistorie" data-nokkel="ushistorie" data-navn="US history">
+    <h3>US history</h3>
+    <div class="jv-video"><div class="jv-spiller"></div></div>
+    <div class="jv-vk-kontroll">
+      <button type="button" class="jv-vk-forrige" aria-label="Forrige video om amerikansk historie">‹</button>
+      <span class="jv-vk-teller" aria-live="polite"></span>
+      <button type="button" class="jv-vk-neste" aria-label="Neste video om amerikansk historie">›</button>
+    </div>
+  </div>
 </div>
 
 <script>
 (function(){
   /* ===== SPILLELISTENE ===== */
   var LISTER = {
-    tro:     'PLeIerjln3k-8',
-    samfunn: 'PLDV_TQlv1aUo'
+    tro:        'PLeIerjln3k-8',
+    apologi:    'PLHyPVdNfuisQ',
+    samfunn:    'PLDV_TQlv1aUo',
+    ushistorie: 'PLNCdJbk0bg8k'   // «US history light» på YouTube
   };
   var INTERVALL = 8000;   // millisekunder mellom hver video (8000 = 8 sekunder)
   /* ========================= */
@@ -121,15 +161,25 @@
     });
   }
 
-  if (window.YT && window.YT.Player) { startAlle(); }
-  else {
-    var forrige = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = function(){ if (forrige) forrige(); startAlle(); };
-    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
-      var s = document.createElement('script');
-      s.src = 'https://www.youtube.com/iframe_api';
-      document.head.appendChild(s);
+  /* Fire spillere er tunge å laste, så YouTube hentes først når leseren nærmer seg videoene */
+  function last(){
+    if (window.YT && window.YT.Player) { startAlle(); }
+    else {
+      var forrige = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function(){ if (forrige) forrige(); startAlle(); };
+      if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+        var s = document.createElement('script');
+        s.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(s);
+      }
     }
   }
+  var rad = document.querySelector('.jv-video-rad');
+  if ('IntersectionObserver' in window) {
+    var vakt = new IntersectionObserver(function(e){
+      if (e.some(function(x){ return x.isIntersecting; })) { vakt.disconnect(); last(); }
+    }, { rootMargin: '1200px 0px' });
+    vakt.observe(rad);
+  } else last();
 })();
 </script>
