@@ -475,7 +475,12 @@ a.jip-card:hover .jip-card-more::after { transform: translateX(4px); }
 }
 @media (max-width: 600px) {
   .jip-pub-section { width: calc(100vw - 24px); }
-  .jip-carousel-track { grid-auto-columns: 100%; }
+  /* mobil: tre under hverandre per side, litt tettere kort */
+  .jip-carousel-track { grid-auto-columns: 100%; grid-template-rows: repeat(3, auto); gap: 10px; }
+  .jip-card { min-height: 0; padding: 12px 14px; }
+  .jip-card-top { margin-bottom: 7px; }
+  .jip-card-title { margin-bottom: 5px; }
+  .jip-card-more { padding-top: 7px; }
   .jip-page-count { display: none; }
 }
 </style>
