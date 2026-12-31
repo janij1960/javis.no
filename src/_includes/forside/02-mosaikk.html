@@ -22,7 +22,7 @@
 .jm-lytt svg{width:11px;height:11px}
 .jm-lytt:hover{background:#1F3B3A}
 .jm-lytt:focus-visible{outline:3px solid #E0B65E;outline-offset:2px}
-.jm-bok{flex:0 0 22%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;box-sizing:border-box;background:transparent;border:1px solid #919785;text-align:center}
+.jm-bok{flex:0 0 22%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;box-sizing:border-box;border:1px solid #919785;background:#e7eeea;text-align:center}
 .jm-utenfor .jm-bok{flex:0 0 var(--jm-bokbredde,286px)}
 .jm-boklenke{flex:1 1 auto;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;text-decoration:none;container-type:inline-size;background:center/contain no-repeat}
 .jm-omslag{display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;max-height:100%;aspect-ratio:2/3;padding:7cqw 6cqw 6cqw;background:#253a63;color:#f3ece0;font-family:Georgia,'Times New Roman',serif;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .2s ease}
@@ -138,7 +138,9 @@
     function siste(){return posts.slice(0,SISTE);}
     var mobil=window.matchMedia('(max-width:700px)');
     function antall(){return mobil.matches?4:3;}
-    function hoyre(){var l=posts.slice(SISTE,SISTE+HOYRE);return l.slice(0,l.length-l.length%antall());}
+    function hoyre(){
+      var d=dagens().link, l=posts.slice(SISTE,SISTE+HOYRE).filter(function(p){return p.link!==d;}); // dagens sak vises alt til venstre
+      return l.slice(0,l.length-l.length%antall());}
     // Hvilket «døgn» det er i Norge når døgnet begynner klokka 8
     function dognNr(){
       var d={};

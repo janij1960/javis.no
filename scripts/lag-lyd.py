@@ -216,10 +216,12 @@ def lydskrift(setning):
     return re.sub(r"\s+([,.;:?!])", r"\1", re.sub(r"\s+", " ", ut)).strip()
 
 def avsnitt(html):
+    html = re.split(r'<div lang="en" id="english"', html)[0]         # engelsk oversettelse nederst i artikkelen leses ikke
     p = Artikkel(); p.feed(html)
     for type_, t in p.ut:
         if re.fullmatch(r"(kilder?|referanser|litteratur(liste)?|fotnoter|noter)\s*:?", t, re.I): break
         if len(t) < 250 and re.match(r"(kilder?\s*:|foto\s*:|les hele |les også|les del |hele artikkelen|(dagen\. )?publisert (i|på) )", t, re.I): continue
+        if re.fullmatch(r"read this article in english\.?", t, re.I): continue
         if not re.search(r"\w", re.sub(r"https?://\S+", "", t)): continue
         if re.match(r"\[(?:[ivxlc]+|\d+)\]", t): continue              # fotnoter
         t = tilrettelegg(t)
