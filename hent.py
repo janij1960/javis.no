@@ -9,17 +9,22 @@ def g(u):
 OK=re.compile(r'^(public domain|pd|cc0|cc by(-sa)? \d)',re.I)
 def sok(q,n):
     p=dict(action='query',format='json',generator='search',gsrnamespace=6,gsrlimit=n,gsrsearch=q+' filetype:bitmap',prop='imageinfo',iiprop='url|extmetadata|size|mime',iiurlwidth=330,iiextmetadatafilter='LicenseShortName|Artist')
-    d=json.loads(g('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(p)) or b'{}').get('query',{}).get('pages',{})
+    for f in range(10):
+        j=json.loads(g('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(p)) or b'{}')
+        if 'error' not in j: break
+        print('venter',q[:40],j['error'].get('code'),flush=True); time.sleep(4+4*f)
+    d=j.get('query',{}).get('pages',{})
     r=[]
     for x in sorted(d.values(),key=lambda x:x['index']):
         i=x['imageinfo'][0];m=i.get('extmetadata',{});l=m.get('LicenseShortName',{}).get('value','')
         if i['mime'] not in('image/jpeg','image/png','image/webp') or i['width']<900 or not 1.1<=i['width']/i['height']<=2.4 or not OK.match(l): continue
         r.append(dict(t=x['title'],l=l,a=re.sub('<[^>]+>','',m.get('Artist',{}).get('value','')).strip()[:80],u=i['thumburl']))
     return r
+gml=json.load(open('kandidater.json')) if os.path.exists('kandidater.json') else {}
 ut={};rader=[]
 for lin in open('temaer.txt'):
-    k,q=lin.strip().split('|'); s=[]
-    for r in sok(q+' incategory:"Quality images"',12)[:4]+sok(q,25):
+    k,q=lin.strip().split('|'); s=[]; time.sleep(1)
+    for r in (gml[k] if len(gml.get(k,[]))>4 else sok(q,45)):
         if len(s)<7 and r['t'] not in [x['t'] for x in s]: s.append(r)
     ut[k]=s; im=[]
     for r in s:
