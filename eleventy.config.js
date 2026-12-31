@@ -13,6 +13,15 @@ export default function (eleventyConfig) {
   for (const n of JSON.parse(fs.readFileSync("src/_data/nyheter.json", "utf8")).saker)
     if (fs.existsSync(`.nyhetslyd/${nyhetsfil(n)}`)) eleventyConfig.addPassthroughCopy({ [`.nyhetslyd/${nyhetsfil(n)}`]: `lyd/nyheter/${nyhetsfil(n)}` });
   eleventyConfig.addFilter("nyesteDato", (saker) => saker.map((n) => n.dato).sort().pop());
+  const fotograf = (f) => (f || "ukjent").replace(/^No machine-readable author provided\.?\s*/i, "").replace(/\s*(assumed|\(based on|from [A-Z]|derivative work|modified b|Cropped by|Photo Credit:).*$/, "").replace(/^Photo Credit:\s*/, "").trim() || "ukjent";
+  // Bildet til en nyhetssak: feltet «bilde» er en id i nyhetsbilder.json. Vises bare når bildefilen er hentet.
+  eleventyConfig.addFilter("nyhetsbilde", (n) => {
+    if (!n.bilde) return null;
+    const b = JSON.parse(fs.readFileSync("src/_data/nyhetsbilder.json", "utf8")).bilder.find((x) => x.id === n.bilde);
+    const fil = `/wp-content/uploads/nyheter/${n.bilde}.webp`;
+    if (!b || b.feil || !fs.existsSync("src" + fil)) return null;
+    return { fil, tekst: b.tekst, side: b.side || "", foto: "Foto: " + fotograf(b.fotograf) + (/^cc by/i.test(b.lisens || "") ? " / " + b.lisens : "") };
+  });
   // { lenken til saken: lydfilen } for nyhetene som har lyd
   eleventyConfig.addFilter("nyhetslyd", (saker) => JSON.stringify(Object.fromEntries((saker || [])
     .filter((n) => fs.existsSync(`.nyhetslyd/${nyhetsfil(n)}`))

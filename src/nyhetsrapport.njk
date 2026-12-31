@@ -12,6 +12,7 @@ permalink: /nyhetsrapport/
       <span class="kilde">{{ n.kilde }}</span>
       <time>{{ n.dato | dato }}</time>
       <h3>{{ n.tittel }}</h3>
+      {% set b = n | nyhetsbilde %}{% if b %}<figure class="jv-nyhetsbilde"><img src="{{ b.fil }}" alt="{{ b.tekst }}" width="480" height="360" loading="lazy"><figcaption>Illustrasjon: {{ b.tekst }}. <a class="nr2-foto" href="{{ b.side }}" target="_blank" rel="noopener">{{ b.foto }}</a></figcaption></figure>{% endif %}
       <p>{{ n.sammendrag }}</p>
       <a href="{{ n.lenke }}" target="_blank" rel="noopener">Les saken →</a>
     </article>

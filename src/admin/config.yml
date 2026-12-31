@@ -107,6 +107,7 @@ collections:
               - { label: Tittel, name: tittel, widget: string }
               - { label: "Sammendrag (maks 60 ord)", name: sammendrag, widget: text }
               - { label: Lenke, name: lenke, widget: string }
+              - { label: "Bilde (id fra bildearkivet, kan stå tomt)", name: bilde, widget: string, required: false }
       - name: fagartikler
         label: Fagartikler
         file: src/_data/fagartikler.json

@@ -25,7 +25,7 @@
     KORT.forEach(function (o) {
       document.querySelectorAll(o[0]).forEach(function (kort) {
         if (kort.querySelector(".jv-kortlytt")) return;
-        var a = kort.matches("a") ? kort : kort.querySelector("a[href]"), ny = a && NYTT[a.href], s = a && (ny ? a.href : sti(a.href)), sted = o[1] ? kort.querySelector(o[1]) : kort;
+        var a = kort.matches("a") ? kort : kort.querySelector("a[href]:not(.nr2-foto)"), ny = a && NYTT[a.href], s = a && (ny ? a.href : sti(a.href)), sted = o[1] ? kort.querySelector(o[1]) : kort;
         if (!s || !(ny || LYD[s]) || !sted) return;
         var k = document.createElement("button"), t = kort.querySelector(o[2]);
         k.type = "button"; k.className = ny ? "jv-kortlytt jv-nyhetslytt" : "jm-lytt jv-kortlytt"; k.dataset.sti = s; k.dataset.tittel = t ? t.textContent : "";

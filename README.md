@@ -10,6 +10,7 @@ Siden er laget med Eleventy og har samme design, de samme kategoriene og de samm
 | `src/posts/` | Alle innlegg, én fil per innlegg (filnavnet blir adressen, f.eks. `javis.no/tittel-pa-innlegg/`) |
 | `src/sider/` | Faste sider som Kirkeledelse, Kontakt og Abonner |
 | `src/_data/nyheter.json` | Nyhetsrapporten på forsiden |
+| `src/_data/nyhetsbilder.json` | Bildearkivet til nyhetene. Nye bilder hentes automatisk fra Wikimedia Commons når filen endres |
 | `src/_data/sitater.json` | Sitatene som roterer på forsiden |
 | `src/_data/fagartikler.json` | Listen over fagartikler |
 | `src/_data/kategorier.json` | Kategoriene |
