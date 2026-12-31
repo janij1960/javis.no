@@ -12,6 +12,7 @@ export default function (eleventyConfig) {
   const nyhetsfil = (n) => createHash("md5").update([n.kilde, n.tittel, n.sammendrag].join("|")).digest("hex").slice(0, 16) + ".mp3";
   for (const n of JSON.parse(fs.readFileSync("src/_data/nyheter.json", "utf8")).saker)
     if (fs.existsSync(`.nyhetslyd/${nyhetsfil(n)}`)) eleventyConfig.addPassthroughCopy({ [`.nyhetslyd/${nyhetsfil(n)}`]: `lyd/nyheter/${nyhetsfil(n)}` });
+  eleventyConfig.addFilter("nyesteDato", (saker) => saker.map((n) => n.dato).sort().pop());
   // { lenken til saken: lydfilen } for nyhetene som har lyd
   eleventyConfig.addFilter("nyhetslyd", (saker) => JSON.stringify(Object.fromEntries((saker || [])
     .filter((n) => fs.existsSync(`.nyhetslyd/${nyhetsfil(n)}`))

@@ -102,7 +102,7 @@ collections:
             name: saker
             widget: list
             fields:
-              - { label: Kilde, name: kilde, widget: select, options: ["Times of Israel", "Fox News", "Restoring the West", "Daily Wire"] }
+              - { label: Kilde, name: kilde, widget: select, options: ["JNS", "Restoring the West", "Daily Wire", "Fox News", "Times of Israel"] }
               - { label: Dato, name: dato, widget: datetime, format: "YYYY-MM-DD", time_format: false }
               - { label: Tittel, name: tittel, widget: string }
               - { label: "Sammendrag (maks 60 ord)", name: sammendrag, widget: text }

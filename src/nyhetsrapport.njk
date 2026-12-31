@@ -5,7 +5,7 @@ permalink: /nyhetsrapport/
 ---
 <div class="jv-arkiv">
   <h1 class="jv-tittel">Nyhetsrapport</h1>
-  {% if nyheter.saker.length %}<p>Sist oppdatert: {{ nyheter.saker[0].dato | dato }}</p>{% endif %}
+  {% if nyheter.saker.length %}<p>Sist oppdatert: {{ nyheter.saker | nyesteDato | dato }}</p>{% endif %}
   <div class="jv-nyheter">
     {% for n in nyheter.saker %}
     <article class="jv-nyhet">
