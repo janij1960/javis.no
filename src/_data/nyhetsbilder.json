@@ -1,0 +1,1650 @@
+{
+ "_forklaring": "Bildearkiv til nyhetsrapporten. Nytt bilde: legg til id (små bokstaver a-z, tall og bindestrek), commons (filnavnet på Wikimedia Commons, «File:…»), tekst (hva bildet faktisk viser) og emner (søkeord). Resten fylles ut og bildet hentes automatisk (scripts/hent-nyhetsbilder.py).",
+ "bilder": [
+  {
+   "id": "knesset",
+   "commons": "File:Knesset Building (South Side).JPG",
+   "tekst": "Knesset i Jerusalem",
+   "emner": "israel politikk regjering valg"
+  },
+  {
+   "id": "israel-hoyesterett",
+   "commons": "File:Israel Supreme Court.jpg",
+   "tekst": "Israels høyesterett",
+   "emner": "israel rett domstol"
+  },
+  {
+   "id": "jerusalem-gamlebyen",
+   "commons": "File:2014-06 East Jerusalem 090 (14936890061).jpg",
+   "tekst": "Gamlebyen i Jerusalem",
+   "emner": "israel jerusalem"
+  },
+  {
+   "id": "vestmuren",
+   "commons": "File:Westernwall2.jpg",
+   "tekst": "Vestmuren i Jerusalem",
+   "emner": "israel jøder religion"
+  },
+  {
+   "id": "tempelhoyden",
+   "commons": "File:Jerusalem-2013(2)-Aerial-Temple Mount-(south exposure).jpg",
+   "tekst": "Tempelhøyden i Jerusalem",
+   "emner": "israel jerusalem islam"
+  },
+  {
+   "id": "klippedomen",
+   "commons": "File:Jerusalem DomeoftheRock J65 (cropped).JPG",
+   "tekst": "Klippedomen i Jerusalem",
+   "emner": "jerusalem islam"
+  },
+  {
+   "id": "givat-ram",
+   "commons": "File:KnessetBuildingNov152022.jpg",
+   "tekst": "Givat Ram med Knesset i Jerusalem",
+   "emner": "israel regjering statsminister"
+  },
+  {
+   "id": "tel-aviv",
+   "commons": "File:Sarona CBD 01 (cropped).jpg",
+   "tekst": "Tel Aviv",
+   "emner": "israel by økonomi"
+  },
+  {
+   "id": "tel-aviv-hakirya",
+   "commons": "File:Matkal Building Tel Aviv.jpg",
+   "tekst": "HaKirya, forsvarskvartalet i Tel Aviv",
+   "emner": "israel forsvar idf"
+  },
+  {
+   "id": "azrieli",
+   "commons": "File:Israeli-Police-Facebook--Tel-Aviv-aerial-01.jpg",
+   "tekst": "Azrieli-senteret i Tel Aviv",
+   "emner": "israel by økonomi"
+  },
+  {
+   "id": "ben-gurion",
+   "commons": "File:Ben-gurion-airport-terminal--september-2012.jpg",
+   "tekst": "Ben Gurion-flyplassen",
+   "emner": "israel fly reise"
+  },
+  {
+   "id": "el-al",
+   "commons": "File:4X-EDO(ELAL)B787-9(DEC2026).jpg",
+   "tekst": "Fly fra El Al",
+   "emner": "israel fly reise"
+  },
+  {
+   "id": "f35-adir",
+   "commons": "File:IAF-F-35I-2016-12-13 (cropped).jpg",
+   "tekst": "Israelsk F-35",
+   "emner": "israel flyvåpen angrep"
+  },
+  {
+   "id": "f16",
+   "commons": "File:F-16 June 2008.jpg",
+   "tekst": "F-16-kampfly",
+   "emner": "flyvåpen angrep"
+  },
+  {
+   "id": "israel-flyvapen",
+   "commons": "File:F-15I (remix).jpg",
+   "tekst": "Israelsk F-15-kampfly",
+   "emner": "israel flyvåpen"
+  },
+  {
+   "id": "merkava",
+   "commons": "File:Flickr - Israel Defense Forces - Storming Ahead.jpg",
+   "tekst": "Israelsk Merkava-stridsvogn",
+   "emner": "israel hær krig"
+  },
+  {
+   "id": "namer",
+   "commons": "File:Flickr - Israel Defense Forces - 13th Battalion of the Golani Brigade Holds Drill at Golan Heights (9).jpg",
+   "tekst": "Israelsk pansret personellkjøretøy",
+   "emner": "israel hær"
+  },
+  {
+   "id": "iron-dome",
+   "commons": "File:IDF Iron Dome 2021.jpg",
+   "tekst": "Israels luftvernsystem Iron Dome",
+   "emner": "israel luftvern raketter"
+  },
+  {
+   "id": "arrow",
+   "commons": "File:Arrow2 96feb.jpg",
+   "tekst": "Israels Arrow-luftvern",
+   "emner": "israel luftvern raketter iran"
+  },
+  {
+   "id": "israel-marine",
+   "commons": "File:18HarbourDefenseBtEilat.jpg",
+   "tekst": "Israels marine",
+   "emner": "israel marine"
+  },
+  {
+   "id": "israel-politi",
+   "commons": "File:Isuzu D-Max Border Police car in Israel 06.jpg",
+   "tekst": "Israelsk grensepoliti",
+   "emner": "israel politi opptøyer"
+  },
+  {
+   "id": "metula",
+   "commons": "File:Metula and Hermon.JPG",
+   "tekst": "Metula ved grensen mot Libanon",
+   "emner": "israel libanon grense nord"
+  },
+  {
+   "id": "kiryat-shmona",
+   "commons": "File:104678 the city of kiryat shmona in the upper galilee PikiWiki Israel.jpg",
+   "tekst": "Kiryat Shmona i Nord-Israel",
+   "emner": "israel nord libanon"
+  },
+  {
+   "id": "hermon",
+   "commons": "File:Hermonsnow.jpg",
+   "tekst": "Hermon-fjellet",
+   "emner": "israel syria libanon golan"
+  },
+  {
+   "id": "haifa",
+   "commons": "File:The Hanging Gardens of Haifa, Israel (50099173503) (cropped).jpg",
+   "tekst": "Haifa",
+   "emner": "israel by havn"
+  },
+  {
+   "id": "haifa-havn",
+   "commons": "File:Port of Haifa 2752-1.jpg",
+   "tekst": "Havnen i Haifa",
+   "emner": "israel havn handel"
+  },
+  {
+   "id": "ashdod",
+   "commons": "File:Ashdod Port Aerial View.jpg",
+   "tekst": "Havnen i Ashdod",
+   "emner": "israel havn handel"
+  },
+  {
+   "id": "eilat",
+   "commons": "File:Eilat by the Red Sea (7716934936).jpg",
+   "tekst": "Eilat ved Rødehavet",
+   "emner": "israel rødehavet"
+  },
+  {
+   "id": "sderot",
+   "commons": "File:PikiWiki Israel 40924 Yanchik Hill near kibbutz Nir Am.JPG",
+   "tekst": "Sderot ved Gazastripen",
+   "emner": "israel gaza sør"
+  },
+  {
+   "id": "negev",
+   "commons": "File:NahalHavarimNov212022 03.jpg",
+   "tekst": "Negev-ørkenen",
+   "emner": "israel ørken"
+  },
+  {
+   "id": "dimona",
+   "commons": "File:Nuclear reactor in dimona (israel).jpg",
+   "tekst": "Atomsenteret ved Dimona",
+   "emner": "israel atom"
+  },
+  {
+   "id": "yad-vashem",
+   "commons": "File:Israel-2013(2)-Aerial-Jerusalem-Yad Vashem 01.jpg",
+   "tekst": "Yad Vashem i Jerusalem",
+   "emner": "jøder holocaust"
+  },
+  {
+   "id": "hebron",
+   "commons": "File:BTS Hebron Tour 280215 24.jpg",
+   "tekst": "Hebron",
+   "emner": "vestbredden palestinere"
+  },
+  {
+   "id": "ramallah",
+   "commons": "File:Palestine Medical Complex 002.jpg",
+   "tekst": "Sykehus i Ramallah",
+   "emner": "vestbredden palestinske selvstyremyndigheter plo"
+  },
+  {
+   "id": "nablus",
+   "commons": "File:Nablus 2013.jpg",
+   "tekst": "Nablus",
+   "emner": "vestbredden palestinere"
+  },
+  {
+   "id": "jenin",
+   "commons": "File:Jenin-new.jpg",
+   "tekst": "Jenin",
+   "emner": "vestbredden palestinere"
+  },
+  {
+   "id": "maale-adumim",
+   "commons": "File:Ma'ale adumim 02.JPG",
+   "tekst": "Bosetningen Ma'ale Adumim",
+   "emner": "bosetning vestbredden judea samaria"
+  },
+  {
+   "id": "ariel",
+   "commons": "File:Ariel University Center cropped.jpg",
+   "tekst": "Bosetningen Ariel",
+   "emner": "bosetning vestbredden samaria"
+  },
+  {
+   "id": "mur-vestbredden",
+   "commons": "File:Israel - Jerusalem - Mount Zion - 03 (4261536735).jpg",
+   "tekst": "Sperremuren ved Vestbredden",
+   "emner": "vestbredden grense"
+  },
+  {
+   "id": "gaza-by",
+   "commons": "File:Aerial view of destruction in Beach refugee camp, Gaza Strip.jpg",
+   "tekst": "Flyfoto av ødeleggelser på Gazastripen",
+   "emner": "gaza hamas"
+  },
+  {
+   "id": "rafah",
+   "commons": "File:Egyptian Convoy to Gaza, Palestine.jpg",
+   "tekst": "Grenseovergangen i Rafah",
+   "emner": "gaza egypt grense"
+  },
+  {
+   "id": "gaza-grense",
+   "commons": "File:ErezCrossing.jpg",
+   "tekst": "Grenseovergangen Erez ved Gaza",
+   "emner": "gaza israel grense"
+  },
+  {
+   "id": "beirut",
+   "commons": "File:Platinum Tower 3 - Beirut - Nabil Gholam Achitects.jpg",
+   "tekst": "Beirut",
+   "emner": "libanon hizbollah"
+  },
+  {
+   "id": "tripoli-libanon",
+   "commons": "File:Le château Saint-Gilles à Tripoli - Liban.jpg",
+   "tekst": "Citadellet i Tripoli i Libanon",
+   "emner": "libanon nord"
+  },
+  {
+   "id": "tyros",
+   "commons": "File:SubmergedEgyptianHarbour TyreSour Lebanon RomanDeckert04112019.jpg",
+   "tekst": "Kysten ved Tyr i Sør-Libanon",
+   "emner": "libanon sør"
+  },
+  {
+   "id": "beaufort",
+   "commons": "File:Chateau de Beaufort.jpg",
+   "tekst": "Beaufort-borgen i Sør-Libanon",
+   "emner": "libanon sør hizbollah"
+  },
+  {
+   "id": "litani",
+   "commons": "File:South litani river.JPG",
+   "tekst": "Litani-elva i Libanon",
+   "emner": "libanon sør"
+  },
+  {
+   "id": "baalbek",
+   "commons": "File:Temple of Bacchus, Baalbek, Lebanon (49890013476).jpg",
+   "tekst": "Baalbek i Libanon",
+   "emner": "libanon bekaa"
+  },
+  {
+   "id": "unifil",
+   "commons": "File:Base ital . a sud di Tiro-1.JPG",
+   "tekst": "FN-base sør for Tyr i Libanon",
+   "emner": "libanon fn"
+  },
+  {
+   "id": "libanon-parlament",
+   "commons": "File:BeirutParliament.jpg",
+   "tekst": "Parlamentet i Beirut",
+   "emner": "libanon politikk"
+  },
+  {
+   "id": "damaskus",
+   "commons": "File:Al-Fayhaa Stadium in Damascus, Syria as seen from Mount Qasioun.jpg",
+   "tekst": "Damaskus",
+   "emner": "syria"
+  },
+  {
+   "id": "umayyad",
+   "commons": "File:Umayyad Mosque, Damascus.jpg",
+   "tekst": "Umayyademoskeen i Damaskus",
+   "emner": "syria islam"
+  },
+  {
+   "id": "quneitra",
+   "commons": "File:Qunaitra.jpg",
+   "tekst": "Quneitra i Syria",
+   "emner": "syria golan"
+  },
+  {
+   "id": "teheran",
+   "commons": "File:North of Tehran Skyline view.jpg",
+   "tekst": "Teheran",
+   "emner": "iran regime"
+  },
+  {
+   "id": "azadi",
+   "commons": "File:Azadi Tower (29358497718).jpg",
+   "tekst": "Azadi-tårnet i Teheran",
+   "emner": "iran regime"
+  },
+  {
+   "id": "milad",
+   "commons": "File:Tehran skyline may 2007.jpg",
+   "tekst": "Milad-tårnet i Teheran",
+   "emner": "iran"
+  },
+  {
+   "id": "iran-parlament",
+   "commons": "File:مجلس شورای اسلامی - panoramio (1).jpg",
+   "tekst": "Irans parlament",
+   "emner": "iran politikk"
+  },
+  {
+   "id": "natanz",
+   "commons": "File:Natanz nuclear.jpg",
+   "tekst": "Luftvern ved atomanlegget i Natanz i Iran",
+   "emner": "iran atom"
+  },
+  {
+   "id": "isfahan",
+   "commons": "File:Naghshe jahan 01.jpg",
+   "tekst": "Isfahan i Iran",
+   "emner": "iran"
+  },
+  {
+   "id": "qom",
+   "commons": "File:Fatima-Masuma-HS2.JPG",
+   "tekst": "Den hellige byen Qom i Iran",
+   "emner": "iran islam"
+  },
+  {
+   "id": "bandar-abbas",
+   "commons": "File:Bandar Abbas 2.jpg",
+   "tekst": "Bandar Abbas i Iran",
+   "emner": "iran hormuz havn"
+  },
+  {
+   "id": "kharg",
+   "commons": "File:Khalk.jpg",
+   "tekst": "Kharg-øya i Iran",
+   "emner": "iran olje"
+  },
+  {
+   "id": "hormuz",
+   "commons": "File:Strait of Hormuz and Musandam Peninsula (MODIS 2018-12-10).jpg",
+   "tekst": "Hormuzstredet",
+   "emner": "iran hormuz sjøfart olje"
+  },
+  {
+   "id": "mahan-air",
+   "commons": "File:Mahan Airlines, EP-MMF, Airbus A340-642 (46913297884).jpg",
+   "tekst": "Fly fra Mahan Air",
+   "emner": "iran fly"
+  },
+  {
+   "id": "tankskip",
+   "commons": "File:Hellespont Alhambra-223713 v2.jpg",
+   "tekst": "Oljetanker",
+   "emner": "olje sjøfart"
+  },
+  {
+   "id": "containerskip",
+   "commons": "File:MAERSK MC KINNEY MÖLLER & MARSEILLE MAERSK (48694054418).jpg",
+   "tekst": "Containerskip",
+   "emner": "handel sjøfart"
+  },
+  {
+   "id": "suez",
+   "commons": "File:Aerial view of city of Suez and Suez Canal.jpg",
+   "tekst": "Suezkanalen",
+   "emner": "egypt sjøfart rødehavet"
+  },
+  {
+   "id": "bab",
+   "commons": "File:Bab el Mandeb NASA with description.jpg",
+   "tekst": "Bab al-Mandab-stredet",
+   "emner": "jemen sjøfart rødehavet houthi"
+  },
+  {
+   "id": "sanaa",
+   "commons": "File:Sana'a (2286825748).jpg",
+   "tekst": "Sana i Jemen",
+   "emner": "jemen houthi"
+  },
+  {
+   "id": "abu-dhabi",
+   "commons": "File:Abu dhabi skylines 2014.jpg",
+   "tekst": "Abu Dhabi",
+   "emner": "emiratene"
+  },
+  {
+   "id": "burj-khalifa",
+   "commons": "File:Burj Khalifa (worlds tallest building) and the Dubai skyline (25781049892).jpg",
+   "tekst": "Burj Khalifa i Dubai",
+   "emner": "emiratene dubai"
+  },
+  {
+   "id": "flydubai",
+   "commons": "File:FlyDubai, A6-FMB, Boeing 737-8 MAX (30728990597).jpg",
+   "tekst": "Fly fra flydubai",
+   "emner": "emiratene fly"
+  },
+  {
+   "id": "riyadh",
+   "commons": "File:Riyadh Skyline.jpg",
+   "tekst": "Riyadh",
+   "emner": "saudi-arabia"
+  },
+  {
+   "id": "mekka",
+   "commons": "File:Edited Great Mosque of Mecca1 5-2019-ccsa4.0 (cropped).jpg",
+   "tekst": "Den store moskeen i Mekka",
+   "emner": "islam saudi-arabia"
+  },
+  {
+   "id": "doha",
+   "commons": "File:The Pearl Marina in Nov 2013.jpg",
+   "tekst": "Doha i Qatar",
+   "emner": "qatar"
+  },
+  {
+   "id": "manama",
+   "commons": "File:Manama, Bahrain Decembre 2014.jpg",
+   "tekst": "Manama i Bahrain",
+   "emner": "bahrain gulfen"
+  },
+  {
+   "id": "kuwait",
+   "commons": "File:Remote view of night in Kuwait City.jpg",
+   "tekst": "Kuwait by om kvelden",
+   "emner": "kuwait gulfen"
+  },
+  {
+   "id": "kairo",
+   "commons": "File:Cairo From Tower (cropped).jpg",
+   "tekst": "Kairo",
+   "emner": "egypt"
+  },
+  {
+   "id": "amman",
+   "commons": "File:View of the New Abdali from the northeast, Amman, 2024.jpg",
+   "tekst": "Amman i Jordan",
+   "emner": "jordan"
+  },
+  {
+   "id": "bagdad",
+   "commons": "File:5628442718 b10fc2c47f o.jpg",
+   "tekst": "Bagdad",
+   "emner": "irak"
+  },
+  {
+   "id": "ankara",
+   "commons": "File:Building of the Grand National Assembly of Turkey.jpg",
+   "tekst": "Tyrkias nasjonalforsamling",
+   "emner": "tyrkia politikk"
+  },
+  {
+   "id": "hagia-sofia",
+   "commons": "File:Hagia Sophia (228968325).jpeg",
+   "tekst": "Hagia Sofia i Istanbul",
+   "emner": "tyrkia islam"
+  },
+  {
+   "id": "rabat",
+   "commons": "File:\"Eine beeindruckende Festung\". 09.jpg",
+   "tekst": "Rabat i Marokko",
+   "emner": "marokko"
+  },
+  {
+   "id": "nikosia",
+   "commons": "File:Nicosia's skyline 2024.jpg",
+   "tekst": "Nikosia på Kypros",
+   "emner": "kypros"
+  },
+  {
+   "id": "kabul",
+   "commons": "File:Kabul, Afghanistan view.jpg",
+   "tekst": "Kabul",
+   "emner": "afghanistan taliban"
+  },
+  {
+   "id": "islamabad",
+   "commons": "File:Ali Mujtaba WLM2015 FAISAL MOSQUE m 10.jpg",
+   "tekst": "Faisal-moskeen i Islamabad",
+   "emner": "pakistan islam"
+  },
+  {
+   "id": "hvite-hus",
+   "commons": "File:1122-WAS-The White House.JPG",
+   "tekst": "Det hvite hus",
+   "emner": "usa president"
+  },
+  {
+   "id": "ovale-kontor",
+   "commons": "File:View of Oval Office in 2017.jpg",
+   "tekst": "Det ovale kontor",
+   "emner": "usa president"
+  },
+  {
+   "id": "kongressen",
+   "commons": "File:US Capitol east side.JPG",
+   "tekst": "Kongressbygningen i Washington",
+   "emner": "usa kongressen politikk"
+  },
+  {
+   "id": "hoyesterett-us",
+   "commons": "File:Panorama of United States Supreme Court Building at Dusk.jpg",
+   "tekst": "USAs høyesterett",
+   "emner": "usa rett høyesterett"
+  },
+  {
+   "id": "ankedomstol-dc",
+   "commons": "File:E. Barrett Prettyman Courthouse from NGA East Building.jpg",
+   "tekst": "Føderal domstol i Washington",
+   "emner": "usa rett ankedomstol"
+  },
+  {
+   "id": "pentagon",
+   "commons": "File:The Pentagon, Headquarters of the US Department of Defense (cropped2).jpg",
+   "tekst": "Pentagon",
+   "emner": "usa forsvar"
+  },
+  {
+   "id": "utenriksdep",
+   "commons": "File:P1020386edit.JPG",
+   "tekst": "USAs utenriksdepartement",
+   "emner": "usa diplomati"
+  },
+  {
+   "id": "justisdep",
+   "commons": "File:Front of Department of Justice Building.JPG",
+   "tekst": "USAs justisdepartement",
+   "emner": "usa rett etterforskning"
+  },
+  {
+   "id": "fbi",
+   "commons": "File:FBI Headquarters - J. Edgar Hoover Building (53840035941) b.jpg",
+   "tekst": "FBIs hovedkvarter",
+   "emner": "usa politi etterforskning"
+  },
+  {
+   "id": "cia",
+   "commons": "File:Aerial view of CIA headquarters, Langley, Virginia 14760v.jpg",
+   "tekst": "CIAs hovedkvarter",
+   "emner": "usa etterretning"
+  },
+  {
+   "id": "finansdep",
+   "commons": "File:United States Treasury Building.JPG",
+   "tekst": "USAs finansdepartement",
+   "emner": "usa økonomi sanksjoner"
+  },
+  {
+   "id": "fed",
+   "commons": "File:Eccles Building (26088200676).jpg",
+   "tekst": "USAs sentralbank",
+   "emner": "usa økonomi rente"
+  },
+  {
+   "id": "air-force-one",
+   "commons": "File:Air Force One over Mt. Rushmore.jpg",
+   "tekst": "Air Force One",
+   "emner": "usa president reise"
+  },
+  {
+   "id": "mar-a-lago",
+   "commons": "File:Mar-a-Lago, Palm Beach. FL, US.jpg",
+   "tekst": "Mar-a-Lago i Florida",
+   "emner": "usa trump"
+  },
+  {
+   "id": "usa-flagg",
+   "commons": "File:Americanflags.jpg",
+   "tekst": "Det amerikanske flagget",
+   "emner": "usa"
+  },
+  {
+   "id": "washington-monument",
+   "commons": "File:Buildings in Washington, D.C. 01907 (cropped) ha-ha wall 2.JPG",
+   "tekst": "Flagg ved Washington-monumentet",
+   "emner": "usa washington"
+  },
+  {
+   "id": "lincoln-memorial",
+   "commons": "File:Lincoln Memorial in June 2012.jpg",
+   "tekst": "Lincoln-minnesmerket",
+   "emner": "usa historie"
+  },
+  {
+   "id": "frihetsgudinnen",
+   "commons": "File:Liberty Island photo Don Ramey Logan.jpg",
+   "tekst": "Frihetsgudinnen",
+   "emner": "usa innvandring frihet"
+  },
+  {
+   "id": "new-york",
+   "commons": "File:View of Empire State Building from Rockefeller Center New York City dllu (cropped).jpg",
+   "tekst": "Manhattan i New York",
+   "emner": "usa new york"
+  },
+  {
+   "id": "nyc-radhus",
+   "commons": "File:New York City Hall exterior, October 2016.jpg",
+   "tekst": "Rådhuset i New York",
+   "emner": "usa new york politikk"
+  },
+  {
+   "id": "nypd",
+   "commons": "File:NYPD CTD Ford Explorer.jpg",
+   "tekst": "Politiet i New York",
+   "emner": "usa new york politi"
+  },
+  {
+   "id": "nyc-metro",
+   "commons": "File:MTA NYC Subway 1 train leaving 125th St.jpg",
+   "tekst": "T-banen i New York",
+   "emner": "usa new york kriminalitet"
+  },
+  {
+   "id": "times-square",
+   "commons": "File:New york times square-terabass.jpg",
+   "tekst": "Times Square i New York",
+   "emner": "usa new york"
+  },
+  {
+   "id": "los-angeles",
+   "commons": "File:LA Skyline Mountains2.jpg",
+   "tekst": "Los Angeles",
+   "emner": "usa california"
+  },
+  {
+   "id": "chicago",
+   "commons": "File:Chicago River ferry b.jpg",
+   "tekst": "Chicago",
+   "emner": "usa by"
+  },
+  {
+   "id": "california",
+   "commons": "File:California State Capitol building.jpg",
+   "tekst": "Delstatsforsamlingen i California",
+   "emner": "usa california politikk"
+  },
+  {
+   "id": "texas",
+   "commons": "File:TexasStateCapitol-2010-01.JPG",
+   "tekst": "Delstatsforsamlingen i Texas",
+   "emner": "usa texas politikk"
+  },
+  {
+   "id": "florida",
+   "commons": "File:The Old Florida Capitol, Tallahassee, Public Domain.jpg",
+   "tekst": "Det gamle kapitolet i Florida",
+   "emner": "usa florida politikk"
+  },
+  {
+   "id": "massachusetts",
+   "commons": "File:Massachusetts State House Boston November 2016.jpg",
+   "tekst": "Delstatsforsamlingen i Massachusetts",
+   "emner": "usa boston politikk"
+  },
+  {
+   "id": "minnesota",
+   "commons": "File:State Capitol with new Minnesota State Flag 11.jpg",
+   "tekst": "Delstatsforsamlingen i Minnesota",
+   "emner": "usa minnesota politikk"
+  },
+  {
+   "id": "new-york-stat",
+   "commons": "File:NYSCapitolPanorama.jpg",
+   "tekst": "Delstatsforsamlingen i New York",
+   "emner": "usa new york politikk"
+  },
+  {
+   "id": "virginia",
+   "commons": "File:Va Capitol.jpg",
+   "tekst": "Delstatsforsamlingen i Virginia",
+   "emner": "usa virginia politikk"
+  },
+  {
+   "id": "michigan",
+   "commons": "File:Michigan State Capitol 2024.jpg",
+   "tekst": "Delstatsforsamlingen i Michigan",
+   "emner": "usa michigan politikk"
+  },
+  {
+   "id": "georgia-us",
+   "commons": "File:Georgia State Capitol, Atlanta, West view 20160716 1.jpg",
+   "tekst": "Delstatsforsamlingen i Georgia, USA",
+   "emner": "usa georgia politikk"
+  },
+  {
+   "id": "grensemur",
+   "commons": "File:Border Wall at Tijuana and San Diego Border.jpg",
+   "tekst": "Grensemuren mellom USA og Mexico",
+   "emner": "usa innvandring grense"
+  },
+  {
+   "id": "grense-usa",
+   "commons": "File:Border Patrol Vehicle near U.S. Mexico Border.jpg",
+   "tekst": "Grensen mellom USA og Mexico",
+   "emner": "usa innvandring grense"
+  },
+  {
+   "id": "politibil",
+   "commons": "File:Washington DC Metropolitan Police Department Dodge Charger No. 1605.jpg",
+   "tekst": "Politibil",
+   "emner": "politi kriminalitet"
+  },
+  {
+   "id": "rettssal",
+   "commons": "File:Courtroon in Suekawa Memorial Hall (RItsumeikan University, Kyoto, Japan).JPG",
+   "tekst": "Rettssal",
+   "emner": "rett domstol"
+  },
+  {
+   "id": "dommerklubbe",
+   "commons": "File:CourtGavel.JPG",
+   "tekst": "Dommerklubbe",
+   "emner": "rett dom"
+  },
+  {
+   "id": "justitia",
+   "commons": "File:Justitia szobra a Kúria épületében.jpg",
+   "tekst": "Justitia, symbolet på rettferdighet",
+   "emner": "rett dom"
+  },
+  {
+   "id": "fengsel",
+   "commons": "File:West Midlands Police - Birmingham Central Custody.jpg",
+   "tekst": "Celleavdeling i politiarrest",
+   "emner": "fengsel kriminalitet"
+  },
+  {
+   "id": "stemmeurne",
+   "commons": "File:Election MG 3455.JPG",
+   "tekst": "Stemmeurne",
+   "emner": "valg"
+  },
+  {
+   "id": "stemmelokale",
+   "commons": "File:NewJerseyPollingPlace2008.JPG",
+   "tekst": "Stemmelokale i New Jersey",
+   "emner": "valg usa"
+  },
+  {
+   "id": "grunnloven-us",
+   "commons": "File:Constitution We the People.jpg",
+   "tekst": "USAs grunnlov",
+   "emner": "usa grunnlov ytringsfrihet"
+  },
+  {
+   "id": "harvard",
+   "commons": "File:Harvard Medical School (54954429258).jpg",
+   "tekst": "Harvard Medical School",
+   "emner": "universitet usa"
+  },
+  {
+   "id": "columbia",
+   "commons": "File:Columbia University - Low Memorial Library (48170370506).jpg",
+   "tekst": "Columbia-universitetet i New York",
+   "emner": "universitet usa antisemittisme"
+  },
+  {
+   "id": "yale",
+   "commons": "File:Benjamin Franklin College Yale.jpg",
+   "tekst": "Yale-universitetet",
+   "emner": "universitet usa"
+  },
+  {
+   "id": "klasserom",
+   "commons": "File:Elementary classroom in Alaska.jpg",
+   "tekst": "Klasserom",
+   "emner": "skole barn utdanning"
+  },
+  {
+   "id": "skolebuss",
+   "commons": "File:IC CE school bus (shortened chassis).jpg",
+   "tekst": "Skolebuss",
+   "emner": "skole barn usa"
+  },
+  {
+   "id": "bibliotek",
+   "commons": "File:20170420 Beinecke Rare Book Library Interior Yale University New Haven Connecticut.jpg",
+   "tekst": "Bibliotek",
+   "emner": "bøker kultur utdanning"
+  },
+  {
+   "id": "ar15",
+   "commons": "File:AT-AR15-OMNI-556.jpg",
+   "tekst": "AR-15-rifle",
+   "emner": "våpen usa"
+  },
+  {
+   "id": "carrier",
+   "commons": "File:USS Gerald R. Ford (CVN-78) underway in the Atlantic Ocean on 9 October 2022 (221009-N-TL968-1248).JPG",
+   "tekst": "Hangarskipet USS Gerald R. Ford",
+   "emner": "usa marine forsvar"
+  },
+  {
+   "id": "destroyer",
+   "commons": "File:US Navy 080906-N-1082Z-067 The guided-missile destroyer USS Roosevelt (DDG 80) transits the Atlantic Ocean.jpg",
+   "tekst": "Amerikansk destroyer",
+   "emner": "usa marine forsvar"
+  },
+  {
+   "id": "tomahawk",
+   "commons": "File:Frank E Petersen Jr Supports Operation Epic Fury (9542622).jpg",
+   "tekst": "Missil skytes ut fra en amerikansk destroyer",
+   "emner": "usa angrep missil"
+  },
+  {
+   "id": "f35",
+   "commons": "File:F-35A flight (cropped).jpg",
+   "tekst": "F-35-kampfly",
+   "emner": "usa flyvåpen angrep"
+  },
+  {
+   "id": "b2",
+   "commons": "File:B-2 first flight 071201-F-9999J-034.jpg",
+   "tekst": "B-2-bombefly",
+   "emner": "usa flyvåpen angrep"
+  },
+  {
+   "id": "reaper",
+   "commons": "File:MQ-9 Reaper UAV (cropped).jpg",
+   "tekst": "Militær drone",
+   "emner": "drone angrep"
+  },
+  {
+   "id": "shahed",
+   "commons": "File:2023 IRGC Aerospace Force achievements Exhibition in Qom (33).jpg",
+   "tekst": "Iransk Shahed-drone",
+   "emner": "drone iran"
+  },
+  {
+   "id": "patriot",
+   "commons": "File:U-s-service-members-stand-by-a-patriot-missile-battery-in-gaziantep-turkey.jpg",
+   "tekst": "Patriot-luftvern",
+   "emner": "luftvern raketter"
+  },
+  {
+   "id": "ubat",
+   "commons": "File:US Navy 040730-N-1234E-002 PCU Virginia (SSN 774) returns to the General Dynamics Electric Boat shipyard.jpg",
+   "tekst": "Atomubåt",
+   "emner": "usa marine ubåt"
+  },
+  {
+   "id": "havanna",
+   "commons": "File:DJI 0197 crp wiki.jpg",
+   "tekst": "Havanna",
+   "emner": "cuba"
+  },
+  {
+   "id": "kapitol-havanna",
+   "commons": "File:El Capitolio Havana Cuba.jpg",
+   "tekst": "El Capitolio i Havanna",
+   "emner": "cuba politikk"
+  },
+  {
+   "id": "morro",
+   "commons": "File:Cuba 2013-01-31 (8599030675).jpg",
+   "tekst": "Festningen El Morro i Havanna",
+   "emner": "cuba havn"
+  },
+  {
+   "id": "havanna-havn",
+   "commons": "File:Havana Port (40389777970).jpg",
+   "tekst": "Havnen i Havanna",
+   "emner": "cuba havn verft"
+  },
+  {
+   "id": "malecon",
+   "commons": "File:Havana malecon (cropped).jpg",
+   "tekst": "Malecón i Havanna",
+   "emner": "cuba"
+  },
+  {
+   "id": "guantanamo",
+   "commons": "File:US Navy 100506-N-8241M-191 An aerial view of Bulkeley Hall at Naval Station Guantanamo Bay, Cuba. Bulkeley Hall is the naval station headquarters and administration building.jpg",
+   "tekst": "Guantánamo-basen",
+   "emner": "cuba usa marine"
+  },
+  {
+   "id": "caracas",
+   "commons": "File:Caracas desde el ávila.jpg",
+   "tekst": "Caracas i Venezuela",
+   "emner": "venezuela"
+  },
+  {
+   "id": "mexico-by",
+   "commons": "File:Wikimania 2015 15.07.2015 17-00-11.JPG",
+   "tekst": "Nasjonalpalasset i Mexico by",
+   "emner": "mexico"
+  },
+  {
+   "id": "ottawa",
+   "commons": "File:Ottawa - ON - Stadtansicht.jpg",
+   "tekst": "Parlamentet i Ottawa",
+   "emner": "canada politikk"
+  },
+  {
+   "id": "panama",
+   "commons": "File:Agua Clara Locks 09 2019 0822.jpg",
+   "tekst": "Panamakanalen",
+   "emner": "panama sjøfart"
+  },
+  {
+   "id": "buenos-aires",
+   "commons": "File:Casa Rosada exterior from Plaza de Mayo.JPG",
+   "tekst": "Casa Rosada i Buenos Aires",
+   "emner": "argentina"
+  },
+  {
+   "id": "westminster",
+   "commons": "File:Palace of Westminster as seen from Westminster Bridge.jpg",
+   "tekst": "Parlamentet i London",
+   "emner": "storbritannia politikk"
+  },
+  {
+   "id": "overhuset",
+   "commons": "File:Chamber of the House of Lords benches.jpg",
+   "tekst": "Overhuset i London",
+   "emner": "storbritannia overhuset"
+  },
+  {
+   "id": "underhuset",
+   "commons": "File:Prime Minister's Questions, 7 February 2024 08.jpg",
+   "tekst": "Underhuset i London",
+   "emner": "storbritannia underhuset"
+  },
+  {
+   "id": "downing",
+   "commons": "File:Downing Street.001 - London.JPG",
+   "tekst": "10 Downing Street",
+   "emner": "storbritannia statsminister"
+  },
+  {
+   "id": "tower-bridge",
+   "commons": "File:Tower Bridge at Dawn.jpg",
+   "tekst": "Tower Bridge i London",
+   "emner": "storbritannia london"
+  },
+  {
+   "id": "buckingham",
+   "commons": "File:Buckingham Palace London Morning 2020 01 (cropped).jpg",
+   "tekst": "Buckingham Palace",
+   "emner": "storbritannia kongehus"
+  },
+  {
+   "id": "politi-london",
+   "commons": "File:Met in the Park 2023 10.jpg",
+   "tekst": "Politiet i London",
+   "emner": "storbritannia politi"
+  },
+  {
+   "id": "eiffel",
+   "commons": "File:2013 Fireworks on Eiffel Tower 11.jpg",
+   "tekst": "Eiffeltårnet i Paris",
+   "emner": "frankrike paris"
+  },
+  {
+   "id": "elysee",
+   "commons": "File:Secretary Pompeo Arrives to Meet with French Foreign Minister Le Drian in Paris (50610423656) (cropped).jpg",
+   "tekst": "Élyséepalasset i Paris",
+   "emner": "frankrike president"
+  },
+  {
+   "id": "notre-dame",
+   "commons": "File:Notre-Dame de Paris, 4 October 2017.jpg",
+   "tekst": "Notre-Dame i Paris",
+   "emner": "frankrike kirke kristendom"
+  },
+  {
+   "id": "assemblee",
+   "commons": "File:Façade Palais Bourbon 3.jpg",
+   "tekst": "Nasjonalforsamlingen i Paris",
+   "emner": "frankrike politikk"
+  },
+  {
+   "id": "omaha",
+   "commons": "File:Crosses, Normandy American Cemetery and Memorial, June 2012.jpg",
+   "tekst": "Den amerikanske krigskirkegården i Normandie",
+   "emner": "frankrike krig d-dagen historie"
+  },
+  {
+   "id": "riksdag-berlin",
+   "commons": "File:Berlin - Reichstag 1970.jpg",
+   "tekst": "Riksdagsbygningen i Berlin",
+   "emner": "tyskland politikk"
+  },
+  {
+   "id": "brandenburg",
+   "commons": "File:Berlin-Brandenburg Gate overview.jpg",
+   "tekst": "Brandenburger Tor i Berlin",
+   "emner": "tyskland berlin"
+  },
+  {
+   "id": "berlaymont",
+   "commons": "File:Berlaymont building (DSCF7542-DSCF7548).jpg",
+   "tekst": "EU-kommisjonen i Brussel",
+   "emner": "eu europa"
+  },
+  {
+   "id": "eu-parlament",
+   "commons": "File:European Parliament Strasbourg Hemicycle - Diliff.jpg",
+   "tekst": "EU-parlamentet i Strasbourg",
+   "emner": "eu europa"
+  },
+  {
+   "id": "ecb",
+   "commons": "File:Europäische Zentralbank Frankfurt.jpg",
+   "tekst": "Den europeiske sentralbanken i Frankfurt",
+   "emner": "eu euro økonomi"
+  },
+  {
+   "id": "eurosedler",
+   "commons": "File:50 Eurobanknoten in der Hand aufgefaechert.JPG",
+   "tekst": "Eurosedler",
+   "emner": "euro økonomi eu"
+  },
+  {
+   "id": "binnenhof",
+   "commons": "File:Den Haag Binnenhof 02.jpg",
+   "tekst": "Binnenhof i Haag",
+   "emner": "nederland politikk"
+  },
+  {
+   "id": "icc",
+   "commons": "File:International Criminal Court building (2019) in The Hague 01 (cropped).jpg",
+   "tekst": "Den internasjonale straffedomstolen i Haag",
+   "emner": "icc rett"
+  },
+  {
+   "id": "icj",
+   "commons": "File:Friedenspalast Den Haag (100MP).jpg",
+   "tekst": "Fredspalasset i Haag",
+   "emner": "icj rett"
+  },
+  {
+   "id": "fn-hk",
+   "commons": "File:Midtown Manhattan Skyline 004 (cropped).jpg",
+   "tekst": "FNs hovedkvarter i New York",
+   "emner": "fn"
+  },
+  {
+   "id": "fn-sikkerhetsrad",
+   "commons": "File:UN Security Council Nov 16 2023.jpg",
+   "tekst": "FNs sikkerhetsråd",
+   "emner": "fn"
+  },
+  {
+   "id": "nato",
+   "commons": "File:2018 NATO Summit in Brussels (29510554308).jpg",
+   "tekst": "NATOs hovedkvarter i Brussel",
+   "emner": "nato forsvar"
+  },
+  {
+   "id": "peterskirken",
+   "commons": "File:Basilica di San Pietro in Vaticano September 2015-1a.jpg",
+   "tekst": "Peterskirken i Roma",
+   "emner": "kristendom paven vatikanet"
+  },
+  {
+   "id": "roma",
+   "commons": "File:Colosseo 2020.jpg",
+   "tekst": "Colosseum i Roma",
+   "emner": "italia historie"
+  },
+  {
+   "id": "akropolis",
+   "commons": "File:1029 Acropolis of Athens in Greece at night Photo by Giles Laurent.jpg",
+   "tekst": "Akropolis i Athen",
+   "emner": "hellas historie vesten"
+  },
+  {
+   "id": "wien",
+   "commons": "File:Wien - Neue Hofburg.JPG",
+   "tekst": "Hofburg i Wien",
+   "emner": "østerrike"
+  },
+  {
+   "id": "budapest",
+   "commons": "File:Hungarian Parliament Building from across the Danube, 2025-01-11.jpg",
+   "tekst": "Parlamentet i Budapest",
+   "emner": "ungarn politikk"
+  },
+  {
+   "id": "warszawa",
+   "commons": "File:Royal Castle in Warsaw, Poland, 2022, 03.jpg",
+   "tekst": "Slottet i Warszawa",
+   "emner": "polen"
+  },
+  {
+   "id": "krakow",
+   "commons": "File:Wawel (4).jpg",
+   "tekst": "Wawel-slottet i Krakow",
+   "emner": "polen"
+  },
+  {
+   "id": "auschwitz",
+   "commons": "File:Auschwitz I (22 May 2010) b.jpg",
+   "tekst": "Auschwitz",
+   "emner": "jøder holocaust"
+  },
+  {
+   "id": "madrid",
+   "commons": "File:Congreso de los Diputados (1850) heute Palacio de las Cortes span Parlament Madrid España - Foto Wolfgang Pehlemann P1250289.jpg",
+   "tekst": "Parlamentet i Madrid",
+   "emner": "spania politikk"
+  },
+  {
+   "id": "stockholm",
+   "commons": "File:2011-06-11 01 Parliament House of Sweden (Riksdagshuset) in Gamla Stan, Stockholm.jpg",
+   "tekst": "Riksdagen i Stockholm",
+   "emner": "sverige politikk"
+  },
+  {
+   "id": "christiansborg",
+   "commons": "File:Christiansborg Slot Copenhagen 2014 01.jpg",
+   "tekst": "Christiansborg i København",
+   "emner": "danmark politikk"
+  },
+  {
+   "id": "stortinget",
+   "commons": "File:Storting building.jpg",
+   "tekst": "Stortinget i Oslo",
+   "emner": "norge politikk"
+  },
+  {
+   "id": "nuuk",
+   "commons": "File:Cathedrale Nuuk 2023 (cropped).jpg",
+   "tekst": "Domkirken i Nuuk på Grønland",
+   "emner": "grønland"
+  },
+  {
+   "id": "kyiv",
+   "commons": "File:Maidan Nezalezhnosti3.jpg",
+   "tekst": "Uavhengighetsplassen i Kyiv",
+   "emner": "ukraina krig"
+  },
+  {
+   "id": "kreml",
+   "commons": "File:Moscow Kremlin (8281675670).jpg",
+   "tekst": "Kreml i Moskva",
+   "emner": "russland"
+  },
+  {
+   "id": "den-himmelske-freds-plass",
+   "commons": "File:Forbidden City Gate of Heaven 2.jpg",
+   "tekst": "Den himmelske freds port i Beijing",
+   "emner": "kina"
+  },
+  {
+   "id": "seoul",
+   "commons": "File:Seoul-National.Assembly-02.jpg",
+   "tekst": "Nasjonalforsamlingen i Seoul",
+   "emner": "sør-korea"
+  },
+  {
+   "id": "tokyo",
+   "commons": "File:National Diet Building 02.jpg",
+   "tekst": "Parlamentet i Tokyo",
+   "emner": "japan"
+  },
+  {
+   "id": "new-delhi",
+   "commons": "File:India Gate from Rajpath.jpg",
+   "tekst": "India Gate i New Delhi",
+   "emner": "india"
+  },
+  {
+   "id": "phuket",
+   "commons": "File:Phuket (HKT - VTSP) AN2272038.jpg",
+   "tekst": "Flyplassen i Phuket",
+   "emner": "thailand fly reise"
+  },
+  {
+   "id": "bangkok",
+   "commons": "File:0005574 - Wat Phra Kaew 006.jpg",
+   "tekst": "Det store palasset i Bangkok",
+   "emner": "thailand"
+  },
+  {
+   "id": "abuja",
+   "commons": "File:National Christian Centre.jpg",
+   "tekst": "Nasjonalkirken i Abuja",
+   "emner": "nigeria kristne forfølgelse"
+  },
+  {
+   "id": "sydney",
+   "commons": "File:Sydney opera house side view.jpg",
+   "tekst": "Operahuset i Sydney",
+   "emner": "australia"
+  },
+  {
+   "id": "bibel",
+   "commons": "File:Altar and bible st Johns Lutheran.jpg",
+   "tekst": "Bibel",
+   "emner": "kristendom tro"
+  },
+  {
+   "id": "gutenberg",
+   "commons": "File:Gutenberg Bible.jpg",
+   "tekst": "Gutenbergbibelen",
+   "emner": "kristendom historie bøker"
+  },
+  {
+   "id": "kirkebenker",
+   "commons": "File:ICS traditional church pews.jpg",
+   "tekst": "Kirkebenker",
+   "emner": "kristendom kirke"
+  },
+  {
+   "id": "fodselskirken",
+   "commons": "File:Church of the Nativity (7703592746).jpg",
+   "tekst": "Fødselskirken i Betlehem",
+   "emner": "kristendom betlehem jul"
+  },
+  {
+   "id": "gravkirken",
+   "commons": "File:Church of the Holy Sepulchre by Gerd Eichmann (cropped).jpg",
+   "tekst": "Gravkirken i Jerusalem",
+   "emner": "kristendom jerusalem påske"
+  },
+  {
+   "id": "julekrybbe",
+   "commons": "File:BarcelonaNativityScene.jpg",
+   "tekst": "Julekrybbe",
+   "emner": "jul kristendom"
+  },
+  {
+   "id": "torah",
+   "commons": "File:Two Torah scrolls.jpg",
+   "tekst": "Torarull",
+   "emner": "jøder tro"
+  },
+  {
+   "id": "menora",
+   "commons": "File:RoyLindmanHanukkahMenorah.jpg",
+   "tekst": "Hanukkalysestake",
+   "emner": "jøder hanukka"
+  },
+  {
+   "id": "synagoge",
+   "commons": "File:Alte Synagoge Essen 2014.jpg",
+   "tekst": "Synagoge",
+   "emner": "jøder antisemittisme"
+  },
+  {
+   "id": "koran",
+   "commons": "File:4.8-17-1990-Guld-koranside-recto-og-verso.jpg",
+   "tekst": "Koranen",
+   "emner": "islam"
+  },
+  {
+   "id": "minaret",
+   "commons": "File:Po-i-Kalyan mosque with Kalyan minaret.jpg",
+   "tekst": "Moské i Bukhara i Usbekistan",
+   "emner": "islam europa"
+  },
+  {
+   "id": "moske-europa",
+   "commons": "File:East London Mosque Front View.jpg",
+   "tekst": "Moské i Øst-London",
+   "emner": "islam europa storbritannia"
+  },
+  {
+   "id": "smarttelefon",
+   "commons": "File:Wikipedia homepage on a large Android phone, 2015-04-16.jpg",
+   "tekst": "Smarttelefon",
+   "emner": "teknologi mobil sosiale medier"
+  },
+  {
+   "id": "iphone",
+   "commons": "File:IPhone 13 Pro camera lens group.jpg",
+   "tekst": "iPhone",
+   "emner": "teknologi apple mobil"
+  },
+  {
+   "id": "apple",
+   "commons": "File:Aerial view of Apple Park dllu.jpg",
+   "tekst": "Apples hovedkvarter i California",
+   "emner": "teknologi apple"
+  },
+  {
+   "id": "meta",
+   "commons": "File:Meta HQ 2023.png",
+   "tekst": "Metas hovedkvarter i California",
+   "emner": "teknologi sosiale medier facebook"
+  },
+  {
+   "id": "google",
+   "commons": "File:Google Campus, Mountain View, CA.jpg",
+   "tekst": "Googles hovedkvarter i California",
+   "emner": "teknologi google"
+  },
+  {
+   "id": "datasenter",
+   "commons": "File:Amazon AWS us-west-2 morrow east AZ 01.jpg",
+   "tekst": "Datasenter",
+   "emner": "teknologi ki"
+  },
+  {
+   "id": "databrikke",
+   "commons": "File:Intel 8742 153056995.jpg",
+   "tekst": "Databrikke",
+   "emner": "teknologi økonomi"
+  },
+  {
+   "id": "tastatur",
+   "commons": "File:Greek Keyboard (Macbook Pro).jpg",
+   "tekst": "Tastatur",
+   "emner": "teknologi datakriminalitet"
+  },
+  {
+   "id": "aviser",
+   "commons": "File:Newspaper vendor.jpg",
+   "tekst": "Aviser",
+   "emner": "medier presse"
+  },
+  {
+   "id": "mikrofon",
+   "commons": "File:Astatic crystal mic.jpg",
+   "tekst": "Mikrofon",
+   "emner": "medier ytringsfrihet"
+  },
+  {
+   "id": "tv-studio",
+   "commons": "File:Celebro Studios Gallery.jpg",
+   "tekst": "TV-studio",
+   "emner": "medier presse"
+  },
+  {
+   "id": "nyse",
+   "commons": "File:NYSE นายกรัฐมนตรี เข้าร่วมการประชุมสมัชชาสหประชาชาติ - Flickr - Abhisit Vejjajiva (17).jpg",
+   "tekst": "Børsgulvet i New York",
+   "emner": "økonomi børs"
+  },
+  {
+   "id": "dollar",
+   "commons": "File:Obverse of the $100 Federal Reserve Note.jpg",
+   "tekst": "Hundredollarseddel",
+   "emner": "økonomi penger usa"
+  },
+  {
+   "id": "gull",
+   "commons": "File:Gold bullion 2.jpg",
+   "tekst": "Gullbarre",
+   "emner": "økonomi penger"
+  },
+  {
+   "id": "oljepumpe",
+   "commons": "File:Pump Jack.jpg",
+   "tekst": "Oljepumpe",
+   "emner": "olje energi"
+  },
+  {
+   "id": "raffineri",
+   "commons": "File:Anacortes Refinery 31911.JPG",
+   "tekst": "Oljeraffineri",
+   "emner": "olje energi"
+  },
+  {
+   "id": "bensinstasjon",
+   "commons": "File:Gas-pump-Indiana-USA.jpg",
+   "tekst": "Bensinstasjon",
+   "emner": "olje priser økonomi"
+  },
+  {
+   "id": "atomkraft",
+   "commons": "File:Centrale-nucléaire-de-saint-alban-1.jpg",
+   "tekst": "Atomkraftverk",
+   "emner": "energi atom"
+  },
+  {
+   "id": "vindkraft",
+   "commons": "File:Wind turbines in southern California 2016.jpg",
+   "tekst": "Vindkraft",
+   "emner": "energi klima"
+  },
+  {
+   "id": "sykehus",
+   "commons": "File:Hospital-de-Bellvitge.jpg",
+   "tekst": "Sykehus",
+   "emner": "helse"
+  },
+  {
+   "id": "vaksine",
+   "commons": "File:Smallpox vaccine.jpg",
+   "tekst": "Vaksine",
+   "emner": "helse vaksine"
+  },
+  {
+   "id": "cdc",
+   "commons": "File:CDC HDR I.jpg",
+   "tekst": "CDC i Atlanta",
+   "emner": "helse smitte usa"
+  },
+  {
+   "id": "laboratorium",
+   "commons": "File:Chemisches Labor.jpg",
+   "tekst": "Laboratorium",
+   "emner": "helse forskning"
+  },
+  {
+   "id": "ambulanse",
+   "commons": "File:American Medical Response AMR Ford Transit Ambulance (52794460376).jpg",
+   "tekst": "Ambulanse",
+   "emner": "helse ulykke"
+  },
+  {
+   "id": "honning",
+   "commons": "File:Miels d'Alsace agriculture biologique.jpg",
+   "tekst": "Honning",
+   "emner": "mat"
+  },
+  {
+   "id": "supermarked",
+   "commons": "File:Stop&Shop.jpg",
+   "tekst": "Matbutikk",
+   "emner": "priser økonomi mat"
+  },
+  {
+   "id": "nyfodt",
+   "commons": "File:Krevetac22.JPG",
+   "tekst": "Barneseng",
+   "emner": "barn familie abort"
+  },
+  {
+   "id": "lekeplass",
+   "commons": "File:AccessiblePlayground.JPG",
+   "tekst": "Lekeplass",
+   "emner": "barn familie"
+  },
+  {
+   "id": "gifteringer",
+   "commons": "File:Wedding rings photo by Litho Printers.jpg",
+   "tekst": "Gifteringer",
+   "emner": "familie ekteskap"
+  },
+  {
+   "id": "bryllup",
+   "commons": "File:Hochzeitstorte.jpg",
+   "tekst": "Bryllupskake",
+   "emner": "familie ekteskap"
+  },
+  {
+   "id": "kirkegard",
+   "commons": "File:Arlington House.jpg",
+   "tekst": "Arlington-kirkegården",
+   "emner": "usa forsvar død"
+  },
+  {
+   "id": "brannbil",
+   "commons": "File:20230306 HOWO T5G 340 fire engine in Kaifeng.jpg",
+   "tekst": "Brannbil",
+   "emner": "brann ulykke"
+  },
+  {
+   "id": "skogbrann",
+   "commons": "File:Deerfire high res.jpg",
+   "tekst": "Skogbrann",
+   "emner": "brann klima"
+  },
+  {
+   "id": "orkan",
+   "commons": "File:Dramatic Views of Hurricane Florence from the International Space Station From 9 12 (42828603210) (cropped).jpg",
+   "tekst": "Orkan sett fra verdensrommet",
+   "emner": "vær uvær"
+  },
+  {
+   "id": "sno-fly",
+   "commons": "File:A U.S. Army C-37B aircraft transporting Army Chief of Staff Gen. Raymond T. Odierno, gets de-iced before it departs Joint Base Elmendorf-Richardson, Alaska.jpg",
+   "tekst": "Avising av fly",
+   "emner": "fly vinter vær"
+  },
+  {
+   "id": "passasjerfly",
+   "commons": "File:United A320 N405UA at BOS (33787222465).jpg",
+   "tekst": "Passasjerfly",
+   "emner": "fly reise"
+  },
+  {
+   "id": "flyplass",
+   "commons": "File:Aerial wiew of Los Angeles International Airport, Juy 2022 (2).jpg",
+   "tekst": "Flyplass",
+   "emner": "fly reise"
+  },
+  {
+   "id": "jernbane",
+   "commons": "File:2007-06-18 - Gare de Paris-Est - TGV 4402.JPG",
+   "tekst": "Høyhastighetstog",
+   "emner": "samferdsel"
+  },
+  {
+   "id": "rakettoppskyting",
+   "commons": "File:CYGNUS NG-24 Launches from Cape Canaveral Space Force Station (9617819).jpg",
+   "tekst": "Rakettoppskyting fra Cape Canaveral",
+   "emner": "romfart teknologi"
+  },
+  {
+   "id": "manen",
+   "commons": "File:FullMoon2010.jpg",
+   "tekst": "Månen",
+   "emner": "romfart"
+  },
+  {
+   "id": "kart-midtosten",
+   "commons": "File:Middle east.jpg",
+   "tekst": "Midtøsten",
+   "emner": "midtøsten"
+  },
+  {
+   "id": "knesset-sal",
+   "commons": "File:PikiWiki Israel 7260 Knesset-Room.jpg",
+   "tekst": "Plenumssalen i Knesset",
+   "emner": "israel politikk knesset avstemning opposisjon"
+  },
+  {
+   "id": "ben-gurion-terminal",
+   "commons": "File:Airport Tel Aviv Bengurion.jpg",
+   "tekst": "Terminal på Ben Gurion-flyplassen",
+   "emner": "israel fly reise"
+  },
+  {
+   "id": "tel-aviv-kveld",
+   "commons": "File:Azriely.jpg",
+   "tekst": "Tel Aviv om kvelden",
+   "emner": "israel by"
+  },
+  {
+   "id": "qaraoun",
+   "commons": "File:Mount Hermon and Lake Qaraoun.jpg",
+   "tekst": "Qaraoun-sjøen og Hermon-fjellet i Libanon",
+   "emner": "libanon bekaa hermon"
+  },
+  {
+   "id": "tripoli-by",
+   "commons": "File:OldTripoli.jpg",
+   "tekst": "Tripoli i Nord-Libanon",
+   "emner": "libanon nord by"
+  },
+  {
+   "id": "kongressen-sal",
+   "commons": "File:2019 State of the Union (47006679041).jpg",
+   "tekst": "Kongressen samlet i Representantenes hus",
+   "emner": "usa kongressen politikk"
+  },
+  {
+   "id": "nyc-metro-stasjon",
+   "commons": "File:34 St-Hudson Yards Station (21389427245).jpg",
+   "tekst": "T-banetunnel i New York",
+   "emner": "usa new york kriminalitet"
+  },
+  {
+   "id": "kommunistpartiet-cuba",
+   "commons": "File:Comité Central PCC.jpg",
+   "tekst": "Kommunistpartiets hovedkontor i Havanna",
+   "emner": "cuba regime kommunisme"
+  },
+  {
+   "id": "havanna-gate",
+   "commons": "File:Cuba May 2014 (14181430042).jpg",
+   "tekst": "Gate i Havanna",
+   "emner": "cuba folk"
+  },
+  {
+   "id": "overhuset-sal",
+   "commons": "File:Lord Judge (51111275854).jpg",
+   "tekst": "Salen i Overhuset",
+   "emner": "storbritannia overhuset"
+  },
+  {
+   "id": "eu-flagg",
+   "commons": "File:Belgique - Bruxelles - Schuman - Berlaymont - 02.jpg",
+   "tekst": "EU-flagget ved Kommisjonen",
+   "emner": "eu europa"
+  },
+  {
+   "id": "fn-flagg",
+   "commons": "File:UN Members Flags2.JPG",
+   "tekst": "Flagg ved FN-bygningen i New York",
+   "emner": "fn"
+  },
+  {
+   "id": "omaha-1944",
+   "commons": "File:Into the Jaws of Death 23-0455M edit.jpg",
+   "tekst": "Landgangen på Omaha Beach i 1944",
+   "emner": "krig d-dagen historie frankrike"
+  },
+  {
+   "id": "sykehusrom",
+   "commons": "File:ER room after a trauma.jpg",
+   "tekst": "Sykehusrom",
+   "emner": "helse"
+  },
+  {
+   "id": "flykabin",
+   "commons": "File:American Airlines Airbus A321neo economy cabin.jpg",
+   "tekst": "Flykabin",
+   "emner": "fly reise"
+  },
+  {
+   "id": "hoyesterett-us-dag",
+   "commons": "File:Flickr - USCapitol - U.S. Supreme Court Building.jpg",
+   "tekst": "USAs høyesterett",
+   "emner": "usa rett høyesterett"
+  },
+  {
+   "id": "tollkontroll",
+   "commons": "File:CBP Seizes Traveling Garden - Prohibited Plants Found in Passenger's Luggage at Dallas Airport (32523350480).jpg",
+   "tekst": "Tollkontroll av bagasje i USA",
+   "emner": "usa toll innvandring grense matvarer",
+   "y": 0.45
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+name: Hent bilder til nyhetene
+on:
+  push:
+    branches: [main]
+    paths: [src/_data/nyhetsbilder.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: nyhetsbilder
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip install --quiet pillow || pip install --quiet --break-system-packages pillow
+      - run: python3 scripts/hent-nyhetsbilder.py
+      - name: Oppdater siden
+        run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add -A src/_data/nyhetsbilder.json src/wp-content/uploads/nyheter
+          git diff --cached --quiet && exit 0
+          git commit -m "Nyhetsrapport: bilder hentet til arkivet"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done; exit 1
