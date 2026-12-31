@@ -1,0 +1,40 @@
+{# Boks til høyre for Israel-bildene. Logoer: /assets/organisasjoner/<logo>.webp. Mangler filen, vises bare navnet. #}
+<aside class="og" aria-label="Organisasjoner for Israel">
+  <p class="og-tekst">Organisasjoner for Israel</p>
+  <ul class="og-liste">
+    {%- for o in organisasjoner %}
+    <li><a href="{{ o.lenke }}" target="_blank" rel="noopener">{% set l = o.logo | orglogo %}{% if l %}<img src="{{ l }}" alt="" loading="lazy">{% else %}<i class="og-plass"></i>{% endif %}<span>{{ o.navn }}</span></a></li>
+    {%- endfor %}
+  </ul>
+</aside>
+<style>
+.og{box-sizing:border-box;padding:16px;border:1px solid #919785;text-align:center}
+.og-tekst{margin:0;color:#3b2e24;font-family:Spectral,Georgia,serif;font-size:20px;line-height:1.35}
+.og-tekst::after{content:"";display:block;width:44px;margin:10px auto 0;border-top:2px solid #c29a45}
+.og-liste{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;margin:16px 0 0;padding:0;list-style:none}
+.og-liste a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;height:100%;color:#1c2b3a;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.25;text-decoration:none}
+.og-liste a:hover span,.og-liste a:focus-visible span{text-decoration:underline}
+.og-liste img{display:block;max-width:100%;height:52px;object-fit:contain;mix-blend-mode:multiply}
+.og-plass{display:none}
+@media (min-width:1745px){
+.isr-rad{position:relative}
+.og{display:flex;flex-direction:column;position:absolute;left:calc(100% + 8px);top:var(--og-t,76px);width:286px;height:var(--og-h,861px)}
+.og-liste{flex:1;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(8,minmax(0,1fr));gap:4px;margin-top:8px}
+.og-liste a{gap:5px;font-size:13px}
+.og-liste img{max-width:215px}
+}
+@media (max-width:1744px){.og{margin:14px 0 8px}}
+@media (max-width:700px){.og-liste{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script>
+/* PC: boksen er nøyaktig like høy som bildene */
+(function () {
+  var b = document.querySelector(".isr-bane"), k = document.querySelector(".isr-kort"), o = document.querySelector(".og"), r = document.querySelector(".isr-rad");
+  if (!b || !k || !o || !r || !window.ResizeObserver) return;
+  function maal() {
+    o.style.setProperty("--og-t", Math.round(b.getBoundingClientRect().top - r.getBoundingClientRect().top) + "px");
+    o.style.setProperty("--og-h", 3 * k.offsetHeight + 24 + "px");
+  }
+  new ResizeObserver(maal).observe(b);
+})();
+</script>

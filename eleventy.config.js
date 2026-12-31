@@ -22,6 +22,7 @@ export default function (eleventyConfig) {
     if (!b || b.feil || !fs.existsSync("src" + fil)) return null;
     return { fil, tekst: b.tekst, side: b.side || "", foto: "Foto: " + fotograf(b.fotograf) + (/^cc by/i.test(b.lisens || "") ? " / " + b.lisens : "") };
   });
+  eleventyConfig.addFilter("orglogo", (n) => ["svg", "webp", "png"].map((e) => `/assets/organisasjoner/${n}.${e}`).find((f) => fs.existsSync("src" + f)));
   // { lenken til saken: lydfilen } for nyhetene som har lyd
   eleventyConfig.addFilter("nyhetslyd", (saker) => JSON.stringify(Object.fromEntries((saker || [])
     .filter((n) => fs.existsSync(`.nyhetslyd/${nyhetsfil(n)}`))
