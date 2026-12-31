@@ -4,7 +4,7 @@
 .jm-rad{display:flex;gap:6px;align-items:stretch}
 .jm-utenfor .jm-rad{gap:var(--jm-avstand,8px)}
 .jm-rad .jm-grid{flex:1 1 auto;min-width:0}
-.jm-grid{display:grid;grid-template-columns:56fr 25fr 19fr;grid-template-rows:44fr 15fr 41fr;grid-template-areas:"a c c" "a d e" "b d e";gap:6px;aspect-ratio:16/9.6}
+.jm-grid{display:grid;grid-template-columns:56fr 25fr 19fr;grid-template-rows:44fr 6fr calc(50% - 3px);grid-template-areas:"a c c" "a d e" "b d e";gap:6px;aspect-ratio:16/10.8}
 .jm-status{grid-column:1 / -1;padding:1em 0;opacity:.7}
 .jm-tile{position:relative;overflow:hidden;display:block;background:#333;text-decoration:none}
 .jm-tile.siste{grid-area:a}.jm-tile.dagens{grid-area:b}.jm-tile.h1{grid-area:c}.jm-tile.h2{grid-area:d}.jm-tile.h3{grid-area:e}.jm-tile.h4{display:none}
@@ -36,7 +36,7 @@
 .jm-bokknapp{display:inline-block;padding:7px 16px;background:#c8a44d;color:#1b2a44;text-decoration:none;border-radius:3px;font-weight:600}
 .jm-bokknapp:hover{background:#d8b65e}
 /* PC: ulike ruter og overskrifter, som på en avisforside */
-@media (min-width:701px){.jm-tile.siste h3{font-size:1.95em;line-height:1.15}.jm-tile.dagens h3{font-size:1.35em}.jm-tile.h1 h3{font-size:1.25em}.jm-tile.h2 h3{font-size:1.1em}.jm-tile.h3 h3{font-size:.95em}}
+@media (min-width:701px){.jm-tile.siste h3,.jm-tile.dagens h3{font-size:1.7em;line-height:1.18}.jm-tile.h1 h3{font-size:1.25em}.jm-tile.h2 h3{font-size:1.1em}.jm-tile.h3 h3{font-size:.95em}}
 @media (min-width:701px) and (max-width:1100px){.jm-grid{grid-template-columns:1fr 1fr;grid-template-rows:40fr 32fr 28fr;grid-template-areas:"a a" "b c" "d e"}.jm-rad .jm-grid{aspect-ratio:1/1}.jm-tile h3,.jm-tile.dagens h3,.jm-tile.h1 h3,.jm-tile.h2 h3,.jm-tile.h3 h3{font-size:1em}.jm-tile.siste h3{font-size:1.5em}}
 @media (max-width:700px){.jm-rad{flex-direction:column}.jm-bok{flex:none}.jm-boklenke{flex:none;max-width:260px}.jm-grid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-template-areas:"a a" "b b" "c d" "e f";aspect-ratio:auto}.jm-tile{aspect-ratio:1/1}.jm-tile.h4{display:block;grid-area:f}.jm-lag h3{font-size:.95em}.jm-tile.stor{aspect-ratio:16/10}.jm-tile.stor h3{font-size:1.3em}}
 @media (prefers-reduced-motion:reduce){.jm-lag{transition:none}.jm-omslag{transition:none}}
@@ -196,7 +196,7 @@
         kn.innerHTML='<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d=""/></svg><span></span>';
         kn.addEventListener('click',function(){lytt(this.parentNode);});
         t.appendChild(a);t.appendChild(kn);
-        if(k<2){t.appendChild(el('span','jm-merke',k?'Dagens lederartikkel':'Siste saker'));}
+        if(k<2){t.appendChild(el('span','jm-merke',k?'Innlegg fra ledelsesarkivet':'Nyeste innlegg'));}
         grid.appendChild(t);
         tiles.push(t);
       }
