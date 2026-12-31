@@ -2,7 +2,7 @@
 title: "Hvorfor Israel ikke tror at man kan forhandle med Iran"
 date: "2026-05-17T08:17:02"
 categories: ["samfunn-og-religion"]
-image: "/wp-content/uploads/2026/05/67d9a4d6-06dc-4232-b6e8-01a8ab7ea6c7-dempet.webp"
+image: "/wp-content/uploads/2026/05/67d9a4d6-06dc-4232-b6e8-01a8ab7ea6c7-dempet-2.webp"
 excerpt: "Amit Segal forklarer hvorfor Israel er skeptiske til forhandlinger med Iran, basert på historiske erfaringer og strategiske vurderinger."
 wpId: 10884
 ---

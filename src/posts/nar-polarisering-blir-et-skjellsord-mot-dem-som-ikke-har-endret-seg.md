@@ -2,7 +2,7 @@
 title: "Når polarisering blir et skjellsord mot dem som ikke har endret seg"
 date: "2026-08-04T14:18:07"
 categories: ["samfunn-og-religion"]
-image: "/wp-content/uploads/2026/08/2fe82fba-dda8-4d62-97eb-b6bc10f3bbeb-1-dempet.webp"
+image: "/wp-content/uploads/2026/08/2fe82fba-dda8-4d62-97eb-b6bc10f3bbeb-1-dempet-2.webp"
 wpId: 12380
 ---
 

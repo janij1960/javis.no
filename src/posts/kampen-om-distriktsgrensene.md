@@ -2,7 +2,7 @@
 title: "Kampen om distriktsgrensene"
 date: "2026-05-14T09:29:00"
 categories: ["samfunn-og-religion"]
-image: "/wp-content/uploads/2026/05/4496d671-32ca-4bc3-a5e2-a2c61a65ca33-dempet.webp"
+image: "/wp-content/uploads/2026/05/4496d671-32ca-4bc3-a5e2-a2c61a65ca33-dempet-2.webp"
 excerpt: "<p>Siden USA ble grunnlagt har kampen om kongressdistriktenes grenser vært en kilde til politisk strid. Hva er gerrymandering, og hvorfor er redistricting midt i tiåret så kontroversielt?</p>"
 wpId: 11065
 ---
