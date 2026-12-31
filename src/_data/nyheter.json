@@ -3,17 +3,45 @@
   "saker": [
     {
       "kilde": "Times of Israel",
+      "dato": "2026-12-31",
+      "tittel": "Iran: Sju tankskip i brann etter minetreff i Hormuz",
+      "sammendrag": "Iranske statsmedier melder, med henvisning til landets hær, at sju tankskip har tatt fyr etter å ha truffet sjøminer i Hormuzstredet. Hendelsene skal ha skjedd siden klokken 23.30 onsdag. Nyhetsbyrået Reuters, som formidlet meldingen, opplyser at det ikke kan bekrefte opplysningene uavhengig.",
+      "lenke": "https://www.timesofisrael.com/liveblog_entry/iran-says-seven-tankers-caught-fire-after-hitting-naval-mines-in-strait-of-hormuz"
+    },
+    {
+      "kilde": "Fox News",
+      "dato": "2026-12-31",
+      "tittel": "Bessent: IRGC-medlemmer strandet på Phuket",
+      "sammendrag": "Finansminister Scott Bessent la ut video av strandede iranske reisende som kranglet med ansatte på Phuket lufthavn. Han sier IRGC-medlemmer og familier ble strandet etter at USA samarbeidet med Thailand om å stanse flyvningene. 294 passasjerer hadde billett med Mahan Air til Teheran 24. desember. Bessent identifiserte ingen passasjerer, og Thailand har ikke bekreftet påstandene.",
+      "lenke": "https://www.foxnews.com/world/treasury-secretary-scott-bessent-us-worked-thailand-strand-irgc-linked-travelers"
+    },
+    {
+      "kilde": "Restoring the West",
+      "dato": "2026-12-29",
+      "tittel": "Når ble assimilering et skjellsord?",
+      "sammendrag": "Ayaan Hirsi Ali tar utgangspunkt i et innlegg fra amerikansk toll om forbudt viltkjøtt, og mener reisende med skjelldyr, rotter, piggsvin og aper bringer med seg praksiser i strid med amerikanske standarder. Alle må følge de samme importreglene, noe hun kaller lovlig og ikke rasistisk. Hun skriver at tollvesenet beskytter mot sykdommer som ebola og mot trusler mot landbruket.",
+      "lenke": "https://www.restoringthewest.com/p/when-did-assimilation-become-a-dirty"
+    },
+    {
+      "kilde": "Daily Wire",
       "dato": "2026-12-30",
-      "tittel": "Tankskip truffet ved saudisk raffineri",
-      "sammendrag": "Et tankskip ved Saudi-Arabias Jazan-raffineri ble truffet av et «uidentifisert prosjektil», ifølge britiske UKMTO. Mannskapet skal være i god behold, og ingen miljøskade er påvist. Raffineriet ligger ved Rødehavet, rundt 70 kilometer nord for grensen til Jemen, der en saudiledet koalisjon kjemper mot houthiene. Houthiene har tatt på seg fire angrep mot kongeriket.",
-      "lenke": "https://www.timesofisrael.com/liveblog_entry/tanker-at-saudi-refinery-hit-by-projectile-maritime-agency-says/"
+      "tittel": "Macron kritiserer angrepene på Cuba – minnes om D-dagen",
+      "sammendrag": "Frankrikes president Emmanuel Macron sa at USA handlet i strid med «folkeretten» da det angrep et marineverft og lagre i Havanna, som ifølge Trump-administrasjonen huset angrepsdroner. Kritikere, blant dem Palmer Luckey fra Anduril, delte bilde fra landgangen på Omaha Beach 6. juni 1944. Senatorene Rick Scott og Ted Cruz hånet også uttalelsen.",
+      "lenke": "https://www.dailywire.com/news/french-president-condemns-u-s-strikes-on-cuba-gets-a-reminder-about-d-day"
+    },
+    {
+      "kilde": "Times of Israel",
+      "dato": "2026-12-31",
+      "tittel": "Israel i høy beredskap mens Trump vurderer nye Iran-angrep",
+      "sammendrag": "Israelske sikkerhetsetater er i høy beredskap mens president Trump møter sitt sikkerhetsteam om en ny runde angrep mot Iran. På Mar-a-Lago møtte han blant andre JD Vance, Marco Rubio, Pete Hegseth og CIA-sjef John Ratcliffe. IDF har forberedt felles angrepsplaner med CENTCOM, men Trump har flere ganger trukket seg i siste liten.",
+      "lenke": "https://www.timesofisrael.com/israel-on-high-alert-as-trump-huddles-with-aides-on-whether-to-renew-iran-strikes/"
     },
     {
       "kilde": "Fox News",
       "dato": "2026-12-30",
-      "tittel": "Dommer: Betalt tilgang til Trumps innlegg trolig grunnlovsstridig",
-      "sammendrag": "Dommer J. Paul Oetken i Manhattan mener at det trolig bryter første og femte grunnlovstillegg å ta opptil 100 000 dollar i måneden for tidlig tilgang til Trumps Truth Social-kunngjøringer. Han avviste regjeringens krav om avvisning, men ga ikke midlertidig forføyning. Søksmålet er fra The Intercept og Freedom of the Press Foundation. Partene skal levere mer innen 15. januar.",
-      "lenke": "https://www.foxnews.com/politics/judge-rules-charging-100k-month-early-access-trumps-truth-social-posts-likely-unconstitutional"
+      "tittel": "Trump vil «frigjøre Cuba», Rubio i samtaler",
+      "sammendrag": "Trump sier han vil «frigjøre Cuba», og utenriksminister Marco Rubio fører samtaler med cubanske myndigheter etter angrepene. Ifølge varselet til Kongressen var målet La Habana Naval Shipyard, Cubas viktigste anlegg for ubemannede våpen. USA og 13 land i regionen støttet USAs bekymringer. Cuba avviser formelle forhandlinger, men erkjenner uformell kontakt. Sveits har tilbudt å mekle.",
+      "lenke": "https://foxnews.com/live-news/trump-rubio-cuba-us-strikes-december-30"
     },
     {
       "kilde": "Restoring the West",
@@ -24,24 +52,24 @@
     },
     {
       "kilde": "Daily Wire",
-      "dato": "2026-12-29",
-      "tittel": "IRGC-medlemmer strandet i Thailand etter sanksjoner",
-      "sammendrag": "Finansminister Scott Bessent la ut en video av folk han omtaler som IRGC-medlemmer og familier som konfronterer ansatte på flyplassen i Phuket etter at et Mahan Air-fly ble stoppet. Thailand sluttet å gi Mahan landingstillatelser 12. desember under amerikansk press. Thailands utenriksminister viste til sikkerhetsmangler og risikoen for amerikanske sekundærsanksjoner.",
-      "lenke": "https://www.dailywire.com/news/watch-irgc-members-stranded-in-thailand-as-u-s-sanctions-bite"
+      "dato": "2026-12-30",
+      "tittel": "Ankedomstol avviste Trumps krav i sak om transpersoner i forsvaret",
+      "sammendrag": "Et enstemmig panel på tre dommere i D.C. Circuit avviste administrasjonens hastebegjæring, uten å avgjøre om Trumps regler for transpersoner i forsvaret er lovlige. Dommer Ana Reyes' forføyning innebærer en retur til Austin-politikken for de navngitte saksøkerne. Pentagon må begynne å ta tilbake dimitterte saksøkere innen 31. desember. Åtte av tolv vil tilbake, og rettssaken starter 4. januar.",
+      "lenke": "https://www.dailywire.com/news/pentagons-fight-over-bidens-trans-troop-rules-just-got-more-complicated"
     },
     {
       "kilde": "Times of Israel",
-      "dato": "2026-12-30",
-      "tittel": "IDF: Drepte tre Hamas-operatører i Gaza",
-      "sammendrag": "IDF og Shin Bet sier de har drept tre Hamas-operatører i angrep i Gaza 23. desember, blant annet i Khan Younis. Mohammed Fathi Suleiman al-Hafi skal ha holdt fem gisler, deriblant Noam og Alma Or. Mohammed Youssef Abu Hajras skal ha deltatt i angrepet på Nir Oz 7. oktober 2023. IDF sier de brøt våpenhvilen.",
-      "lenke": "https://www.timesofisrael.com/liveblog_entry/idf-says-it-killed-3-hamas-operatives-including-one-who-held-5-hostages-another-who-invaded-on-oct-7"
+      "dato": "2026-12-31",
+      "tittel": "Høyesterettsleder: Voldelige bosettere er «jødiske terrorister»",
+      "sammendrag": "Høyesterettspresident Isaac Amit slo fast at de som utfører voldelige angrep mot palestinere på Vestbredden er «jødiske terrorister», og at staten må handle deretter. Han skrev at det er «på høy tid» å bruke administrativ forvaring. Forsvarsminister Avigdor Liberman skal ha beordret dette gjenopptatt, men Shin Bet-sjef David Zini skal blokkere det.",
+      "lenke": "https://www.timesofisrael.com/supreme-court-chief-violent-settlers-are-jewish-terrorists-state-must-treat-them-as-such/"
     },
     {
       "kilde": "Fox News",
-      "dato": "2026-12-29",
-      "tittel": "Ekspert: Cuba-angrepet skulle stanse droneblokade",
-      "sammendrag": "Draganfly-sjef Cameron Chell sier til Fox News Digital at angrepet mot Granma-anlegget i Havana skulle hindre Cuba i å masseprodusere droner og blokkere Floridastredet etter iransk mønster. Ifølge Axios har Cuba skaffet over 300 militærdroner fra Russland og Iran siden 2023. Reuters meldte at to LNG-tankskip endret kurs bort fra Floridastredet etter angrepene.",
-      "lenke": "https://www.foxnews.com/world/us-strike-cuba-shipyard-crushed-iran-style-drone-blockade-florida-strait-expert-says"
+      "dato": "2026-12-30",
+      "tittel": "USA advarer amerikanere i Gulfen mot iranske angrep",
+      "sammendrag": "USAs ambassader i Kuwait, Bahrain og Saudi-Arabia har sendt ut sikkerhetsvarsler om angrep fra Iran og Iran-støttede houthier. Iran har ifølge ambassaden angrepet slik at amerikanske eiendeler i Bahrain og Kuwait er rammet. Fiendtlighetene kan «eskalere raskt», og amerikanere bes lage beredskapsplaner. Ambassadene i Manama og Kuwait holder stengt for rutinetjenester fra onsdag til søndag.",
+      "lenke": "https://foxnews.com/travel/armed-attack-threats-prompt-urgent-us-warning-travelers-develop-contingency-plans"
     },
     {
       "kilde": "Restoring the West",
@@ -52,52 +80,24 @@
     },
     {
       "kilde": "Daily Wire",
-      "dato": "2026-12-29",
-      "tittel": "Varsler saksøker Minnesotas sosialdepartement",
-      "sammendrag": "Faye Bernstein, ansatt i Minnesotas Department of Human Services siden 2005, saksøkte 16. desember etaten og kommissær John Connolly for 26 brudd på varslerloven. Hun sier hun fra 2019 tok opp tvilsomme kontrakter, rundt 150 000 dollar i føderale opioidmidler og svak svindelkontroll, og at hun deretter ble satt på sidelinjen. Etaten sier ansatte kan varsle uten represalier.",
-      "lenke": "https://www.dailywire.com/news/fraud-whistleblower-says-state-tried-to-silence-her-now-shes-suing"
+      "dato": "2026-12-30",
+      "tittel": "Cubanske regimeinnsidere ga etterretning før angrepene",
+      "sammendrag": "Etterretningen bak USAs angrep på Cuba kom fra personer innad i den cubanske regjeringen, ikke fra amerikanske spioner, ifølge en høytstående tjenestemann sitert av Fox News. Dronebildene Trump delte skal komme fra disse innsiderne. Av frykt for represalier mot Guantanamo Bay ba Trump utenriksminister Marco Rubio kontakte cubanske myndigheter.",
+      "lenke": "https://www.dailywire.com/news/communist-regime-insiders-fed-intel-to-trump-admin-ahead-of-cuba-strikes"
     },
     {
       "kilde": "Times of Israel",
-      "dato": "2026-12-30",
-      "tittel": "Ingen dato ennå for nye samtaler mellom Israel og Syria",
-      "sammendrag": "USAs utsending Tom Barrack sier til AP at USA vil delta i neste runde samtaler mellom Israel og Syria, men at dato, sted og format ikke er bestemt. Han ønsker dialog uten forhåndsbetingelser. Syrias utenriksminister Asaad al-Shaibani sier samtalene gjelder en sikkerhetsavtale, ikke anerkjennelse av Israel. Sweida og Tyrkias nærvær er stridsspørsmål.",
-      "lenke": "https://www.timesofisrael.com/liveblog_entry/us-envoy-says-no-date-or-format-yet-for-next-israel-syria-talks-as-he-urges-no-preconditions"
+      "dato": "2026-12-31",
+      "tittel": "Politiet vil åpne 132 saker om oppvigleri etter opptøyer",
+      "sammendrag": "Politiet har bedt om 116 etterforskninger for oppfordring til vold og 16 for oppfordring til rasisme knyttet til regjeringsfiendtlige opptøyer i Tel Aviv, ifølge hebraiske medier. 127 politifolk er skadet i de tre siste opptøyene. Politiet skal ha sagt at de «ikke forventet vold i dette omfanget». Over halvparten av de pågrepne er mindreårige.",
+      "lenke": "https://www.timesofisrael.com/police-ask-to-open-132-cases-of-incitement-to-violence-racism-amid-protests-reports/"
     },
     {
       "kilde": "Fox News",
-      "dato": "2026-12-29",
-      "tittel": "Trump samler allierte i regionen etter Cuba-angrepet",
-      "sammendrag": "Trump samlet lederne i koalisjonen Shield of the Americas på Mar-a-Lago dagen etter angrepene på Cuba. Colombia brøt diplomatiske bånd med Cuba og Nicaragua 14. desember, og Trinidad og Tobago nedgraderte forbindelsene. Chile og Peru ba om diplomati, Costa Rica og Paraguay uttrykte bekymring, mens CARICOM ba om tilbakeholdenhet. FNs sikkerhetsråd møttes tirsdag.",
-      "lenke": "https://www.foxnews.com/world/trump-counter-cartel-coalition-new-front-isolating-cuba"
-    },
-    {
-      "kilde": "Restoring the West",
-      "dato": "2026-12-27",
-      "tittel": "Hvorfor lese Scrutons bok om konservatisme",
-      "sammendrag": "En anmeldelse av Roger Scrutons «Conservatism: An Invitation to the Great Tradition», hans oversikt over den konservative tradisjonen og tenkerne og historien som har formet den.",
-      "lenke": "https://www.restoringthewest.com/p/why-read-conservatism-an-invitation"
-    },
-    {
-      "kilde": "Daily Wire",
-      "dato": "2026-12-29",
-      "tittel": "De politiske kampene Trump går inn i 2027 med",
-      "sammendrag": "Artikkelen ser på hva Trump møter når demokratene tar over Kongressen i januar: granskinger, stevninger og nominasjonskamper. Den nevner NVIDIA-saken, et riksrettsforsøk mot krigsminister Pete Hegseth som Hakeem Jeffries støtter, tap av 6000 jobber i november med 4 prosent ledighet, Iran-konflikten og 2028-kampen der Marco Rubio leder over JD Vance.",
-      "lenke": "https://www.dailywire.com/news/the-political-battles-trump-is-walking-into-in-2027"
-    },
-    {
-      "kilde": "Times of Israel",
       "dato": "2026-12-30",
-      "tittel": "Demokrater krever palestinsk-amerikaner løslatt",
-      "sammendrag": "Senator Chris Van Hollen og representant Ro Khanna krever at Israel løslater palestinsk-amerikanske Hatem Mohtaseb. Kona Jenna Hassan sier han ble pågrepet søndag på vei hjem til USA etter familiebesøk, og at han holdes i Ofer-fengselet uten advokat. Det amerikanske utenriksdepartementet følger saken. Israels ambassade hadde ikke kommentert.",
-      "lenke": "https://www.timesofisrael.com/liveblog_entry/prominent-democrats-say-israel-should-release-palestinian-us-citizen-hatem-mohtaseb/"
-    },
-    {
-      "kilde": "Fox News",
-      "dato": "2026-12-29",
-      "tittel": "Tidligere rådgiver: Cuba-angrepet var lenge planlagt",
-      "sammendrag": "Christine Balling, tidligere rådgiver i Special Operations Command South, sier operasjonen mot Cuba var resultat av måneder eller år med CIA-arbeid og kontakt med cubanske innsidere, med mål om regimeskifte uten krig. Hun sammenligner med operasjonen som fjernet Maduro i Venezuela. Hun advarer om at innenrikspolitikken, med en ny demokratisk kontrollert Kongress, er det største hinderet.",
-      "lenke": "https://www.foxnews.com/politics/cuba-strike-months-years-making-not-last-minute-move-former-socom-advisor-says"
+      "tittel": "Meta logger ut iPhone-brukere på grunn av skadevaren DarkSword",
+      "sammendrag": "Meta advarer iPhone-eiere med utdatert iOS mot skadevaren DarkSword, og logger brukere ut av Facebook og Instagram når en enhet ser kompromittert ut, til telefonen er oppdatert. Apple sier oppdaterte iPhoner med iOS 15 til iOS 27 er beskyttet. Kaspersky rapporterte 21. desember om en kampanje med DarkSword og Coruna mot kryptolommebøker og kontoer.",
+      "lenke": "https://foxnews.com/tech/meta-urges-iphone-owners-update-dangerous-malware"
     },
     {
       "kilde": "Restoring the West",
@@ -108,24 +108,24 @@
     },
     {
       "kilde": "Daily Wire",
-      "dato": "2026-12-29",
-      "tittel": "Var angrepet på Cuba lovlig?",
-      "sammendrag": "Jussprofessor Mark Goldfeder drøfter det amerikanske angrepet på et militæranlegg og verft i Havana. Han mener presidenten har sterkt konstitusjonelt grunnlag for ett begrenset angrep, men svakere hvis det innleder en lengre kampanje, og peker på krigsmaktsresolusjonen. Etter folkeretten kreves et faktisk eller overhengende væpnet angrep, noe han mener administrasjonen ikke har vist offentlig.",
-      "lenke": "https://www.dailywire.com/news/america-wrote-the-questions-for-bombing-cuba-these-are-the-answers"
+      "dato": "2026-12-30",
+      "tittel": "Kongressens nye sosialister i første strid med Trump",
+      "sammendrag": "Påtroppende DSA-medlemmer av Representantenes hus, blant dem Chris Rabb og Melat Kiros, kalte USAs angrep på Cuba ulovlige og uberettigede. Trump sa angrepene rettet seg mot et militæranlegg i Havanna for å fjerne angrepsdroner som truet skipsleder.",
+      "lenke": "https://www.dailywire.com/news/congresss-new-socialist-bloc-lashes-out-at-trump-over-cuba-military-action"
     },
     {
       "kilde": "Times of Israel",
       "dato": "2026-12-30",
-      "tittel": "Vance og Israels sikkerhetsrådsleder i tre timers samtaler",
-      "sammendrag": "Israels nasjonale sikkerhetsrådsleder Nitzan Alon møtte visepresident JD Vance i rundt tre timer i Ohio, ifølge Axios og Kanal 12, som beskrev samtalene som «grundige og seriøse». General Christopher Mahoney, nestleder for de amerikanske forsvarssjefene, deltok også. Samtalene handlet om samarbeid om Iran og andre regionale spørsmål.",
-      "lenke": "https://www.timesofisrael.com/liveblog_entry/talks-between-vance-and-nsc-chair-last-3-hours-are-in-depth-and-serious-report"
+      "tittel": "Eisenkot lover ny sikkerhetsplan innen 140 dager",
+      "sammendrag": "Statsminister Gadi Eisenkot lovet onsdag et nytt «nasjonalt sikkerhetskonsept» innen 140 dager. Han sa at krigens mål ennå ikke er nådd mer enn tre år etter Hamas-invasjonen, og at krigen ikke er over. Eisenkot sa også at han vil forsøke å dempe «folkets sinne» etter nesten daglige høyreorienterte protester som har utviklet seg til opptøyer.",
+      "lenke": "https://www.timesofisrael.com/eisenkot-vows-new-national-security-plan-in-140-days-notes-war-goals-still-unattained/"
     },
     {
       "kilde": "Fox News",
-      "dato": "2026-12-29",
-      "tittel": "FN-sjefen fordømmer angrepene på Cuba",
-      "sammendrag": "FNs generalsekretær António Guterres, som går av 31. desember, sa i Sikkerhetsrådet at det amerikanske angrepet på Cuba bryter folkeretten, og ba partene bruke diplomatiske kanaler. USAs FN-ambassadør Mike Waltz forsvarte Trumps ordre og sa den beskyttet hjemlandet mot en trussel 90 engelske mil fra Florida. Cubas ambassadør kalte USA den «eneste angriperen».",
-      "lenke": "https://foxnews.com/politics/un-chief-condemns-us-strikes-against-cuba-waltz-responds-sharp-defense"
+      "dato": "2026-12-30",
+      "tittel": "Nesten 10 000 meslingtilfeller i USA i 2026",
+      "sammendrag": "CDC har registrert 9 934 bekreftede meslingtilfeller i USA i 2026 per 28. desember, i 45 delstater og District of Columbia. 23 personer er døde, flest i Pennsylvania med 11. Wisconsin topper med 3 001 tilfeller. 97 prosent av tilfellene gjaldt uvaksinerte eller personer med ukjent vaksinestatus. Bare Arkansas, Hawaii, Mississippi, Nevada og New Hampshire har ingen tilfeller.",
+      "lenke": "https://www.foxnews.com/health/us-sees-nearly-10000-measles-cases-2026-reports-all-but-5-states"
     },
     {
       "kilde": "Restoring the West",
@@ -136,10 +136,10 @@
     },
     {
       "kilde": "Daily Wire",
-      "dato": "2026-12-27",
-      "tittel": "Hamas-kommandørs memoarer motsier Hamas’ egen fortelling",
-      "sammendrag": "Hussein Fayyad, sjef for Hamas’ Beit Hanoun-bataljon, har skrevet en memoarbok på over 400 sider, utgitt 14. desember av Hamas’ væpnede fløy. Ifølge artikkelen beskriver han kibbutzer som mål og gislene fra våpenhvilen i 2023 som sivile. Israel meldte ham drept i mai 2024, men innrømmet senere at han levde.",
-      "lenke": "https://www.dailywire.com/news/hamas-commanders-memoir-wrecks-anti-israel-lies-about-october-7-and-gaza"
+      "dato": "2026-12-30",
+      "tittel": "De viktigste høyesterettssakene i 2027",
+      "sammendrag": "Artikkelen gjennomgår høyesterettssaker å følge i 2027, blant dem delstatsforbud mot AR-15-geværer og magasiner, Trumps forsøk på å omgjøre en dom på 83,3 millioner dollar til E. Jean Carroll, samt religionsfrihet og deportasjoner til tredjeland. En avgjørelse om deportasjonssaken ventes innen utgangen av juni.",
+      "lenke": "https://www.dailywire.com/news/the-biggest-supreme-court-cases-to-watch-in-2027"
     }
   ]
 }
