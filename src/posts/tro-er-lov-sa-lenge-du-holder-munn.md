@@ -2,7 +2,7 @@
 title: "Tro er lov – så lenge du holder munn"
 date: "2026-05-21T12:00:00"
 categories: ["samfunn-og-religion"]
-image: "/wp-content/uploads/2026/05/4e02445d-a67e-4f9b-9269-576f0292143a.webp"
+image: "/wp-content/uploads/2026/05/4e02445d-a67e-4f9b-9269-576f0292143a-dempet.webp"
 excerpt: "<p>Publisert i Norge 21. mai 2026. Jan Inge Jenssen ser nærmere på rapporten «The 2026 Report by the Task Force to Eradicate Anti-Christian Bias» og hva den avdekker om kristnes religionsfrihet i USA under Obama- og Biden-administrasjonen.</p>"
 wpId: 11411
 ---

@@ -2,7 +2,7 @@
 title: "En generasjon som ikke kjenner Bibelen, vil ikke forstå Vesten"
 date: "2026-09-15T09:53:37"
 categories: ["samfunn-og-religion"]
-image: "/wp-content/uploads/2026/09/ChatGPT-Image-15.-sep.-2026-09_48_07.png"
+image: "/wp-content/uploads/2026/09/bibelen-og-norsk-historie-dempet.webp"
 wpId: 12793
 ---
 

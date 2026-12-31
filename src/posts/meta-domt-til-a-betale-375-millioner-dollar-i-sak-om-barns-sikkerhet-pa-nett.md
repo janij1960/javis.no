@@ -2,7 +2,7 @@
 title: "Meta dømt til å betale 375 millioner dollar i sak om barns sikkerhet på nett"
 date: "2026-03-25T13:30:03"
 categories: ["samfunn-og-religion"]
-image: "/wp-content/uploads/2026/05/0c8f8809-bb28-42ff-8ec2-bff75866f410.webp"
+image: "/wp-content/uploads/2026/05/0c8f8809-bb28-42ff-8ec2-bff75866f410-dempet.webp"
 wpId: 10811
 ---
 
