@@ -7,7 +7,7 @@ forside: true
 {# Forsiden er bygget av de samme blokkene som på WordPress-siden. Blokkene ligger i src/_includes/forside/. #}
 <script src="/assets/wp-shim.js"></script>
 <div class="fs fs-boks">
-  {% raa "forside/01-nyhetslinje.html" %}
+  {% include "forside/01-nyhetslinje.njk" %}
   <script>window.JV_LYD = { {% for p in collections.innlegg | medLyd %}{{ p.url | dump | safe }}: "{{ p.fileSlug | lydUrl }}"{% if not loop.last %}, {% endif %}{% endfor %} };
   window.JV_NYHETSLYD = {{ nyheter.saker | nyhetslyd | safe }};</script>
   {% raa "forside/02-mosaikk.html" %}

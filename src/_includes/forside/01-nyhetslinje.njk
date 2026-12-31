@@ -1,0 +1,71 @@
+{# Nyhetsstripa øverst: tre saker om gangen (to på nettbrett, én på mobil) med bilde og 2–3 setninger.
+   Bygges av src/_data/nyheter.json, de samme sakene og bildene som i nyhetsrapporten. #}
+<section class="ns" aria-roledescription="karusell" aria-label="Nyheter fra utvalgte kilder" data-sekunder="12">
+  <button type="button" class="ns-pil ns-forrige" aria-label="Forrige nyheter">‹</button>
+  <div class="ns-vindu"><div class="ns-spor">
+    {%- for n in nyheter.saker %}{% set b = n | nyhetsbilde %}
+    <a class="ns-sak" href="{{ n.lenke }}" target="_blank" rel="noopener">
+      {%- if b %}<img src="{{ b.fil }}" alt="" title="Illustrasjon: {{ b.tekst }}. {{ b.foto }}" width="480" height="360" decoding="async">{% endif -%}
+      <span class="ns-tekst"><b class="ns-kilde">{{ n.kilde }}</b><strong>{{ n.tittel }}</strong><span class="ns-ingress">{{ n.sammendrag | korttekst }}</span></span></a>
+    {%- endfor %}
+  </div></div>
+  <button type="button" class="ns-pil ns-neste" aria-label="Neste nyheter">›</button>
+</section>
+<style>
+.ns{--vis:3;display:grid;grid-template-columns:34px minmax(0,1fr) 34px;margin:8px 0;border-top:1px solid #000;border-bottom:1px solid #000;background:#fff;color:#000}
+.ns-vindu{overflow:hidden;padding:8px 0}
+.ns-spor{display:flex;align-items:stretch}
+.ns-sak{flex:0 0 calc(100%/var(--vis));box-sizing:border-box;min-width:0;display:block;padding:0 14px;border-left:1px solid #cfcfcf;color:#000!important;text-decoration:none!important}
+.ns-sak img{float:left;width:104px;height:78px;margin:2px 12px 2px 0;object-fit:cover;border-radius:3px;background:#e9e3d6}
+.ns-sak,.ns-tekst{font-size:13px;line-height:1.36}
+.ns-kilde{display:block;color:#8b1a1a;font-size:10.5px;font-weight:700;letter-spacing:.07em;line-height:1.3;text-transform:uppercase}
+.ns-tekst strong{display:block;margin:1px 0 2px;font-size:14.5px;font-weight:700;line-height:1.22;overflow-wrap:break-word}
+.ns-sak:hover strong,.ns-sak:focus-visible strong{text-decoration:underline}
+.ns-sak:focus-visible{outline:2px solid #1c2d4d;outline-offset:-2px}
+.ns-ingress{color:#333}
+.ns-pil{padding:0;border:0;background:none;color:#1c2d4d;font-size:32px;line-height:1;cursor:pointer}
+.ns-pil:hover{background:#1c2d4d;color:#fff}
+.ns-pil:focus-visible{outline:2px solid #1c2d4d;outline-offset:-2px}
+/* bred skjerm: stripa går over begge kolonnene */
+@media (min-width:1745px){.ns{margin-right:-294px}}
+@media (max-width:1100px){.ns{--vis:2}}
+@media (max-width:700px){.ns{--vis:1;grid-template-columns:28px minmax(0,1fr) 28px}.ns-sak{padding:0 8px;border-left:0}.ns-sak img{width:88px;height:66px}}
+</style>
+<script>
+(function () {
+  var s = document.querySelector(".ns"), spor = s.querySelector(".ns-spor"), v = s.querySelector(".ns-vindu");
+  var ms = s.dataset.sekunder * 1000, opptatt = false, timer, x0 = null;
+  var rolig = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function vis() { return +getComputedStyle(s).getPropertyValue("--vis") || 1; }
+  function flytt(px, tid) { spor.style.transition = tid ? "transform " + tid + "ms ease-in-out" : "none"; spor.style.transform = px ? "translateX(" + px + "px)" : "none"; }
+  // Bare de synlige sakene skal kunne nås med tastatur og skjermleser
+  function merk() { var n = vis(); [].forEach.call(spor.children, function (e, i) { e.tabIndex = i < n ? 0 : -1; e.setAttribute("aria-hidden", i < n ? "false" : "true"); }); }
+  // antall > 0: framover, < 0: bakover. Sakene flyttes rundt i rekken, så den aldri tar slutt.
+  function bla(antall) {
+    if (opptatt || spor.children.length <= vis()) return;
+    opptatt = true;
+    var n = Math.abs(antall), bredde = spor.children[0].getBoundingClientRect().width * n, tid = rolig ? 0 : 900, i;
+    function ferdig() {
+      if (antall > 0) for (i = 0; i < n; i++) spor.appendChild(spor.firstElementChild);
+      flytt(0, 0); merk(); opptatt = false;
+    }
+    if (antall < 0) { for (i = 0; i < n; i++) spor.insertBefore(spor.lastElementChild, spor.firstElementChild); flytt(-bredde, 0); void spor.offsetWidth; flytt(0, tid); }
+    else flytt(-bredde, tid);
+    setTimeout(ferdig, tid + 30);
+  }
+  function stopp() { clearTimeout(timer); }
+  function start(vent) { stopp(); if (!rolig) timer = setTimeout(function () { if (!document.hidden) bla(1); start(); }, vent || ms); }
+  function selv(retning) { bla(retning * vis()); if (!s.matches(":hover")) start(ms * 2); }
+  s.querySelector(".ns-forrige").onclick = function () { selv(-1); };
+  s.querySelector(".ns-neste").onclick = function () { selv(1); };
+  // Stripa står stille mens leseren holder musen over den eller bruker tastaturet
+  s.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") stopp(); });
+  s.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") start(); });
+  s.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) stopp(); });
+  s.addEventListener("focusout", function () { start(); });
+  v.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  v.addEventListener("touchend", function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45) selv(d < 0 ? 1 : -1); }, { passive: true });
+  window.addEventListener("resize", merk);
+  merk(); start();
+})();
+</script>

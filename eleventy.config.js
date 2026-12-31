@@ -22,6 +22,13 @@ export default function (eleventyConfig) {
     if (!b || b.feil || !fs.existsSync("src" + fil)) return null;
     return { fil, tekst: b.tekst, side: b.side || "", foto: "Foto: " + fotograf(b.fotograf) + (/^cc by/i.test(b.lisens || "") ? " / " + b.lisens : "") };
   });
+  // De to første setningene i et sammendrag, og den tredje når det er plass (nyhetsstripa øverst)
+  eleventyConfig.addFilter("korttekst", (t) => {
+    const s = (t || "").split(/(?<=[.!?][»”"]?)(?<!\b(?:[A-ZÆØÅ]|bl\.a|[Dd]r|[Ss]t|ca|nr|jf|kl|pst|Mr|Mrs)\.)\s+(?=[A-ZÆØÅ«–\d])/);
+    const tre = s.slice(0, 3).join(" ");
+    const to = s.slice(0, 2).join(" ");
+    return tre.length <= 210 ? tre : to.length <= 300 ? to : s[0]; // svært lange setninger: én holder, så stripa ikke blir høy
+  });
   eleventyConfig.addFilter("orglogo", (n) => ["svg", "webp", "png"].map((e) => `/assets/organisasjoner/${n}.${e}`).find((f) => fs.existsSync("src" + f)));
   // { lenken til saken: lydfilen } for nyhetene som har lyd
   eleventyConfig.addFilter("nyhetslyd", (saker) => JSON.stringify(Object.fromEntries((saker || [])
