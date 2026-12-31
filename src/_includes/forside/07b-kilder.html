@@ -1,6 +1,6 @@
 <!-- Boks til høyre for nyhetsoppsummeringene. Logoene er med vilje ikke lenker. -->
 <aside class="nk" aria-label="Om nyhetsoppsummeringene">
-  <p class="nk-tekst">Oppsummeringer av nyheter fra medier som norske medier sjelden siterer eller bruker som kilder.</p>
+  <p class="nk-tekst">Korte nyheter fra medier som sjeldent refereres i Norge.</p>
   <ul class="nk-logoer">
     <li class="nk-jns"><strong>JNS</strong><span>Jewish News Syndicate</span></li>
     <li><img src="/assets/medier/restoring-the-west.webp" alt="Restoring the West" width="444" height="86" loading="lazy"></li>
@@ -20,14 +20,16 @@
 .nk-jns strong{font-size:30px;font-weight:700;letter-spacing:.04em}
 .nk-jns span{margin-top:4px;font-size:11px}
 @media (min-width:1745px){
-/* boksen er en egen spalte i raden, så seksjonen alltid blir minst like høy som boksen */
+/* egen spalte til høyre, nøyaktig like høy som den første raden med saker (--nk-h settes nederst i filen) */
 .nk-rad{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:8px;align-items:start;margin-right:-294px}
-.nk{flex-direction:column;gap:18px;padding:20px 26px 22px;text-align:center}
-.nk-tekst::after{content:"";display:block;width:44px;margin:14px auto 0;border-top:2px solid #c29a45}
-.nk-logoer{flex-direction:column;gap:18px;width:100%}
+.nk-rad .nr2-kort{min-height:380px;box-sizing:border-box}
+.nk{flex-direction:column;height:var(--nk-h,380px);gap:14px;padding:18px 26px;text-align:center}
+.nk-tekst{font-size:19px;line-height:1.35}
+.nk-tekst::after{content:"";display:block;width:44px;margin:12px auto 0;border-top:2px solid #c29a45}
+.nk-logoer{flex:1;flex-direction:column;justify-content:space-between;width:100%}
 .nk-logoer li{justify-content:center;width:100%}
-.nk-logoer img{max-width:210px}
-.nk-logoer .nk-fox{width:72px}
+.nk-logoer img{max-width:180px}
+.nk-logoer .nk-fox{width:52px}
 }
 /* luft ned til Menighetsforståelse */
 @media (min-width:1025px){.nk-rad{margin-bottom:15px}}
@@ -46,4 +48,14 @@
 .nk-logoer img{max-width:130px}
 .nk-logoer .nk-fox{width:54px}
 }
+/* mobil: boksen kommer etter nyhetene */
+@media (max-width:700px){.nk{order:1;margin:20px 0 10px}}
 </style>
+<script>
+(function () {
+  var rute = document.querySelector("#nr2k .nr2-rutenett"), boks = document.querySelector(".nk");
+  if (!rute || !boks || !window.ResizeObserver) return;
+  function maal() { var k = rute.querySelector(".nr2-kort"); if (k) boks.style.setProperty("--nk-h", k.offsetHeight + "px"); }
+  new ResizeObserver(maal).observe(rute);
+})();
+</script>
