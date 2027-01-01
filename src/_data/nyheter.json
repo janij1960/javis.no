@@ -3,12 +3,51 @@
   "saker": [
     {
       "kilde": "JNS",
+      "dato": "2027-01-01",
+      "tittel": "Newsom melder California inn i føderal skattefradragsordning",
+      "sammendrag": "Californias guvernør Gavin Newsom meldte delstaten inn i den føderale skattefradragsordningen for utdanning, timer før fristen 1. januar. Uten deltakelse ville pengene gått til elever i andre delstater, skrev han. Agudath Israel of America roste beslutningen og sa den kan utløse hundrevis av millioner dollar i private gaver.",
+      "lenke": "https://www.jns.org/news/u-s-news/newsom-opts-california-into-federal-education-tax-credits-hours-before-deadline",
+      "bilde": "california"
+    },
+    {
+      "kilde": "Restoring the West",
+      "dato": "2026-12-30",
+      "tittel": "Ayaan Hirsi Ali: Rubio har rett i å sette nasjonal sikkerhet først",
+      "sammendrag": "Ayaan Hirsi Ali skriver at hennes støtte til strengere innvandringskrav bygger på egen erfaring som innvandrer. Hun ble født i Mogadishu, flyktet fra et arrangert ekteskap i 1992 og kom til USA i 2006. Hun mener USA har tatt imot innvandrere med åpne armer, og at det er landets egenart som konstitusjonell republikk som gjør det enestående.",
+      "lenke": "https://www.restoringthewest.com/p/americas-somali-reckoning-has-arrived",
+      "bilde": "frihetsgudinnen"
+    },
+    {
+      "kilde": "Daily Wire",
       "dato": "2026-12-31",
-      "tittel": "IDF ødela Hizbollah-sjakt nær moské i Libanon",
-      "sammendrag": "Israels militære opplyser at det har ødelagt en underjordisk sjakt i Zibqin-området i Sør-Libanon, 35 meter fra en moské. Ifølge IDF brukte Hizbollah sjakten mot israelske soldater. Forrige uke fant styrkene fem tunnelruter i samme område. IDF opplyste ikke om eventuelle tap, og sier at det fortsatt står ved våpenhvileavtalen.",
-      "lenke": "https://www.jns.org/news/israel-news/idf-destroys-hezbollah-underground-shaft-near-mosque-in-lebanon",
-      "bilde": "beaufort",
-      "kort": "IDF har ødelagt en underjordisk Hizbollah-sjakt 35 meter fra en moské i Sør-Libanon."
+      "tittel": "Zeldin blir fungerende FN-ambassadør",
+      "sammendrag": "President Donald Trump har utnevnt EPA-sjef Lee Zeldin til fungerende FN-ambassadør etter Mike Waltz, som blir pressesekretær i Det hvite hus 1. januar. Zeldin beholder jobben som EPA-sjef og lover å «uten unnskyldninger forsvare amerikansk suverenitet». Jarrod Agen blir ny kommunikasjonsdirektør i Det hvite hus.",
+      "lenke": "https://www.dailywire.com/news/trump-gives-cabinet-official-a-second-job-in-latest-staffing-shuffle",
+      "bilde": "fn-hk"
+    },
+    {
+      "kilde": "Fox News",
+      "dato": "2027-01-01",
+      "tittel": "Våpenrettsgruppe vil oppheve New Yorks våpenforbud på kollektivtrafikk",
+      "sammendrag": "Second Amendment Foundation har bedt en føderal domstol i New York om en summarisk dom i saken Christian v. Chiumento. Søksmålet angriper delstatens forbud mot å bære skytevåpen på offentlig transport og hevder det bryter med grunnlovens annet tillegg. Firearms Policy Coalition og Brett Christian er også saksøkere.",
+      "lenke": "https://www.foxnews.com/politics/gun-rights-group-asks-court-overturn-nys-unconstitutional-subway-gun-ban",
+      "bilde": "nyc-metro"
+    },
+    {
+      "kilde": "Times of Israel",
+      "dato": "2027-01-01",
+      "tittel": "Trump: Ingen nært forestående angrep på Iran",
+      "sammendrag": "Spurt om nye angrep på Iran sa president Donald Trump på Mar-a-Lago nyttårsaften at «ingenting er nært forestående», men at Iran «oppfører seg dårlig». Han sa han ikke kjente til meldinger om eksplosjoner i Sør-Iran, og Det hvite hus opplyste at USA ikke gjennomførte angrep der i natt.",
+      "lenke": "https://www.timesofisrael.com/liveblog_entry/trump-says-nothing-imminent-planned-against-iran-even-though-its-misbehaving/",
+      "bilde": "mar-a-lago"
+    },
+    {
+      "kilde": "JNS",
+      "dato": "2026-12-31",
+      "tittel": "Smotrich: Eisenkot må ikke blokkere amerikanske angrep på Iran",
+      "sammendrag": "Religiøs sionisme-leder Bezalel Smotrich sa til partiets sentralstyre at regjeringen ikke bør hindre nye amerikanske angrep på Iran. Han oppfordret fungerende statsminister Gadi Eisenkot til ikke å svekke USAs president, kalte et angrep avgjørende for Israels sikkerhet og sa det kan bidra til å felle regimet i Teheran.",
+      "lenke": "https://www.jns.org/news/israel-news/smotrich-urges-eisenkot-not-to-block-us-strikes-on-iran",
+      "bilde": "knesset"
     },
     {
       "kilde": "Restoring the West",
@@ -16,44 +55,39 @@
       "tittel": "Når ble assimilering et skjellsord?",
       "sammendrag": "Ayaan Hirsi Ali tar utgangspunkt i et innlegg fra amerikansk toll om forbudt viltkjøtt, og mener reisende med skjelldyr, rotter, piggsvin og aper bringer med seg praksiser i strid med amerikanske standarder. Alle må følge de samme importreglene, noe hun kaller lovlig og ikke rasistisk. Hun skriver at tollvesenet beskytter mot sykdommer som ebola og mot trusler mot landbruket.",
       "lenke": "https://www.restoringthewest.com/p/when-did-assimilation-become-a-dirty",
-      "bilde": "tollkontroll",
-      "kort": "Ayaan Hirsi Ali mener det verken er ulovlig eller rasistisk å kreve at alle følger de samme importreglene."
+      "bilde": "tollkontroll"
     },
     {
       "kilde": "Daily Wire",
-      "dato": "2026-12-30",
-      "tittel": "Macron kritiserer angrepene på Cuba – minnes om D-dagen",
-      "sammendrag": "Frankrikes president Emmanuel Macron sa at USA handlet i strid med «folkeretten» da det angrep et marineverft og lagre i Havanna, som ifølge Trump-administrasjonen huset angrepsdroner. Kritikere, blant dem Palmer Luckey fra Anduril, delte bilde fra landgangen på Omaha Beach 6. juni 1944. Senatorene Rick Scott og Ted Cruz hånet også uttalelsen.",
-      "lenke": "https://www.dailywire.com/news/french-president-condemns-u-s-strikes-on-cuba-gets-a-reminder-about-d-day",
-      "bilde": "elysee",
-      "kort": "Macron mener USA handlet i strid med folkeretten da det angrep mål i Havanna."
+      "dato": "2026-12-31",
+      "tittel": "Kan Trump bruke kommunistloven fra 1954 mot DSA?",
+      "sammendrag": "Ifølge Politico ser Det hvite hus på nytt på Communist Control Act fra 1954, etter at Democratic Socialists of America uttalte seg om de amerikanske angrepene på Cuba. Kongressmann Rich McCormick la i september fram et lovforslag om å la loven omfatte DSA. Deler av den opprinnelige loven er senere begrenset av domstolene.",
+      "lenke": "https://www.dailywire.com/news/what-is-the-communist-control-act-and-could-trump-use-it-against-the-dsa",
+      "bilde": "hvite-hus"
     },
     {
       "kilde": "Fox News",
       "dato": "2026-12-31",
-      "tittel": "Bessent: IRGC-medlemmer strandet på Phuket",
-      "sammendrag": "Finansminister Scott Bessent la ut video av strandede iranske reisende som kranglet med ansatte på Phuket lufthavn. Han sier IRGC-medlemmer og familier ble strandet etter at USA samarbeidet med Thailand om å stanse flyvningene. 294 passasjerer hadde billett med Mahan Air til Teheran 24. desember. Bessent identifiserte ingen passasjerer, og Thailand har ikke bekreftet påstandene.",
-      "lenke": "https://www.foxnews.com/world/treasury-secretary-scott-bessent-us-worked-thailand-strand-irgc-linked-travelers",
-      "bilde": "mahan-air",
-      "kort": "IRGC-medlemmer og familier strandet på Phuket etter at USA og Thailand stanset flyvningene, sier Bessent."
+      "tittel": "Irans militærledere lover «sikker» hevn for Khamenei",
+      "sammendrag": "Irans militærledere sier hevn for drapet på Ali Khamenei er en selvfølge, og advarer om at nye amerikanske angrep vil utløse en bredere regional krig. Hærens talsmann lovet et «umiddelbart og ubegrenset svar» på enhver aggresjon. Trump sa at ingenting er nært forestående, men at Iran «oppfører seg dårlig».",
+      "lenke": "https://www.foxnews.com/world/tehran-says-revenge-khamenei-killing-certain-trump-weighs-iran-dust-off",
+      "bilde": "azadi"
     },
     {
       "kilde": "Times of Israel",
-      "dato": "2026-12-31",
-      "tittel": "Iran: Sju tankskip i brann etter minetreff i Hormuz",
-      "sammendrag": "Iranske statsmedier melder, med henvisning til landets hær, at sju tankskip har tatt fyr etter å ha truffet sjøminer i Hormuzstredet. Hendelsene skal ha skjedd siden klokken 23.30 onsdag. Nyhetsbyrået Reuters, som formidlet meldingen, opplyser at det ikke kan bekrefte opplysningene uavhengig.",
-      "lenke": "https://www.timesofisrael.com/liveblog_entry/iran-says-seven-tankers-caught-fire-after-hitting-naval-mines-in-strait-of-hormuz",
-      "bilde": "tankskip",
-      "kort": "Sju tankskip skal ha tatt fyr etter å ha truffet sjøminer i Hormuzstredet, melder iranske statsmedier."
+      "dato": "2027-01-01",
+      "tittel": "Iran avviser at landet har gitt droner til Cuba",
+      "sammendrag": "Irans utenriksdepartements talsmann Esmaeil Baghaei kalte det en «ren løgn» at Iran har gitt Cuba droner og offensive våpen. Han sa Iran vil samarbeide om forsvar med de land det selv finner passende. Avvisningen kom etter at Trump sa han var orientert om israelsk etterretning om at droner fra Cuba kunne ramme hans eiendom i Florida.",
+      "lenke": "https://www.timesofisrael.com/liveblog_entry/iran-trump-claim-that-we-provided-drones-offensive-weapons-to-cuba-an-absolute-lie",
+      "bilde": "teheran"
     },
     {
       "kilde": "JNS",
-      "dato": "2026-12-30",
-      "tittel": "Netanyahu lover støtte til angrep på Iran",
-      "sammendrag": "Opposisjonsleder Benjamin Netanyahu sa i Knesset at opposisjonen vil gi full støtte til angrep på det iranske regimet, selv om den ellers er imot regjeringen. Han mener målet bør være å felle regimet. Netanyahu har anklaget statsminister Gadi Eisenkots regjering for å legge bort angrepsplanene hans. Det avviser Eisenkot.",
-      "lenke": "https://www.jns.org/news/israel-news/israeli-opposition-will-lend-full-support-to-strikes-on-iran-netanyahu-says",
-      "bilde": "knesset-sal",
-      "kort": "Opposisjonsleder Netanyahu lover regjeringen full støtte til angrep på det iranske regimet."
+      "dato": "2026-12-31",
+      "tittel": "IDF: Færrest terrorangrep i Judea og Samaria på 15 år",
+      "sammendrag": "Ifølge IDF ble det registrert færrest terrorangrep i Judea og Samaria på 15 år i 2026, mens antiterrorinnsatsen økte med rundt 50 prosent. Sikkerhetsstyrkene gjennomførte over 26 000 operasjoner, arresterte rundt 3500 mistenkte, beslagla over 3000 våpen og om lag 6 millioner shekel i terrorpenger.",
+      "lenke": "https://www.jns.org/news/israel-news/judea-and-samaria-terror-at-15-year-low-idf-says-in-end-of-year-summary",
+      "bilde": "mur-vestbredden"
     },
     {
       "kilde": "Restoring the West",
@@ -61,44 +95,39 @@
       "tittel": "Euroens nye sedler hedrer fugler, ikke Europas store",
       "sammendrag": "Ayaan Hirsi Ali skriver at Den europeiske sentralbanken valgte fugler og elvemotiver for de nye eurosedlene, med EU-bygninger på baksiden, framfor en konkurrerende serie med blant andre Beethoven, Marie Curie, Cervantes og da Vinci. Christine Lagarde presenterte sedlene 14. desember. Tidligere franc-, mark- og lirasedler viste nasjonale helter, mens euroens designere i 1996 ikke fikk avbilde virkelige personer.",
       "lenke": "https://www.restoringthewest.com/p/the-new-currency-of-the-anti-european",
-      "bilde": "eurosedler",
-      "kort": "Den europeiske sentralbanken valgte fugler og elver framfor Beethoven og Marie Curie på de nye sedlene."
+      "bilde": "eurosedler"
     },
     {
       "kilde": "Daily Wire",
-      "dato": "2026-12-30",
-      "tittel": "Ankedomstol avviste Trumps krav i sak om transpersoner i forsvaret",
-      "sammendrag": "Et enstemmig panel på tre dommere i D.C. Circuit avviste administrasjonens hastebegjæring, uten å avgjøre om Trumps regler for transpersoner i forsvaret er lovlige. Dommer Ana Reyes' forføyning innebærer en retur til Austin-politikken for de navngitte saksøkerne. Pentagon må begynne å ta tilbake dimitterte saksøkere innen 31. desember. Åtte av tolv vil tilbake, og rettssaken starter 4. januar.",
-      "lenke": "https://www.dailywire.com/news/pentagons-fight-over-bidens-trans-troop-rules-just-got-more-complicated",
-      "bilde": "ankedomstol-dc",
-      "kort": "En ankedomstol avviste hastebegjæringen uten å avgjøre om Trumps regler for transpersoner er lovlige."
+      "dato": "2026-12-31",
+      "tittel": "Slankemedisiner endrer amerikanernes matinnkjøp",
+      "sammendrag": "GLP-1-medisiner som Ozempic endrer amerikanske spisevaner. En studie fra Cornell fant at husholdningers matutgifter falt med om lag 5,3 prosent innen seks måneder etter at ett medlem begynte med slik medisin. Mat- og drikkeprodusenter forbereder seg på lavere salg, og forskere undersøker om medisinene også kan dempe alkoholbruk.",
+      "lenke": "https://www.dailywire.com/news/ozempic-is-changing-what-americans-spend-on-groceries-and-what-they-order-at-the-bar",
+      "bilde": "supermarked"
     },
     {
       "kilde": "Fox News",
-      "dato": "2026-12-30",
-      "tittel": "Trump vil «frigjøre Cuba», Rubio i samtaler",
-      "sammendrag": "Trump sier han vil «frigjøre Cuba», og utenriksminister Marco Rubio fører samtaler med cubanske myndigheter etter angrepene. Ifølge varselet til Kongressen var målet La Habana Naval Shipyard, Cubas viktigste anlegg for ubemannede våpen. USA og 13 land i regionen støttet USAs bekymringer. Cuba avviser formelle forhandlinger, men erkjenner uformell kontakt. Sveits har tilbudt å mekle.",
-      "lenke": "https://foxnews.com/live-news/trump-rubio-cuba-us-strikes-december-30",
-      "bilde": "malecon",
-      "kort": "Trump sier han vil «frigjøre Cuba», mens Rubio fører samtaler med cubanske myndigheter."
+      "dato": "2026-12-31",
+      "tittel": "Putin lover seier i nyttårstalen",
+      "sammendrag": "Vladimir Putin uttrykte i nyttårstalen tro på seier over Ukraina og hyllet soldatene som «fedrelandets sanne sønner og døtre». Talen kom mens en USA-meglet 48-timers våpenhvile trådte i kraft og partene utvekslet rundt 700 krigsfanger. Putin nevnte ikke Trump eller fredssamtalene, og begge sider anklaget hverandre for brudd på våpenhvilen.",
+      "lenke": "https://www.foxnews.com/world/putin-rallies-troops-sons-daughters-fatherland-vows-victory-defiant-new-years-address",
+      "bilde": "kreml"
     },
     {
       "kilde": "Times of Israel",
-      "dato": "2026-12-31",
-      "tittel": "Israel i høy beredskap mens Trump vurderer nye Iran-angrep",
-      "sammendrag": "Israelske sikkerhetsetater er i høy beredskap mens president Trump møter sitt sikkerhetsteam om en ny runde angrep mot Iran. På Mar-a-Lago møtte han blant andre JD Vance, Marco Rubio, Pete Hegseth og CIA-sjef John Ratcliffe. IDF har forberedt felles angrepsplaner med CENTCOM, men Trump har flere ganger trukket seg i siste liten.",
-      "lenke": "https://www.timesofisrael.com/israel-on-high-alert-as-trump-huddles-with-aides-on-whether-to-renew-iran-strikes/",
-      "bilde": "israel-flyvapen",
-      "kort": "Israel er i høy beredskap mens Trump drøfter en ny runde angrep mot Iran med sikkerhetsteamet sitt."
+      "dato": "2027-01-01",
+      "tittel": "Netanyahu: Sa til Trump at han tok feil om Sharaa",
+      "sammendrag": "Tidligere statsminister Benjamin Netanyahu sier han fortalte Donald Trump at hans inntrykk av Syrias president Ahmed al-Sharaa var «fullstendig feil». Han sier også at han avviste Trumps krav om å trekke Israel ut av buffersonen i Sør-Syria: «Det kommer ikke til å skje.» Uttalelsene kom på Channel 14.",
+      "lenke": "https://www.timesofisrael.com/liveblog_entry/netanyahu-i-told-trump-his-impression-of-sharaa-completely-mistaken-rejected-us-call-to-withdraw-from-syria/",
+      "bilde": "quneitra"
     },
     {
       "kilde": "JNS",
-      "dato": "2026-12-30",
-      "tittel": "IDF angrep våpenlast til Hizbollah nord i Libanon",
-      "sammendrag": "Israels militære sier at det har angrepet en våpenlast på vei til Hizbollah i Tripoli-området, rundt 130 kilometer fra grensen til Israel. Ifølge IDF ble våpnene fraktet i et sivilt kjøretøy og skulle brukes mot israelske soldater og sivile. Militæret opplyser at det brukte presisjonsvåpen og luftovervåking for å begrense skade på sivile.",
-      "lenke": "https://www.jns.org/news/israel-news/idf-strikes-hezbollah-bound-arms-shipment-deep-in-lebanon",
-      "bilde": "tripoli-libanon",
-      "kort": "IDF sier det har angrepet en våpenlast på vei til Hizbollah i Tripoli-området."
+      "dato": "2026-12-31",
+      "tittel": "Protester mot Eisenkot-regjeringen over hele Israel",
+      "sammendrag": "Demonstranter, de fleste tenåringer, blokkerte veier ved Strengebroen (Chords Bridge) ved innkjørselen til Jerusalem i protest mot statsminister Gadi Eisenkots mindretallsregjering. Det ble også holdt protester i Beersheva, Holon og Mitzpe Ramon. Politi, grensepoliti og spesialenheten Yasam ble sendt ut for å opprettholde ro og orden.",
+      "lenke": "https://www.jns.org/news/israel-news/protests-against-eisenkot-government-held-across-israel",
+      "bilde": "israel-politi"
     },
     {
       "kilde": "Restoring the West",
@@ -106,44 +135,39 @@
       "tittel": "Hvorfor vestlige konverterer til islam",
       "sammendrag": "Artikkelen tar utgangspunkt i nederlandske Joram van Klaveren, som satt på tinget for Geert Wilders' Frihetsparti, kjempet for forbud mot minareter og burka, og konverterte til islam i 2018. Også Arnoud van Doorn og tyske Arthur Wagner fra AfD konverterte. Forfatteren mener vanlige forklaringer ikke passer, og at Vesten må ta tak i det åndelige tomrommet egne institusjoner har etterlatt.",
       "lenke": "https://www.restoringthewest.com/p/why-westerners-convert-to-islam",
-      "bilde": "moske-europa",
-      "kort": "Artikkelen ser på vestlige som har konvertert til islam, blant dem tidligere islamkritiske politikere."
+      "bilde": "moske-europa"
     },
     {
       "kilde": "Daily Wire",
       "dato": "2026-12-30",
-      "tittel": "Cubanske regimeinnsidere ga etterretning før angrepene",
-      "sammendrag": "Etterretningen bak USAs angrep på Cuba kom fra personer innad i den cubanske regjeringen, ikke fra amerikanske spioner, ifølge en høytstående tjenestemann sitert av Fox News. Dronebildene Trump delte skal komme fra disse innsiderne. Av frykt for represalier mot Guantanamo Bay ba Trump utenriksminister Marco Rubio kontakte cubanske myndigheter.",
-      "lenke": "https://www.dailywire.com/news/communist-regime-insiders-fed-intel-to-trump-admin-ahead-of-cuba-strikes",
-      "bilde": "kapitol-havanna",
-      "kort": "Etterretningen bak USAs angrep kom fra personer innad i den cubanske regjeringen, ifølge en tjenestemann."
+      "tittel": "ICE har deportert nesten 11 500 gjengmedlemmer",
+      "sammendrag": "Ifølge tall fra Department of Homeland Security har immigrasjonsmyndighetene arrestert over 12 000 gjengmedlemmer og deportert nesten 11 500 siden Trump kom tilbake til makten. Tallene omfatter mistenkte medlemmer av MS-13 og Tren de Aragua. Administrasjonen har avtaler med blant andre Liberia, Eswatini, Kamerun og Sør-Sudan om å ta imot deporterte.",
+      "lenke": "https://www.dailywire.com/news/exclusive-ice-deports-more-than-10000-gangbangers-in-trumps-second-term",
+      "bilde": "grense-usa"
     },
     {
       "kilde": "Fox News",
-      "dato": "2026-12-30",
-      "tittel": "USA advarer amerikanere i Gulfen mot iranske angrep",
-      "sammendrag": "USAs ambassader i Kuwait, Bahrain og Saudi-Arabia har sendt ut sikkerhetsvarsler om angrep fra Iran og Iran-støttede houthier. Iran har ifølge ambassaden angrepet slik at amerikanske eiendeler i Bahrain og Kuwait er rammet. Fiendtlighetene kan «eskalere raskt», og amerikanere bes lage beredskapsplaner. Ambassadene i Manama og Kuwait holder stengt for rutinetjenester fra onsdag til søndag.",
-      "lenke": "https://foxnews.com/travel/armed-attack-threats-prompt-urgent-us-warning-travelers-develop-contingency-plans",
-      "bilde": "manama",
-      "kort": "USAs ambassader i Kuwait, Bahrain og Saudi-Arabia varsler om angrep fra Iran og houthiene."
+      "dato": "2026-12-31",
+      "tittel": "Cubas president nekter å overgi seg",
+      "sammendrag": "Cubas president Miguel Díaz-Canel sa til statlig radio at Cuba ikke vil overgi seg og «knele for imperiet». Han hevdet at våpnene USA ødela ved et havneanlegg i Havanna ikke var noen trussel mot USA. Utenriksminister Marco Rubio skal ha advart om at nye angrep er mulige hvis Havanna ikke samarbeider.",
+      "lenke": "https://www.foxnews.com/live-news/trump-rubio-cuba-us-strikes-december-31",
+      "bilde": "havanna-havn"
     },
     {
       "kilde": "Times of Israel",
       "dato": "2026-12-31",
-      "tittel": "Høyesterettsleder: Voldelige bosettere er «jødiske terrorister»",
-      "sammendrag": "Høyesterettspresident Isaac Amit slo fast at de som utfører voldelige angrep mot palestinere på Vestbredden er «jødiske terrorister», og at staten må handle deretter. Han skrev at det er «på høy tid» å bruke administrativ forvaring. Forsvarsminister Avigdor Liberman skal ha beordret dette gjenopptatt, men Shin Bet-sjef David Zini skal blokkere det.",
-      "lenke": "https://www.timesofisrael.com/supreme-court-chief-violent-settlers-are-jewish-terrorists-state-must-treat-them-as-such/",
-      "bilde": "israel-hoyesterett",
-      "kort": "Israels høyesterettspresident mener staten må behandle voldelige bosettere som terrorister."
+      "tittel": "Tidligere Mossad-sjef: Planen om å felle Irans regime kunne ha lyktes",
+      "sammendrag": "Tidligere Mossad-sjef David Barnea sa til Channel 12 at planen om å felle det iranske regimet kunne ha lyktes og fortsatt kan virke. Planen krevde styrker på bakken, og Barnea sier Trump stoppet den noen dager inn i krigen. Han avviste også meldinger om at CIA-sjef John Ratcliffe kalte planen latterlig.",
+      "lenke": "https://www.timesofisrael.com/liveblog_entry/ex-mossad-chief-our-plan-to-topple-iran-regime-would-have-worked-if-implemented-as-intended/",
+      "bilde": "milad"
     },
     {
       "kilde": "JNS",
-      "dato": "2026-12-30",
-      "tittel": "UNIFIL-mandatet i Libanon går ut",
-      "sammendrag": "En høytstående IDF-offiser kaller det et historisk øyeblikk for Libanon når mandatet til FN-styrken UNIFIL utløper 31. desember. Han mener den libanesiske hæren nå må ta kontroll i sør og avvæpne Hizbollah. Sikkerhetsrådet vedtok avviklingen med 13 mot 0 stemmer, mens Kina og Russland avsto. Tilbaketrekkingen skal skje gradvis gjennom 2027.",
-      "lenke": "https://www.jns.org/news/israel-news/historic-moment-for-lebanon-israeli-military-says-of-ending-unifil-mandate",
-      "bilde": "unifil",
-      "kort": "FN-styrkens mandat i Libanon utløper 31. desember, og IDF mener den libanesiske hæren må ta over."
+      "dato": "2026-12-31",
+      "tittel": "Milei og Eisenkot vil styrke båndene mellom Argentina og Israel",
+      "sammendrag": "Argentinas president Javier Milei sier han hadde en «utmerket» samtale med Israels statsminister Gadi Eisenkot om å utdype den strategiske alliansen og felles kamp mot terrorisme og antisemittisme. Milei gratulerte Eisenkot med utnevnelsen og sa Buenos Aires og Jerusalem vil fortsette å styrke sine «historiske bånd».",
+      "lenke": "https://www.jns.org/news/israel-news/milei-eisenkot-discuss-boosting-israel-argentina-ties",
+      "bilde": "buenos-aires"
     },
     {
       "kilde": "Restoring the West",
@@ -151,80 +175,31 @@
       "tittel": "Overhuset holder Underhuset ansvarlig",
       "sammendrag": "Statsminister Andy Burnham kunngjorde 17. desember at House of Lords skal avskaffes og erstattes av et valgt senat. Ayaan Hirsi Ali viser til at et lovforslag om assistert selvmord døde i Overhuset i april. Hun mener Overhuset, gjennom Salisbury-konvensjonen, holder Underhuset til valgløftene, og at striden handler om grensene for valgt makt.",
       "lenke": "https://www.restoringthewest.com/p/the-house-of-lords-holds-the-commons",
-      "bilde": "overhuset",
-      "kort": "Det britiske Overhuset skal avskaffes og erstattes av et valgt senat, ifølge statsminister Burnham."
+      "bilde": "overhuset"
     },
     {
       "kilde": "Daily Wire",
       "dato": "2026-12-30",
-      "tittel": "Kongressens nye sosialister i første strid med Trump",
-      "sammendrag": "Påtroppende DSA-medlemmer av Representantenes hus, blant dem Chris Rabb og Melat Kiros, kalte USAs angrep på Cuba ulovlige og uberettigede. Trump sa angrepene rettet seg mot et militæranlegg i Havanna for å fjerne angrepsdroner som truet skipsleder.",
-      "lenke": "https://www.dailywire.com/news/congresss-new-socialist-bloc-lashes-out-at-trump-over-cuba-military-action",
-      "bilde": "kongressen",
-      "kort": "Påtroppende DSA-medlemmer av Representantenes hus kaller USAs angrep på Cuba ulovlige."
+      "tittel": "Macron kritiserer angrepene på Cuba – minnes om D-dagen",
+      "sammendrag": "Frankrikes president Emmanuel Macron sa at USA handlet i strid med «folkeretten» da det angrep et marineverft og lagre i Havanna, som ifølge Trump-administrasjonen huset angrepsdroner. Kritikere, blant dem Palmer Luckey fra Anduril, delte bilde fra landgangen på Omaha Beach 6. juni 1944. Senatorene Rick Scott og Ted Cruz hånet også uttalelsen.",
+      "lenke": "https://www.dailywire.com/news/french-president-condemns-u-s-strikes-on-cuba-gets-a-reminder-about-d-day",
+      "bilde": "elysee"
     },
     {
       "kilde": "Fox News",
-      "dato": "2026-12-30",
-      "tittel": "Meta logger ut iPhone-brukere på grunn av skadevaren DarkSword",
-      "sammendrag": "Meta advarer iPhone-eiere med utdatert iOS mot skadevaren DarkSword, og logger brukere ut av Facebook og Instagram når en enhet ser kompromittert ut, til telefonen er oppdatert. Apple sier oppdaterte iPhoner med iOS 15 til iOS 27 er beskyttet. Kaspersky rapporterte 21. desember om en kampanje med DarkSword og Coruna mot kryptolommebøker og kontoer.",
-      "lenke": "https://foxnews.com/tech/meta-urges-iphone-owners-update-dangerous-malware",
-      "bilde": "iphone",
-      "kort": "Meta logger ut brukere med kompromitterte iPhoner til telefonen er oppdatert."
+      "dato": "2026-12-31",
+      "tittel": "Florida trekker pensjonsmidler ut av land som boikotter Israel",
+      "sammendrag": "Floridas pensjonsfond på rundt 229 milliarder dollar stanser nye direkte investeringer i irske statsobligasjoner og oppgir Irland, Belgia og Nederland som fullt nedsalgt. Tiltaket er et svar på landenes politikk mot varer fra israelske bosetninger. Storbritannia, Canada, Frankrike og Norge er også under vurdering.",
+      "lenke": "https://www.foxnews.com/world/florida-flexes-financial-muscle-against-european-nations-over-anti-israel-boycotts",
+      "bilde": "florida"
     },
     {
       "kilde": "Times of Israel",
       "dato": "2026-12-31",
-      "tittel": "Politiet vil åpne 132 saker om oppvigleri etter opptøyer",
-      "sammendrag": "Politiet har bedt om 116 etterforskninger for oppfordring til vold og 16 for oppfordring til rasisme knyttet til regjeringsfiendtlige opptøyer i Tel Aviv, ifølge hebraiske medier. 127 politifolk er skadet i de tre siste opptøyene. Politiet skal ha sagt at de «ikke forventet vold i dette omfanget». Over halvparten av de pågrepne er mindreårige.",
-      "lenke": "https://www.timesofisrael.com/police-ask-to-open-132-cases-of-incitement-to-violence-racism-amid-protests-reports/",
-      "bilde": "tel-aviv",
-      "kort": "Israelsk politi vil etterforske oppfordring til vold og rasisme etter opptøyene i Tel Aviv."
-    },
-    {
-      "kilde": "JNS",
-      "dato": "2026-12-30",
-      "tittel": "Flydubai-styrmann stilles for retten i Emiratene",
-      "sammendrag": "Israels ambassade i De forente arabiske emirater er positiv til at en omansk styrmann i flydubai stilles for retten. Han er anklaget for å ha forsøkt å styrte et fly mot Ben Gurion-flyplassen i september. Tiltalen omfatter flykapring, drapsforsøk og fremme av terrorisme. Flyet landet trygt i Saudi-Arabia.",
-      "lenke": "https://www.jns.org/news/israel-news/israel-welcomes-uae-decision-to-put-flydubai-co-pilot-on-trial",
-      "bilde": "flydubai",
-      "kort": "En omansk styrmann er anklaget for å ha forsøkt å styrte et fly mot Ben Gurion-flyplassen."
-    },
-    {
-      "kilde": "Restoring the West",
-      "dato": "2026-12-25",
-      "tittel": "Fem «algospeak»-ord foreldre bør kjenne",
-      "sammendrag": "Danielle Shapiro skriver at filtre i sosiale medier har fått unge til å bruke omskrivinger for alvorlige ord: «unalived» for myrdet, drue-emoji for voldtekt, «go camping» for abort, «accountant» for prostituert og «neurospicy» for autistisk. Hun mener omskrivingene visker ut moralske skiller og bagatelliserer alvorlige handlinger, og at foreldre bør motvirke at ordforrådet forvitrer.",
-      "lenke": "https://www.restoringthewest.com/p/five-algospeak-terms-every-parent",
-      "bilde": "smarttelefon",
-      "kort": "Filtre i sosiale medier har fått unge til å bruke omskrivinger for alvorlige ord."
-    },
-    {
-      "kilde": "Daily Wire",
-      "dato": "2026-12-30",
-      "tittel": "De viktigste høyesterettssakene i 2027",
-      "sammendrag": "Artikkelen gjennomgår høyesterettssaker å følge i 2027, blant dem delstatsforbud mot AR-15-geværer og magasiner, Trumps forsøk på å omgjøre en dom på 83,3 millioner dollar til E. Jean Carroll, samt religionsfrihet og deportasjoner til tredjeland. En avgjørelse om deportasjonssaken ventes innen utgangen av juni.",
-      "lenke": "https://www.dailywire.com/news/the-biggest-supreme-court-cases-to-watch-in-2027",
-      "bilde": "hoyesterett-us",
-      "kort": "Våpenforbud, religionsfrihet og deportasjoner er blant sakene i USAs høyesterett i 2027."
-    },
-    {
-      "kilde": "Fox News",
-      "dato": "2026-12-30",
-      "tittel": "Nesten 10 000 meslingtilfeller i USA i 2026",
-      "sammendrag": "CDC har registrert 9 934 bekreftede meslingtilfeller i USA i 2026 per 28. desember, i 45 delstater og District of Columbia. 23 personer er døde, flest i Pennsylvania med 11. Wisconsin topper med 3 001 tilfeller. 97 prosent av tilfellene gjaldt uvaksinerte eller personer med ukjent vaksinestatus. Bare Arkansas, Hawaii, Mississippi, Nevada og New Hampshire har ingen tilfeller.",
-      "lenke": "https://www.foxnews.com/health/us-sees-nearly-10000-measles-cases-2026-reports-all-but-5-states",
-      "bilde": "vaksine",
-      "kort": "CDC har registrert 9 934 bekreftede meslingtilfeller i 45 delstater og District of Columbia."
-    },
-    {
-      "kilde": "Times of Israel",
-      "dato": "2026-12-30",
-      "tittel": "Eisenkot lover ny sikkerhetsplan innen 140 dager",
-      "sammendrag": "Statsminister Gadi Eisenkot lovet onsdag et nytt «nasjonalt sikkerhetskonsept» innen 140 dager. Han sa at krigens mål ennå ikke er nådd mer enn tre år etter Hamas-invasjonen, og at krigen ikke er over. Eisenkot sa også at han vil forsøke å dempe «folkets sinne» etter nesten daglige høyreorienterte protester som har utviklet seg til opptøyer.",
-      "lenke": "https://www.timesofisrael.com/eisenkot-vows-new-national-security-plan-in-140-days-notes-war-goals-still-unattained/",
-      "bilde": "tel-aviv-hakirya",
-      "kort": "Statsminister Eisenkot sier krigens mål ikke er nådd, og lover et nytt sikkerhetskonsept."
+      "tittel": "Prisøkninger og skatteøkninger rammer israelere i 2027",
+      "sammendrag": "Fra 1. januar stiger prisene på strøm, vann, drivstoff og kommunal eiendomsskatt i Israel. Strøm øker med om lag 2,17 prosent, vann med 5,8 prosent og eiendomsskatten med 3,05 prosent. Bensin stiger 2,1 prosent til 7,77 shekel literen. Frosne skattetrinn gjør at mange arbeidstakere betaler mer skatt.",
+      "lenke": "https://www.timesofisrael.com/wave-of-price-rises-and-tax-hikes-takes-effect-driving-costs-for-israelis-in-2027/",
+      "bilde": "bensinstasjon"
     }
   ]
 }
