@@ -23,12 +23,26 @@
 .tf a{color:#3b2e24;font-size:15px;font-weight:600;text-underline-offset:3px}
 .tf a:hover{color:#8a6a2c}
 .tf a:focus-visible{outline:2px solid #3b2e24;outline-offset:3px}
-/* store skjermer: utenfor bredden, like høy som selve videoen (40 px overskrift over, 42 px knapper under) */
-@media (min-width:1745px){.tf{position:absolute;grid-row:1/2;top:40px;bottom:42px;left:calc(100% + 8px);width:286px}}
+/* Boksen fra uavhengighetserklæringen, under «Trosforsvar forklart» og til høyre for US history */
+.jv-bokser{display:contents}
+.us{display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;border:1px solid #919785;background:#e7eeea;grid-column:1/-1;order:1}
+.us img{display:block;width:100%;height:auto}
+.us blockquote{margin:auto;padding:4px 16px 14px;border:0;background:none;color:#3b2e24;font-family:Spectral,Georgia,serif;font-size:19px;font-style:normal;line-height:1.4;text-align:center}
+@media (min-width:601px) and (max-width:1024px){.us{flex-direction:row;align-items:center}.us img{width:46%}.us blockquote{padding:14px 20px}}
+/* store skjermer: utenfor bredden, like høye som selve videoene (40 px overskrift over, 42 px knapper under) */
+@media (min-width:1745px){
+.tf,.us{position:absolute;top:40px;bottom:42px;left:calc(100% + 8px);width:286px}
+.tf{grid-row:1/2}
+.us{grid-row:2/3}
+.us blockquote{padding:0 12px 8px;font-size:15.5px;line-height:1.3}
+}
 /* vanlige PC-er: egen smal kolonne til høyre, ved begge radene */
 @media (min-width:1025px) and (max-width:1744px){
 .jv-video-rad{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 251px;column-gap:16px}
-.tf{grid-column:3;grid-row:1/3;margin:40px 0 42px}
+.jv-bokser{display:flex;flex-direction:column;gap:8px;grid-column:3;grid-row:1/3;margin:40px 0 42px}
+.tf{flex:1 1 auto}
+.us{flex:0 0 auto}
+.us blockquote{padding:2px 12px 12px;font-size:16px;line-height:1.35}
 }
 </style>
 
@@ -51,11 +65,17 @@
       <button type="button" class="jv-vk-neste" aria-label="Neste video om trosforsvar">›</button>
     </div>
   </div>
+  <div class="jv-bokser">
   <aside class="tf" aria-labelledby="tf-tittel">
     <h2 class="tf-tittel" id="tf-tittel">Trosforsvar forklart</h2>
     <p>Apologetikk er å begrunne og forsvare den kristne troen. Videoene gir korte svar på store spørsmål om Gud, universet og Jesus.</p>
     <a href="/category/apologetikk-videoer/">Se alle videoene →</a>
   </aside>
+  <aside class="us" aria-label="Fra uavhengighetserklæringen 1776">
+    <img src="/wp-content/uploads/2026/12/usa-1776.webp" width="900" height="480" alt="Uavhengighetserklæringen foran det amerikanske flagget og John Trumbulls maleri fra Kongressen" loading="lazy" decoding="async">
+    <blockquote lang="en">“We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness.”</blockquote>
+  </aside>
+  </div>
   <div class="jv-vk jv-vk-samfunn" data-nokkel="samfunn" data-navn="Samfunn">
     <h3>Samfunn</h3>
     <div class="jv-video"><div class="jv-spiller"></div></div>
