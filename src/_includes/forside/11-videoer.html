@@ -1,19 +1,23 @@
 <style>
 /* Hindrer at Elementor klemmer eller kutter videoene på mobil */
 .elementor-widget:has(.jv-video-rad),.e-con:has(.jv-video-rad),.e-con-inner:has(.jv-video-rad),.elementor-section:has(.jv-video-rad),.elementor-column:has(.jv-video-rad),.elementor-widget-wrap:has(.jv-video-rad){flex-shrink:0 !important;height:auto !important;max-height:none !important;overflow:visible !important}
-.jv-video-rad{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;width:100%;max-width:var(--container-max-width,1140px);margin:0 auto;padding:0}
+.jv-video-rad{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;width:100%;max-width:var(--container-max-width,1140px);margin:0 auto;padding:0}
 .jv-video-rad > div{min-width:0}
-.jv-video-rad h3{margin:0 0 12px;line-height:28px}
+.jv-vk-topp{display:flex;align-items:center;justify-content:space-between;gap:12px;height:28px;margin:0 0 6px}
+.jv-video-rad h3{margin:0;line-height:28px}
 .jv-video{position:relative;width:100%;height:0;padding-bottom:56.25%;overflow:hidden;background:#000}
 .jv-video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 .jv-vk-melding{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#fff;font-size:15px}
-.jv-vk-kontroll{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;font-size:15px;color:#000}
-.jv-vk-kontroll button{background:#fff;color:#000;border:1px solid #000;border-radius:0;width:40px;height:34px;font-size:20px;line-height:1;cursor:pointer;padding:0}
-.jv-vk-kontroll button:hover{background:#000;color:#fff}
-.jv-vk-kontroll button:focus-visible{outline:2px solid #000;outline-offset:2px}
-.jv-vk-teller{flex:1;text-align:center}
+.jv-vk-kontroll{display:flex;align-items:center;gap:8px;color:#555;font-size:14px}
+.jv-vk-kontroll button{display:grid;place-items:center;width:28px;height:28px;padding:0 0 3px;border:0;border-radius:50%;background:#1c2d4d;color:#fff;font-size:19px;line-height:1;cursor:pointer}
+.jv-vk-kontroll button:hover{background:#c8a44d;color:#1b2a44}
+.jv-vk-kontroll button:focus-visible{outline:2px solid #1c2d4d;outline-offset:2px}
+.jv-vk-teller{min-width:44px;text-align:center;white-space:nowrap}
 @media (max-width:767px){
-  .jv-video-rad{grid-template-columns:minmax(0,1fr);gap:24px}
+  .jv-video-rad{grid-template-columns:minmax(0,1fr);gap:14px}
+  .jv-vk-topp{height:34px}
+  .jv-video-rad h3{line-height:34px}
+  .jv-vk-kontroll button{width:34px;height:34px;font-size:22px}
 }
 /* Boksen «Trosforsvar forklart» til høyre for Apologi */
 .tf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;padding:16px 18px;border:1px solid #919785;background:#e7eeea;text-align:center;grid-column:1/-1}
@@ -29,9 +33,9 @@
 .us img{display:block;width:100%;height:auto}
 .us blockquote{margin:auto;padding:4px 16px 14px;border:0;background:none;color:#3b2e24;font-family:Spectral,Georgia,serif;font-size:19px;font-style:normal;line-height:1.4;text-align:center}
 @media (min-width:601px) and (max-width:1024px){.us{flex-direction:row;align-items:center}.us img{width:46%}.us blockquote{padding:14px 20px}}
-/* store skjermer: utenfor bredden, like høye som selve videoene (40 px overskrift over, 42 px knapper under) */
+/* store skjermer: utenfor bredden, like høye som selve videoene (34 px overskrift over) */
 @media (min-width:1745px){
-.tf,.us{position:absolute;top:40px;bottom:42px;left:calc(100% + 8px);width:286px}
+.tf,.us{position:absolute;top:34px;bottom:0;left:calc(100% + 8px);width:286px}
 .tf{grid-row:1/2}
 .us{grid-row:2/3}
 .us blockquote{padding:0 12px 8px;font-size:15.5px;line-height:1.3}
@@ -39,31 +43,36 @@
 /* vanlige PC-er: egen smal kolonne til høyre, ved begge radene */
 @media (min-width:1025px) and (max-width:1744px){
 .jv-video-rad{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 251px;column-gap:16px}
-.jv-bokser{display:flex;flex-direction:column;gap:8px;grid-column:3;grid-row:1/3;margin:40px 0 42px}
-.tf{flex:1 1 auto}
+.jv-bokser{display:flex;flex-direction:column;gap:8px;grid-column:3;grid-row:1/3;margin:34px 0 0}
+.tf{flex:1 1 auto;gap:8px;padding:10px 14px}
+.tf-tittel::after{margin-top:8px}
 .us{flex:0 0 auto}
-.us blockquote{padding:2px 12px 12px;font-size:16px;line-height:1.35}
+.us blockquote{padding:2px 12px 12px;font-size:15px;line-height:1.32}
 }
 </style>
 
 <div class="jv-video-rad">
   <div class="jv-vk jv-vk-tro" data-nokkel="tro" data-navn="Tro">
-    <h3>Tro</h3>
-    <div class="jv-video"><div class="jv-spiller"></div></div>
+    <div class="jv-vk-topp">
+      <h3>Tro</h3>
     <div class="jv-vk-kontroll">
-      <button type="button" class="jv-vk-forrige" aria-label="Forrige video om tro">‹</button>
-      <span class="jv-vk-teller" aria-live="polite"></span>
-      <button type="button" class="jv-vk-neste" aria-label="Neste video om tro">›</button>
+        <button type="button" class="jv-vk-forrige" aria-label="Forrige video om tro">‹</button>
+        <span class="jv-vk-teller" aria-live="polite"></span>
+        <button type="button" class="jv-vk-neste" aria-label="Neste video om tro">›</button>
+      </div>
     </div>
+    <div class="jv-video"><div class="jv-spiller"></div></div>
   </div>
   <div class="jv-vk jv-vk-apologi" data-nokkel="apologi" data-navn="Trosforsvar">
-    <h3>Trosforsvar</h3>
-    <div class="jv-video"><div class="jv-spiller"></div></div>
+    <div class="jv-vk-topp">
+      <h3>Trosforsvar</h3>
     <div class="jv-vk-kontroll">
-      <button type="button" class="jv-vk-forrige" aria-label="Forrige video om trosforsvar">‹</button>
-      <span class="jv-vk-teller" aria-live="polite"></span>
-      <button type="button" class="jv-vk-neste" aria-label="Neste video om trosforsvar">›</button>
+        <button type="button" class="jv-vk-forrige" aria-label="Forrige video om trosforsvar">‹</button>
+        <span class="jv-vk-teller" aria-live="polite"></span>
+        <button type="button" class="jv-vk-neste" aria-label="Neste video om trosforsvar">›</button>
+      </div>
     </div>
+    <div class="jv-video"><div class="jv-spiller"></div></div>
   </div>
   <div class="jv-bokser">
   <aside class="tf" aria-labelledby="tf-tittel">
@@ -77,22 +86,26 @@
   </aside>
   </div>
   <div class="jv-vk jv-vk-samfunn" data-nokkel="samfunn" data-navn="Samfunn">
-    <h3>Samfunn</h3>
-    <div class="jv-video"><div class="jv-spiller"></div></div>
+    <div class="jv-vk-topp">
+      <h3>Samfunn</h3>
     <div class="jv-vk-kontroll">
-      <button type="button" class="jv-vk-forrige" aria-label="Forrige video om samfunn">‹</button>
-      <span class="jv-vk-teller" aria-live="polite"></span>
-      <button type="button" class="jv-vk-neste" aria-label="Neste video om samfunn">›</button>
+        <button type="button" class="jv-vk-forrige" aria-label="Forrige video om samfunn">‹</button>
+        <span class="jv-vk-teller" aria-live="polite"></span>
+        <button type="button" class="jv-vk-neste" aria-label="Neste video om samfunn">›</button>
+      </div>
     </div>
+    <div class="jv-video"><div class="jv-spiller"></div></div>
   </div>
   <div class="jv-vk jv-vk-ushistorie" data-nokkel="ushistorie" data-navn="US history">
-    <h3>US history</h3>
-    <div class="jv-video"><div class="jv-spiller"></div></div>
+    <div class="jv-vk-topp">
+      <h3>US history</h3>
     <div class="jv-vk-kontroll">
-      <button type="button" class="jv-vk-forrige" aria-label="Forrige video om amerikansk historie">‹</button>
-      <span class="jv-vk-teller" aria-live="polite"></span>
-      <button type="button" class="jv-vk-neste" aria-label="Neste video om amerikansk historie">›</button>
+        <button type="button" class="jv-vk-forrige" aria-label="Forrige video om amerikansk historie">‹</button>
+        <span class="jv-vk-teller" aria-live="polite"></span>
+        <button type="button" class="jv-vk-neste" aria-label="Neste video om amerikansk historie">›</button>
+      </div>
     </div>
+    <div class="jv-video"><div class="jv-spiller"></div></div>
   </div>
 </div>
 

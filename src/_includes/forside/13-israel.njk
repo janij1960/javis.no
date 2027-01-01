@@ -20,11 +20,11 @@
 </section>
 <style>
 .isr{padding:24px 0 8px}
-.isr-topp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.isr h2{margin:0;font-size:1.6em}
+.isr-topp{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px;margin-bottom:6px}
+.isr h2{margin:0;font-size:1.5em;line-height:30px}
 .isr h2 a{color:inherit;text-decoration:none}
 .isr-piler{display:flex;gap:8px}
-.isr-piler button,.isr-nav button{width:44px;height:44px;border-radius:50%;border:0;background:#1c2d4d;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.isr-piler button,.isr-nav button{display:grid;place-items:center;width:28px;height:28px;padding:0 0 3px;border-radius:50%;border:0;background:#1c2d4d;color:#fff;font-size:19px;line-height:1;cursor:pointer}
 .isr-piler button:hover,.isr-nav button:hover{background:#c8a44d;color:#1b2a44}
 .isr-nav{display:none}
 .isr-bane{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/3);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:thin}
@@ -36,14 +36,15 @@
 .isr-bane::-webkit-scrollbar{display:none}
 .isr-kort{scroll-snap-stop:always}
 .isr-rest,.isr-piler{display:none}
-.isr-nav{display:flex;justify-content:center;align-items:center;gap:20px;margin:14px 0 4px}
+.isr-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin:8px 0 2px}
+.isr-nav button{width:36px;height:36px;font-size:23px}
 .isr-side{min-width:64px;text-align:center;color:#555}
 .isr .isr-mer{text-align:center}
 }
 .isr-kort img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9e3d6;transition:transform .4s}
 .isr-kort:hover img{transform:scale(1.04)}
 .isr-kort span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
-.isr-mer{text-align:right;margin:8px 0 0}
+.isr-mer{text-align:right;margin:4px 0 0}
 .isr-mer a{font-weight:600}
 @media (prefers-reduced-motion:reduce){.isr-bane{scroll-behavior:auto}.isr-kort img{transition:none}}
 </style>
