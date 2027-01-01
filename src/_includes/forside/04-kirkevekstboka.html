@@ -16,6 +16,7 @@
 <div class="kvb-rad__sidebar">
 <aside class="kv-sidebar" aria-label="Sitater fra Kirkevekstboka">
   <p class="kv-sidebar__topp">Fra Kirkevekstboka</p>
+  <a class="kv-sidebar__omslag" href="/category/kirkevekstboka/"><img src="/wp-content/uploads/2026/12/kirkevekstboka-omslag.webp" width="480" height="777" alt="Omslaget til boka Kirkevekst av Jan Inge Jenssen" loading="lazy" decoding="async"></a>
   <div class="kv-sidebar__merke" aria-hidden="true">“</div>
   <div class="kv-sidebar__vindu">
   <div class="kv-sidebar__spor">
@@ -324,6 +325,25 @@
       margin:0;
     }
     .kvb-rad__sidebar .kv-sidebar{height:100%;}
+  }
+  /* Omslaget: over sitatet i høyre marg, til venstre for sitatet ellers. Ruta skal ikke bli høyere av det. */
+  .kv-sidebar__omslag img{display:block;width:auto;height:100%;box-shadow:0 3px 10px rgba(0,0,0,.35);}
+  @media (min-width:1745px){
+    .kv-sidebar__omslag{flex:0 0 auto;height:245px;margin:.35rem auto .8rem;}
+    .kvb-rad__sidebar .kv-sidebar__merke{height:1.5rem;font-size:2.6rem;}
+    .kvb-rad__sidebar .kv-sitat{padding:0 .1rem;}
+    .kvb-rad__sidebar .kv-sitat blockquote{font-size:1.25rem;line-height:1.4;}
+    .kvb-rad__sidebar .kv-sitat figcaption{font-size:1.05rem;margin-top:.5rem;}
+  }
+  @media (max-width:1744px){
+    .kvb-rad__sidebar .kv-sidebar{padding-left:160px;}
+    .kv-sidebar__omslag{position:absolute;left:18px;top:50%;height:190px;transform:translateY(-50%);}
+  }
+  @media (max-width:1100px){.kvb-rad__sidebar .kv-sitat blockquote{font-size:1.3rem;line-height:1.35;}}
+  @media (max-width:600px){
+    .kvb-rad__sidebar .kv-sidebar{padding-left:128px;}
+    .kv-sidebar__omslag{left:12px;height:164px;}
+    .kvb-rad__sidebar .kv-sitat blockquote{font-size:1.25rem;line-height:1.4;}
   }
 </style>
 
