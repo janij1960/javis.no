@@ -1,7 +1,6 @@
 {% if instagram.innlegg.length %}
 {# Karusell: 9 bilder om gangen (3 x 3). Pilene flytter én kolonne, altså 3 nye bilder. På mobil vises 3 bilder under hverandre, og pilene henter de 3 neste. Tar imot så mange innlegg det er i instagram.json. #}
 <div class="jv-insta" role="region" aria-label="Bilder fra Instagram">
-  <h2 class="jv-insta-tittel"><a href="{{ instagram.konto }}" target="_blank" rel="noopener">Bilder fra Instagram</a></h2>
   <div class="jv-insta-grid" tabindex="0">
     {% for i in instagram.innlegg %}
     <a class="jv-insta-bilde" href="{{ i.lenke }}" target="_blank" rel="noopener nofollow" title="{{ i.tekst }}">
@@ -19,20 +18,20 @@
   </div>
 </div>
 <style>
-.jv-insta{--g:10px;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tittel nav" "bilder bilder";align-items:center;gap:6px 12px}
-.jv-insta-tittel{grid-area:tittel;margin:0;font-size:1.5em;line-height:30px}
-.jv-insta-tittel a{color:inherit;text-decoration:none}
-.jv-insta-grid{grid-area:bilder;min-width:0;display:grid;grid-template-columns:none;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:calc((100% - 2*var(--g))/3);gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.jv-insta{--g:10px;position:relative;padding:0}
+.jv-insta-grid{display:grid;grid-template-columns:none;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:calc((100% - 2*var(--g))/3);gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
 .jv-insta-grid::-webkit-scrollbar{display:none}
 .jv-insta-bilde{min-width:0;scroll-snap-align:start}
 .jv-insta-slutt{aspect-ratio:auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;background:#1c2d4d;color:#fff;text-decoration:none;font-size:15px;line-height:1.3}
 .jv-insta-slutt:hover{background:#c8a44d;color:#1b2a44}
-.jv-insta-nav{grid-area:nav;display:flex;justify-content:center;align-items:center;gap:8px;margin:0}
-.jv-insta-nav button{display:grid;place-items:center;width:28px;height:28px;padding:0 0 3px;border-radius:50%;border:0;background:#1c2d4d;color:#fff;font-size:19px;line-height:1;cursor:pointer}
+/* pilene ligger oppå bildene, nederst på midten, og tar derfor ingen egen plass */
+.jv-insta-nav{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:6px;padding:4px;border-radius:999px;background:rgba(28,45,77,.82);box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.jv-insta-nav button{display:grid;place-items:center;width:32px;height:32px;padding:0 0 3px;border-radius:50%;border:0;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
 .jv-insta-nav button:hover{background:#c8a44d;color:#1b2a44}
-.jv-insta-side{min-width:84px;text-align:center;color:#555;font-size:14px;white-space:nowrap}
+.jv-insta-nav button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.jv-insta-side{min-width:84px;text-align:center;color:#fff;font-size:14px;white-space:nowrap}
 /* mobil: tre bilder under hverandre i liggende format, så alle får plass på skjermen */
-@media (max-width:600px){.jv-insta{--g:6px;grid-template-areas:"bilder bilder" "nav nav"}.jv-insta-tittel{display:none}.jv-insta-nav{gap:14px;margin:2px 0}.jv-insta-nav button{width:36px;height:36px;font-size:23px}.jv-insta-grid{grid-auto-columns:100%}.jv-insta-bilde{aspect-ratio:3/2;scroll-snap-stop:always}.jv-insta-slutt{aspect-ratio:auto}}
+@media (max-width:600px){.jv-insta{--g:6px}.jv-insta-nav{bottom:8px}.jv-insta-nav button{width:36px;height:36px}.jv-insta-grid{grid-auto-columns:100%}.jv-insta-bilde{aspect-ratio:3/2;scroll-snap-stop:always}.jv-insta-slutt{aspect-ratio:auto}}
 @media (prefers-reduced-motion:reduce){.jv-insta-grid{scroll-behavior:auto}}
 </style>
 <script>
