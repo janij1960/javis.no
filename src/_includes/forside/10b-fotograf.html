@@ -1,8 +1,14 @@
-<!-- Boks til høyre for Instagram-bildene: hvem som har tatt dem. Samme tynne ramme som de andre boksene til høyre. -->
+<!-- Boks til høyre for Instagram-bildene: hvem som har tatt dem, og en sang om fotografering. Samme tynne ramme som de andre boksene til høyre. -->
+<div class="ft-kol">
 <aside class="ft" aria-label="Fotograf">
   <p class="ft-tekst">Foto: <span>Jan Inge Jenssen</span></p>
   <img class="ft-bilde" src="/assets/jan-inge-jenssen-portrett.webp" alt="Jan Inge Jenssen" width="560" height="724" loading="lazy">
 </aside>
+<aside class="kf" aria-labelledby="kf-tittel">
+  <p class="kf-tittel" id="kf-tittel" lang="en">I am educated and have a Sony digital camera but love this song!</p>
+  <div class="kf-video"><iframe src="https://www.youtube-nocookie.com/embed/P6TERVMCUhI?rel=0&amp;playsinline=1" title="Paul Simon – Kodachrome (from The Concert in Hyde Park)" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+</aside>
+</div>
 <style>
 .ft-rad{position:relative}
 .ft{display:flex;flex-direction:column;align-items:center;gap:16px;box-sizing:border-box;padding:20px 16px 16px;border:1px solid #919785;background:#e7eeea;text-align:center}
@@ -10,13 +16,20 @@
 .ft-tekst span{white-space:nowrap}
 .ft-tekst::after{content:"";display:block;width:44px;margin:12px auto 0;border-top:2px solid #c29a45}
 .ft-bilde{display:block;width:100%;height:auto}
-@media (min-width:1745px){.ft{position:absolute;top:0;left:calc(100% + 8px);width:286px}}
-/* mindre skjermer: liggende boks under Instagram-bildene, som beholder størrelsen sin */
+.kf{display:flex;flex-direction:column;justify-content:center;gap:14px;box-sizing:border-box;padding:18px 16px 16px;border:1px solid #919785;background:#e7eeea;text-align:center}
+.kf-tittel{margin:0;color:#3b2e24;font-family:Spectral,Georgia,serif;font-size:19px;line-height:1.35}
+.kf-tittel::after{content:"";display:block;width:44px;margin:12px auto 0;border-top:2px solid #c29a45}
+.kf-video{width:100%;aspect-ratio:16/9;background:#000}
+.kf-video iframe{display:block;width:100%;height:100%;border:0}
+@media (min-width:1745px){.ft-kol{position:absolute;top:0;left:calc(100% + 8px);width:286px;display:flex;flex-direction:column;gap:8px}}
+/* mindre skjermer: de to boksene ved siden av hverandre under Instagram-bildene, som beholder størrelsen sin */
 @media (max-width:1744px){
-.ft{flex-direction:row;justify-content:center;gap:28px;margin:6px 0 10px;padding:14px}
+.ft-kol{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
+.ft{flex-direction:row;justify-content:center;gap:28px;padding:14px}
 .ft-bilde{width:120px}
 }
-/* mobil: over bildene */
-@media (max-width:600px){.ft-rad{display:flex;flex-direction:column}.ft{order:-1;margin:0 0 10px}}
+@media (min-width:1025px) and (max-width:1744px){.ft-bilde{width:200px}}
+/* mobil: fotografen over bildene, sangen under */
+@media (max-width:600px){.ft-rad{display:flex;flex-direction:column}.ft-kol{display:contents}.ft{order:-1;margin:0 0 10px}.kf{margin:6px 0 10px}}
 @media (max-width:480px){.ft{gap:18px}.ft-tekst{font-size:19px}.ft-bilde{width:104px}}
 </style>
