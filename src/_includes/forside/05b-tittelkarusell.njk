@@ -1,7 +1,7 @@
 {# Karusell med titlene på alle artiklene i rutenettet til venstre (samme fire kategorier). Lages når siden bygges, så nye artikler kommer med selv. #}
 {% set merker = { "ledelse": "Ledelse", "organisering": "Organisering", "lederutvikling": "Lederutvikling", "endringsledelse": "Endringsledelse" } %}
 <aside class="at" aria-label="Alle artiklene om ledelse">
-  <p class="at-topp">Alle artiklene</p>
+  <p class="at-topp">Alle artiklene om ledelse</p>
   <div class="at-vindu">
     <ul class="at-liste">
       {%- for p in collections.innlegg %}{% set merke = "" %}{% for c in p.data.categories %}{% if merker[c] and not merke %}{% set merke = merker[c] %}{% endif %}{% endfor %}{% if merke %}
