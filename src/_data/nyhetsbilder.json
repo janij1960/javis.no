@@ -2494,6 +2494,18 @@
    "fotograf": "Mark Fischer",
    "lisens": "CC BY-SA 2.0",
    "side": "https://commons.wikimedia.org/wiki/File:Aso_Rock_as_seen_from_the_IBB_golf_course_in_Abuja,_Nigeria.jpg"
+  },
+  {
+   "id": "ohio",
+   "wikipedia": "Ohio Statehouse",
+   "tekst": "Delstatsforsamlingen i Ohio",
+   "emner": "usa ohio politikk"
+  },
+  {
+   "id": "moab",
+   "wikipedia": "GBU-43/B MOAB",
+   "tekst": "Den amerikanske bomben GBU-43/B MOAB",
+   "emner": "usa bombe angrep forsvar"
   }
  ]
 }
