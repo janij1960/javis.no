@@ -2499,13 +2499,21 @@
    "id": "ohio",
    "wikipedia": "Ohio Statehouse",
    "tekst": "Delstatsforsamlingen i Ohio",
-   "emner": "usa ohio politikk"
+   "emner": "usa ohio politikk",
+   "commons": "File:Ohio Statehouse exterior.jpg",
+   "fotograf": "Ɱ",
+   "lisens": "CC BY-SA 4.0",
+   "side": "https://commons.wikimedia.org/wiki/File:Ohio_Statehouse_exterior.jpg"
   },
   {
    "id": "moab",
    "wikipedia": "GBU-43/B MOAB",
    "tekst": "Den amerikanske bomben GBU-43/B MOAB",
-   "emner": "usa bombe angrep forsvar"
+   "emner": "usa bombe angrep forsvar",
+   "commons": "File:MOABAFAM.JPG",
+   "fotograf": "Fl295 at English Wikipedia",
+   "lisens": "Public domain",
+   "side": "https://commons.wikimedia.org/wiki/File:MOABAFAM.JPG"
   }
  ]
 }
